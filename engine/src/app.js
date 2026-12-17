@@ -3,7 +3,18 @@
   const { store, player, offline, screens, h, icon, studio } = LT;
   const $ = id => document.getElementById(id);
   const screen = $('screen');
-  const app = { decks: [], install: null, refresh: () => show(true), go: () => show(), reloadDecks };
+  const { course, practice } = LT;
+  const app = { decks: [], install: null, practice, reloadDecks, sync, go: () => show(),
+    refresh(everything) { if (everything) reloadDecks(); show(true); },
+    picked(id) { store.switchPerson(id); askedWho = true; LT.applySize(); reloadDecks(); show(); } };
+
+  const SCREENS = ['home', 'browse', 'unit', 'practice', 'worksheet', 'talk', 'numbers', 'stats', 'decks', 'deck', 'edit', 'play', 'settings', studio && 'computer'];
+  const NAMES = { '': 'home', listen: 'decks' };
+  const TABS = [['#/', 'learn', 'Learn', ['home', 'practice', 'worksheet', 'talk', 'numbers']], ['#/browse', 'browse', 'Browse', ['browse', 'unit']],
+    ['#/listen', 'listen', 'Listen', ['decks', 'deck', 'edit', 'play']], ['#/stats', 'stats', 'Stats', ['stats']], ['#/settings', 'settings', 'Settings', ['settings']],
+    studio && ['#/computer', 'computer', 'Computer', ['computer']]].filter(Boolean);
+  const LANGUAGE_ONLY = ['home', 'browse', 'unit', 'practice', 'worksheet', 'talk', 'numbers', 'stats'];
+  let askedWho = false;
 
   function reloadDecks() { app.decks = LT.listDecks(LT_DATA.decks); }
 
@@ -11,24 +22,29 @@
   function route() {
     let [name = '', id = ''] = location.hash.replace(/^#\/?/, '').split('/');
     try { id = decodeURIComponent(id); } catch { id = ''; }
+    name = NAMES[name] || name;
+    if (!askedWho && store.people.list.length > 1) return ['who'];
     if (!store.data.welcomed) return ['welcome'];
-    return ['deck', 'edit', 'play', 'settings', studio && 'computer'].includes(name) ? [name, id] : ['decks'];
+    if (!SCREENS.includes(name)) name = 'home';
+    if (!course.pack && LANGUAGE_ONLY.includes(name)) return ['decks'];
+    return name === 'home' && !course.state.started ? ['level'] : [name, id];
   }
 
   function show(stay) {
     const [name, id] = route(), top = scrollY;
-    document.body.classList.toggle('lesson', name === 'welcome' || (name === 'play' && player.active));
+    if (!['practice', 'talk', 'numbers', 'worksheet'].includes(name)) player.hush();
+    document.body.classList.toggle('lesson', ['welcome', 'who'].includes(name) || (name === 'play' && player.active) || (name === 'practice' && practice.active));
     screen.replaceChildren(name === 'welcome' ? screens.welcome({ done: show }) : screens[name](app, id));
     const title = screen.querySelector('h1');
-    document.title = title && name !== 'decks' && name !== 'welcome' ? `${title.textContent} - Language Trainer` : 'Language Trainer';
-    const tabs = [['#/', 'decks', 'Decks', name === 'decks' || name === 'deck' || name === 'play' || (name === 'edit' && id !== 'new')],
-      ['#/edit/new', 'add', 'Add', name === 'edit' && id === 'new'], ['#/settings', 'settings', 'Settings', name === 'settings'],
-      studio && ['#/computer', 'computer', 'Computer', name === 'computer']].filter(Boolean);
-    $('tabs').replaceChildren(...tabs.map(([href, image, text, here]) => h('a', { href, 'aria-current': here ? 'page' : null }, icon(image), text)));
+    document.title = title && name !== 'home' && name !== 'welcome' ? `${title.textContent} - Language Trainer` : 'Language Trainer';
+    $('tabs').replaceChildren(...TABS.map(([href, image, text, names]) => h('a', { href, 'aria-current': names.includes(name === 'level' ? 'home' : name) ? 'page' : null }, icon(image), text)));
     drawMini();
     scrollTo(0, stay ? top : 0);
     if (!stay) screen.focus({ preventScroll: true });
   }
+
+  // Opens a screen, even when its address is already the current one.
+  LT.go = hash => { if (location.hash === hash) show(); else location.hash = hash; };
 
   // A lesson keeps playing while you look around; this bar leads back to it.
   let miniFor = '';
@@ -63,6 +79,13 @@
     if (route()[0] === 'settings') show(true);
   });
 
+  // Topic decks and the units you have open are saved; the rest on request.
+  function sync(tell = () => {}, everything = false) {
+    const clipsOf = deck => [...deck.items.flatMap(i => Object.values(i.clips || {})), ...Object.values(deck.groupClips || {})];
+    const all = [...app.decks.flatMap(clipsOf), ...course.all.flatMap(p => Object.values(p.sounds))];
+    return offline.sync(everything ? all : [...app.decks.filter(d => !d.pack).flatMap(clipsOf), ...course.clips()], all, tell);
+  }
+
   async function setUpOffline() {
     if (studio || !offline.available || !navigator.serviceWorker) return;
     const had = !!navigator.serviceWorker.controller;
@@ -75,9 +98,9 @@
     };
     if (registration.waiting) offer(registration.waiting);
     registration.addEventListener('updatefound', () => offer(registration.installing));
-    const sync = () => offline.sync(app.decks, () => { if ($('offline-line')) $('offline-line').textContent = LT.offlineLine(); });
-    addEventListener('online', sync);
-    sync();
+    const save = () => sync(() => { if ($('offline-line')) $('offline-line').textContent = LT.offlineLine(); });
+    addEventListener('online', save);
+    save();
   }
 
   store.load();

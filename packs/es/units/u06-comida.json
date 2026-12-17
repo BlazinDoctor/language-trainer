@@ -1,0 +1,702 @@
+{
+ "id": "es-u06",
+ "title": "Food, drink and ordering",
+ "level": "A1",
+ "goals": [
+  "Order in a restaurant",
+  "Say what you want and like"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-querer-gustar",
+   "title": "Wanting and liking",
+   "body": "To want is querer: quiero, quieres, quiere, queremos, quieren. To order politely, say quisiera, I would like: Quisiera un café. Liking works backward. Me gusta means it pleases me, so the thing you like decides the verb: Me gusta el café, but Me gustan los tacos. For you it is te gusta, and for him or her le gusta. Add a verb after it for things you like doing: Me gusta comer.",
+   "examples": [
+    {
+     "target": "Quisiera un café, por favor.",
+     "en": "I would like a coffee, please."
+    },
+    {
+     "target": "Me gusta la sopa.",
+     "en": "I like the soup."
+    },
+    {
+     "target": "¿Te gustan los huevos?",
+     "en": "Do you like eggs?"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-n-0059",
+   "pos": "noun",
+   "target": "comida",
+   "gender": "f",
+   "plural": "comidas",
+   "en": [
+    "food",
+    "meal"
+   ]
+  },
+  {
+   "id": "es-n-0060",
+   "pos": "noun",
+   "target": "café",
+   "gender": "m",
+   "plural": "cafés",
+   "en": [
+    "coffee"
+   ]
+  },
+  {
+   "id": "es-n-0061",
+   "pos": "noun",
+   "target": "té",
+   "gender": "m",
+   "plural": "tés",
+   "en": [
+    "tea"
+   ]
+  },
+  {
+   "id": "es-n-0062",
+   "pos": "noun",
+   "target": "cerveza",
+   "gender": "f",
+   "plural": "cervezas",
+   "en": [
+    "beer"
+   ]
+  },
+  {
+   "id": "es-n-0063",
+   "pos": "noun",
+   "target": "vino",
+   "gender": "m",
+   "plural": "vinos",
+   "en": [
+    "wine"
+   ]
+  },
+  {
+   "id": "es-n-0064",
+   "pos": "noun",
+   "target": "leche",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "milk"
+   ]
+  },
+  {
+   "id": "es-n-0065",
+   "pos": "noun",
+   "target": "jugo",
+   "gender": "m",
+   "plural": "jugos",
+   "en": [
+    "juice"
+   ],
+   "note": "In Spain it is zumo."
+  },
+  {
+   "id": "es-n-0066",
+   "pos": "noun",
+   "target": "pan",
+   "gender": "m",
+   "plural": "panes",
+   "en": [
+    "bread"
+   ]
+  },
+  {
+   "id": "es-n-0067",
+   "pos": "noun",
+   "target": "queso",
+   "gender": "m",
+   "plural": "quesos",
+   "en": [
+    "cheese"
+   ]
+  },
+  {
+   "id": "es-n-0068",
+   "pos": "noun",
+   "target": "carne",
+   "gender": "f",
+   "plural": "carnes",
+   "en": [
+    "meat",
+    "beef"
+   ]
+  },
+  {
+   "id": "es-n-0069",
+   "pos": "noun",
+   "target": "pollo",
+   "gender": "m",
+   "plural": "pollos",
+   "en": [
+    "chicken"
+   ]
+  },
+  {
+   "id": "es-n-0070",
+   "pos": "noun",
+   "target": "pescado",
+   "gender": "m",
+   "plural": "pescados",
+   "en": [
+    "fish"
+   ],
+   "note": "Fish on a plate. A live fish is un pez."
+  },
+  {
+   "id": "es-n-0071",
+   "pos": "noun",
+   "target": "huevo",
+   "gender": "m",
+   "plural": "huevos",
+   "en": [
+    "egg"
+   ]
+  },
+  {
+   "id": "es-n-0072",
+   "pos": "noun",
+   "target": "arroz",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "rice"
+   ]
+  },
+  {
+   "id": "es-n-0073",
+   "pos": "noun",
+   "target": "frijoles",
+   "gender": "mp",
+   "plural": null,
+   "en": [
+    "beans"
+   ],
+   "note": "Only plural in normal use: los frijoles."
+  },
+  {
+   "id": "es-n-0074",
+   "pos": "noun",
+   "target": "papa",
+   "gender": "f",
+   "plural": "papas",
+   "en": [
+    "potato"
+   ],
+   "note": "In Spain it is patata."
+  },
+  {
+   "id": "es-n-0075",
+   "pos": "noun",
+   "target": "ensalada",
+   "gender": "f",
+   "plural": "ensaladas",
+   "en": [
+    "salad"
+   ]
+  },
+  {
+   "id": "es-n-0076",
+   "pos": "noun",
+   "target": "sopa",
+   "gender": "f",
+   "plural": "sopas",
+   "en": [
+    "soup"
+   ]
+  },
+  {
+   "id": "es-n-0077",
+   "pos": "noun",
+   "target": "fruta",
+   "gender": "f",
+   "plural": "frutas",
+   "en": [
+    "fruit"
+   ]
+  },
+  {
+   "id": "es-n-0078",
+   "pos": "noun",
+   "target": "manzana",
+   "gender": "f",
+   "plural": "manzanas",
+   "en": [
+    "apple"
+   ]
+  },
+  {
+   "id": "es-n-0079",
+   "pos": "noun",
+   "target": "pastel",
+   "gender": "m",
+   "plural": "pasteles",
+   "en": [
+    "cake"
+   ]
+  },
+  {
+   "id": "es-n-0080",
+   "pos": "noun",
+   "target": "helado",
+   "gender": "m",
+   "plural": "helados",
+   "en": [
+    "ice cream"
+   ]
+  },
+  {
+   "id": "es-n-0081",
+   "pos": "noun",
+   "target": "desayuno",
+   "gender": "m",
+   "plural": "desayunos",
+   "en": [
+    "breakfast"
+   ]
+  },
+  {
+   "id": "es-n-0082",
+   "pos": "noun",
+   "target": "almuerzo",
+   "gender": "m",
+   "plural": "almuerzos",
+   "en": [
+    "lunch"
+   ]
+  },
+  {
+   "id": "es-n-0083",
+   "pos": "noun",
+   "target": "cena",
+   "gender": "f",
+   "plural": "cenas",
+   "en": [
+    "dinner"
+   ]
+  },
+  {
+   "id": "es-n-0084",
+   "pos": "noun",
+   "target": "cuenta",
+   "gender": "f",
+   "plural": "cuentas",
+   "en": [
+    "bill",
+    "check"
+   ]
+  },
+  {
+   "id": "es-n-0085",
+   "pos": "noun",
+   "target": "menú",
+   "gender": "m",
+   "plural": "menús",
+   "en": [
+    "menu"
+   ]
+  },
+  {
+   "id": "es-n-0086",
+   "pos": "noun",
+   "target": "restaurante",
+   "gender": "m",
+   "plural": "restaurantes",
+   "en": [
+    "restaurant"
+   ]
+  },
+  {
+   "id": "es-w-0062",
+   "pos": "word",
+   "target": "el agua",
+   "en": [
+    "water"
+   ],
+   "note": "Feminine, but it takes el in the singular: el agua fría."
+  },
+  {
+   "id": "es-w-0063",
+   "pos": "word",
+   "target": "sin",
+   "en": [
+    "without"
+   ]
+  },
+  {
+   "id": "es-w-0064",
+   "pos": "word",
+   "target": "o",
+   "en": [
+    "or"
+   ]
+  },
+  {
+   "id": "es-w-0065",
+   "pos": "word",
+   "target": "más",
+   "en": [
+    "more"
+   ]
+  },
+  {
+   "id": "es-w-0066",
+   "pos": "word",
+   "target": "otro",
+   "en": [
+    "another",
+    "other"
+   ]
+  },
+  {
+   "id": "es-w-0067",
+   "pos": "word",
+   "target": "quisiera",
+   "en": [
+    "I would like"
+   ]
+  },
+  {
+   "id": "es-v-0020",
+   "pos": "verb",
+   "target": "comer",
+   "present": [
+    "como",
+    "comes",
+    "come",
+    "comemos",
+    "comen"
+   ],
+   "participle": "comido",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to eat"
+   ]
+  },
+  {
+   "id": "es-v-0021",
+   "pos": "verb",
+   "target": "beber",
+   "present": [
+    "bebo",
+    "bebes",
+    "bebe",
+    "bebemos",
+    "beben"
+   ],
+   "participle": "bebido",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to drink"
+   ],
+   "note": "Tomar is just as common in Latin America."
+  },
+  {
+   "id": "es-v-0022",
+   "pos": "verb",
+   "target": "querer",
+   "present": [
+    "quiero",
+    "quieres",
+    "quiere",
+    "queremos",
+    "quieren"
+   ],
+   "participle": "querido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to want",
+    "to love"
+   ]
+  },
+  {
+   "id": "es-v-0023",
+   "pos": "verb",
+   "target": "pagar",
+   "present": [
+    "pago",
+    "pagas",
+    "paga",
+    "pagamos",
+    "pagan"
+   ],
+   "participle": "pagado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to pay"
+   ]
+  },
+  {
+   "id": "es-v-0024",
+   "pos": "verb",
+   "target": "pedir",
+   "present": [
+    "pido",
+    "pides",
+    "pide",
+    "pedimos",
+    "piden"
+   ],
+   "participle": "pedido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to order",
+    "to ask for"
+   ]
+  },
+  {
+   "id": "es-v-0025",
+   "pos": "verb",
+   "target": "tomar",
+   "present": [
+    "tomo",
+    "tomas",
+    "toma",
+    "tomamos",
+    "toman"
+   ],
+   "participle": "tomado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to take",
+    "to drink"
+   ]
+  },
+  {
+   "id": "es-a-0015",
+   "pos": "adjective",
+   "target": "rico",
+   "en": [
+    "delicious",
+    "rich"
+   ]
+  },
+  {
+   "id": "es-a-0016",
+   "pos": "adjective",
+   "target": "caliente",
+   "en": [
+    "hot"
+   ],
+   "note": "Only for things you touch or eat. Spicy is picante."
+  },
+  {
+   "id": "es-a-0017",
+   "pos": "adjective",
+   "target": "frío",
+   "en": [
+    "cold"
+   ]
+  },
+  {
+   "id": "es-a-0018",
+   "pos": "adjective",
+   "target": "picante",
+   "en": [
+    "spicy"
+   ]
+  },
+  {
+   "id": "es-p-0043",
+   "pos": "phrase",
+   "target": "me gusta",
+   "en": [
+    "I like"
+   ],
+   "note": "For one thing. For more than one: me gustan."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0029",
+   "target": "Quisiera un café, por favor.",
+   "en": [
+    "I would like a coffee, please."
+   ],
+   "grammar": [
+    "es-g-querer-gustar"
+   ],
+   "uses": [
+    "es-w-0067",
+    "es-n-0060",
+    "es-p-0008"
+   ]
+  },
+  {
+   "id": "es-s-0030",
+   "target": "La cuenta, por favor.",
+   "en": [
+    "The check, please."
+   ],
+   "grammar": [
+    "es-g-querer-gustar"
+   ],
+   "uses": [
+    "es-n-0084",
+    "es-p-0008"
+   ]
+  },
+  {
+   "id": "es-s-0031",
+   "target": "Me gusta mucho el queso.",
+   "en": [
+    "I like cheese a lot."
+   ],
+   "grammar": [
+    "es-g-querer-gustar"
+   ],
+   "uses": [
+    "es-w-0046",
+    "es-n-0067",
+    "es-p-0043"
+   ]
+  },
+  {
+   "id": "es-s-0032",
+   "target": "No como carne.",
+   "en": [
+    "I don't eat meat."
+   ],
+   "grammar": [
+    "es-g-querer-gustar"
+   ],
+   "uses": [
+    "es-w-0002",
+    "es-v-0020",
+    "es-n-0068"
+   ]
+  },
+  {
+   "id": "es-s-0033",
+   "target": "La sopa está muy caliente.",
+   "en": [
+    "The soup is very hot."
+   ],
+   "grammar": [
+    "es-g-querer-gustar"
+   ],
+   "uses": [
+    "es-n-0076",
+    "es-w-0045",
+    "es-a-0016"
+   ]
+  },
+  {
+   "id": "es-s-0034",
+   "target": "¿Qué quiere beber?",
+   "en": [
+    "What would you like to drink?"
+   ],
+   "grammar": [
+    "es-g-querer-gustar"
+   ],
+   "uses": [
+    "es-w-0053",
+    "es-v-0022",
+    "es-v-0021"
+   ]
+  },
+  {
+   "id": "es-s-0035",
+   "target": "Un agua sin hielo, por favor.",
+   "en": [
+    "A water without ice, please."
+   ],
+   "grammar": [
+    "es-g-querer-gustar"
+   ],
+   "uses": [
+    "es-w-0063",
+    "es-p-0008"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Ordering lunch",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Buenas tardes. ¿Qué quiere beber?",
+     "en": "Good afternoon. What would you like to drink?"
+    },
+    {
+     "options": [
+      {
+       "target": "Quisiera un agua, por favor.",
+       "en": "I would like a water, please.",
+       "correct": true
+      },
+      {
+       "target": "Soy un agua, por favor.",
+       "en": "I am a water, please.",
+       "correct": false,
+       "feedback": "Soy means I am. Use quisiera to order."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Y para comer?",
+     "en": "And to eat?"
+    },
+    {
+     "options": [
+      {
+       "target": "El pollo con arroz, por favor.",
+       "en": "The chicken with rice, please.",
+       "correct": true
+      },
+      {
+       "target": "La pollo con arroz, por favor.",
+       "en": "The chicken with rice, please.",
+       "correct": false,
+       "feedback": "Pollo is masculine, so it is el pollo."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Algo más?",
+     "en": "Anything else?"
+    },
+    {
+     "options": [
+      {
+       "target": "No, gracias. La cuenta, por favor.",
+       "en": "No, thank you. The check, please.",
+       "correct": true
+      },
+      {
+       "target": "No, gracias. La ventana, por favor.",
+       "en": "No, thank you. The window, please.",
+       "correct": false,
+       "feedback": "The check is la cuenta."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Tipping about 10 to 15 percent is normal in Mexican restaurants. Check the bill first, since some add it as servicio.",
+  "Ask for the check when you are ready. It is seen as rude for the server to bring it unasked."
+ ]
+}

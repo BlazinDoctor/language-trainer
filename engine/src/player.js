@@ -135,8 +135,8 @@
         lesson, item: null, phase: '', elapsed: 0, pauseLeft: 0, heard: [], fresh: 0 });
       target = lesson.minutes * LT.MINUTE;
       picker = LT.makePicker({ items: lesson.items, mode: lesson.mode, minutes: lesson.minutes, progress,
-        newPer10: LT.store.data.settings.newPer10, startAfter: lesson.startAfter,
-        due: lesson.deck.pack ? LT.readDueList(lesson.deck.pack) : null });
+        newPer10: Math.max(0, LT.store.data.settings.newPer10 + progress.pace), startAfter: lesson.startAfter,
+        due: lesson.deck.pack ? LT.readDueList(lesson.deck.pack, globalThis.localStorage, LT.store.people.current) : null });
       lastGroup = undefined; pending = null; upcoming = null; segment = null; round = null; record = null;
       // iPhones only allow sound that begins inside the tap itself.
       setSource(wavUrl([], RATE / 10), 1);
@@ -149,7 +149,7 @@
     stop() {
       if (!this.active && !this.finished) return;
       run++;
-      if (this.active) saveTime();
+      if (this.active) closeLesson();
       this.active = this.playing = this.finished = this.loading = false;
       audio.pause();
       if (synth) synth.cancel();
@@ -197,6 +197,21 @@
       LT.store.save();
       changed();
     },
+
+    // One word or sentence, for the language screens. Stops a lesson if one is on.
+    async say({ text, lang, clip, slow = false }) {
+      if (this.active) this.stop();
+      const mine = ++run, speed = LT.store.data.settings.speed * (slow ? 0.7 : 1);
+      if (synth) synth.cancel();
+      audio.pause();
+      const samples = await loadClip(clip);
+      if (mine !== run) return;
+      if (!samples) return speak(text, lang, speed);
+      setSource(wavUrl([{ at: 0, samples }], samples.length), speed);
+      await new Promise(done => { audio.onended = audio.onpause = audio.onerror = () => done(); audio.play().catch(done); });
+      audio.onended = audio.onpause = audio.onerror = null;
+    },
+    hush() { if (!this.active) { run++; audio.pause(); if (synth) synth.cancel(); } },
 
     // One card, from the deck screen. Not part of a lesson and not counted.
     async preview(item, deck) {
@@ -309,8 +324,17 @@
     changed();
   }
 
-  function finish() {
+  // A language lesson counts toward that language's streak. Topic decks don't.
+  function closeLesson() {
     saveTime();
+    const { pack } = player.lesson.deck;
+    if (!pack || !player.heard.length) return;
+    LT.learn.markDay(LT.store.course(pack), Date.now());
+    LT.store.saveCourse(pack);
+  }
+
+  function finish() {
+    closeLesson();
     Object.assign(player, { active: false, playing: false, finished: true, speech: false, phase: '' });
     releaseScreen();
     clearControls();
@@ -463,15 +487,16 @@
   const offline = {
     total: 0, saved: 0, busy: false, failed: false,
     available: !embedded && !globalThis.LT_STUDIO && !!globalThis.caches && location.protocol.startsWith('http'),
-    async sync(decks, tell) {
+    // wanted: clips to save now. known: every clip the app has; anything else is old.
+    async sync(wantedClips, knownClips, tell) {
       if (!this.available || this.busy) return;
       this.busy = true; this.failed = false;
       try {
-        const wanted = new Set(decks.flatMap(d => [...d.items.flatMap(i => Object.values(i.clips || {})), ...Object.values(d.groupClips || {})]).map(clipUrl));
+        const wanted = new Set(wantedClips.map(clipUrl)), known = new Set(knownClips.map(clipUrl));
         const cache = await caches.open(CACHE), here = new Set();
         for (const request of await cache.keys()) {
           const url = clipUrl(request.url.split('/').slice(-2).join('/'));
-          if (wanted.has(url)) here.add(url); else await cache.delete(request);
+          if (wanted.has(url)) here.add(url); else if (!known.has(url)) await cache.delete(request);
         }
         this.total = wanted.size; this.saved = here.size;
         tell();

@@ -1,0 +1,620 @@
+{
+ "id": "es-u08",
+ "title": "Daily routine",
+ "level": "A1",
+ "goals": [
+  "Describe your day",
+  "Use verbs with me, te and se"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-reflexivos",
+   "title": "Verbs with me, te, se",
+   "body": "Some verbs add a small word that points back to the person: levantarse, to get up, is me levanto, te levantas, se levanta, nos levantamos, se levantan. The small word goes right before the verb. Many daily actions work this way: despertarse, to wake up, bañarse, to bathe, and acostarse, to go to bed. For at a time, use a las: Me levanto a las seis. To say going to do something, use ir a plus a verb: Voy a dormir.",
+   "examples": [
+    {
+     "target": "Me levanto a las seis.",
+     "en": "I get up at six."
+    },
+    {
+     "target": "¿A qué hora te acuestas?",
+     "en": "What time do you go to bed?"
+    },
+    {
+     "target": "Voy a trabajar.",
+     "en": "I am going to work."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-v-0032",
+   "pos": "verb",
+   "target": "levantarse",
+   "present": [
+    "me levanto",
+    "te levantas",
+    "se levanta",
+    "nos levantamos",
+    "se levantan"
+   ],
+   "participle": "levantado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to get up"
+   ]
+  },
+  {
+   "id": "es-v-0033",
+   "pos": "verb",
+   "target": "despertarse",
+   "present": [
+    "me despierto",
+    "te despiertas",
+    "se despierta",
+    "nos despertamos",
+    "se despiertan"
+   ],
+   "participle": "despertado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to wake up"
+   ]
+  },
+  {
+   "id": "es-v-0034",
+   "pos": "verb",
+   "target": "bañarse",
+   "present": [
+    "me baño",
+    "te bañas",
+    "se baña",
+    "nos bañamos",
+    "se bañan"
+   ],
+   "participle": "bañado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to take a bath",
+    "to shower"
+   ]
+  },
+  {
+   "id": "es-v-0035",
+   "pos": "verb",
+   "target": "acostarse",
+   "present": [
+    "me acuesto",
+    "te acuestas",
+    "se acuesta",
+    "nos acostamos",
+    "se acuestan"
+   ],
+   "participle": "acostado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to go to bed",
+    "to lie down"
+   ]
+  },
+  {
+   "id": "es-v-0036",
+   "pos": "verb",
+   "target": "empezar",
+   "present": [
+    "empiezo",
+    "empiezas",
+    "empieza",
+    "empezamos",
+    "empiezan"
+   ],
+   "participle": "empezado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to start",
+    "to begin"
+   ]
+  },
+  {
+   "id": "es-v-0037",
+   "pos": "verb",
+   "target": "terminar",
+   "present": [
+    "termino",
+    "terminas",
+    "termina",
+    "terminamos",
+    "terminan"
+   ],
+   "participle": "terminado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to finish",
+    "to end"
+   ]
+  },
+  {
+   "id": "es-v-0038",
+   "pos": "verb",
+   "target": "ir",
+   "present": [
+    "voy",
+    "vas",
+    "va",
+    "vamos",
+    "van"
+   ],
+   "participle": "ido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to go"
+   ]
+  },
+  {
+   "id": "es-v-0039",
+   "pos": "verb",
+   "target": "salir",
+   "present": [
+    "salgo",
+    "sales",
+    "sale",
+    "salimos",
+    "salen"
+   ],
+   "participle": "salido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to leave",
+    "to go out"
+   ]
+  },
+  {
+   "id": "es-v-0040",
+   "pos": "verb",
+   "target": "llamar",
+   "present": [
+    "llamo",
+    "llamas",
+    "llama",
+    "llamamos",
+    "llaman"
+   ],
+   "participle": "llamado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to call"
+   ]
+  },
+  {
+   "id": "es-v-0041",
+   "pos": "verb",
+   "target": "abrir",
+   "present": [
+    "abro",
+    "abres",
+    "abre",
+    "abrimos",
+    "abren"
+   ],
+   "participle": "abierto",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to open"
+   ]
+  },
+  {
+   "id": "es-v-0042",
+   "pos": "verb",
+   "target": "cerrar",
+   "present": [
+    "cierro",
+    "cierras",
+    "cierra",
+    "cerramos",
+    "cierran"
+   ],
+   "participle": "cerrado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to close"
+   ]
+  },
+  {
+   "id": "es-v-0043",
+   "pos": "verb",
+   "target": "leer",
+   "present": [
+    "leo",
+    "lees",
+    "lee",
+    "leemos",
+    "leen"
+   ],
+   "participle": "leído",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to read"
+   ]
+  },
+  {
+   "id": "es-v-0044",
+   "pos": "verb",
+   "target": "escribir",
+   "present": [
+    "escribo",
+    "escribes",
+    "escribe",
+    "escribimos",
+    "escriben"
+   ],
+   "participle": "escrito",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to write"
+   ]
+  },
+  {
+   "id": "es-n-0105",
+   "pos": "noun",
+   "target": "tarde",
+   "gender": "f",
+   "plural": "tardes",
+   "en": [
+    "afternoon"
+   ]
+  },
+  {
+   "id": "es-n-0106",
+   "pos": "noun",
+   "target": "noche",
+   "gender": "f",
+   "plural": "noches",
+   "en": [
+    "night",
+    "evening"
+   ]
+  },
+  {
+   "id": "es-n-0107",
+   "pos": "noun",
+   "target": "hora",
+   "gender": "f",
+   "plural": "horas",
+   "en": [
+    "hour",
+    "time"
+   ]
+  },
+  {
+   "id": "es-n-0108",
+   "pos": "noun",
+   "target": "minuto",
+   "gender": "m",
+   "plural": "minutos",
+   "en": [
+    "minute"
+   ]
+  },
+  {
+   "id": "es-n-0109",
+   "pos": "noun",
+   "target": "semana",
+   "gender": "f",
+   "plural": "semanas",
+   "en": [
+    "week"
+   ]
+  },
+  {
+   "id": "es-n-0110",
+   "pos": "noun",
+   "target": "película",
+   "gender": "f",
+   "plural": "películas",
+   "en": [
+    "movie",
+    "film"
+   ]
+  },
+  {
+   "id": "es-n-0111",
+   "pos": "noun",
+   "target": "escuela",
+   "gender": "f",
+   "plural": "escuelas",
+   "en": [
+    "school"
+   ]
+  },
+  {
+   "id": "es-n-0112",
+   "pos": "noun",
+   "target": "fin de semana",
+   "gender": "m",
+   "plural": "fines de semana",
+   "en": [
+    "weekend"
+   ]
+  },
+  {
+   "id": "es-w-0071",
+   "pos": "word",
+   "target": "cuándo",
+   "en": [
+    "when"
+   ]
+  },
+  {
+   "id": "es-w-0072",
+   "pos": "word",
+   "target": "temprano",
+   "en": [
+    "early"
+   ]
+  },
+  {
+   "id": "es-w-0073",
+   "pos": "word",
+   "target": "tarde",
+   "en": [
+    "late"
+   ]
+  },
+  {
+   "id": "es-w-0074",
+   "pos": "word",
+   "target": "después",
+   "en": [
+    "after",
+    "later"
+   ]
+  },
+  {
+   "id": "es-w-0075",
+   "pos": "word",
+   "target": "antes",
+   "en": [
+    "before"
+   ]
+  },
+  {
+   "id": "es-w-0076",
+   "pos": "word",
+   "target": "primero",
+   "en": [
+    "first"
+   ]
+  },
+  {
+   "id": "es-w-0077",
+   "pos": "word",
+   "target": "nunca",
+   "en": [
+    "never"
+   ]
+  },
+  {
+   "id": "es-w-0078",
+   "pos": "word",
+   "target": "todos los días",
+   "en": [
+    "every day"
+   ]
+  },
+  {
+   "id": "es-w-0079",
+   "pos": "word",
+   "target": "a casa",
+   "en": [
+    "home"
+   ],
+   "note": "Going home. At home is en casa."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0043",
+   "target": "Me levanto a las seis.",
+   "en": [
+    "I get up at six."
+   ],
+   "grammar": [
+    "es-g-reflexivos"
+   ],
+   "uses": [
+    "es-v-0032",
+    "es-w-0064",
+    "es-w-0012"
+   ]
+  },
+  {
+   "id": "es-s-0044",
+   "target": "¿Cuándo empieza la película?",
+   "en": [
+    "When does the movie start?"
+   ],
+   "grammar": [
+    "es-g-reflexivos"
+   ],
+   "uses": [
+    "es-w-0071",
+    "es-v-0036",
+    "es-n-0110"
+   ]
+  },
+  {
+   "id": "es-s-0045",
+   "target": "Voy a casa ahora.",
+   "en": [
+    "I am going home now."
+   ],
+   "grammar": [
+    "es-g-reflexivos"
+   ],
+   "uses": [
+    "es-v-0038",
+    "es-w-0064",
+    "es-n-0005",
+    "es-w-0050",
+    "es-w-0079"
+   ]
+  },
+  {
+   "id": "es-s-0046",
+   "target": "Nunca me levanto temprano.",
+   "en": [
+    "I never get up early."
+   ],
+   "grammar": [
+    "es-g-reflexivos"
+   ],
+   "uses": [
+    "es-w-0077",
+    "es-v-0032",
+    "es-w-0072"
+   ]
+  },
+  {
+   "id": "es-s-0047",
+   "target": "El sábado salgo con mis amigos.",
+   "en": [
+    "On Saturday I go out with my friends."
+   ],
+   "grammar": [
+    "es-g-reflexivos"
+   ],
+   "uses": [
+    "es-w-0039",
+    "es-v-0039",
+    "es-w-0060",
+    "es-w-0055",
+    "es-n-0048"
+   ]
+  },
+  {
+   "id": "es-s-0048",
+   "target": "Primero me baño y después desayuno.",
+   "en": [
+    "First I shower and then I have breakfast."
+   ],
+   "grammar": [
+    "es-g-reflexivos"
+   ],
+   "uses": [
+    "es-w-0076",
+    "es-n-0089",
+    "es-w-0003",
+    "es-w-0074",
+    "es-n-0081"
+   ]
+  },
+  {
+   "id": "es-s-0049",
+   "target": "Trabajamos todos los días.",
+   "en": [
+    "We work every day."
+   ],
+   "grammar": [
+    "es-g-reflexivos"
+   ],
+   "uses": [
+    "es-v-0003",
+    "es-n-0022",
+    "es-w-0078"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Making plans",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "¡Hola! ¿Qué haces el sábado?",
+     "en": "Hi! What are you doing on Saturday?"
+    },
+    {
+     "options": [
+      {
+       "target": "El sábado trabajo.",
+       "en": "On Saturday I work.",
+       "correct": true
+      },
+      {
+       "target": "En sábado trabajo.",
+       "en": "On Saturday I work.",
+       "correct": false,
+       "feedback": "For on Saturday, say el sábado."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Y el domingo? ¿Vamos al cine?",
+     "en": "And Sunday? Shall we go to the movies?"
+    },
+    {
+     "options": [
+      {
+       "target": "¡Sí, vamos! ¿A qué hora?",
+       "en": "Yes, let's go! What time?",
+       "correct": true
+      },
+      {
+       "target": "¡Sí, van! ¿A qué hora?",
+       "en": "Yes, they go! What time?",
+       "correct": false,
+       "feedback": "Van means they go. Let's go is vamos."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "A las ocho.",
+     "en": "At eight."
+    },
+    {
+     "options": [
+      {
+       "target": "Perfecto. ¡Hasta el domingo!",
+       "en": "Perfect. See you Sunday!",
+       "correct": true
+      },
+      {
+       "target": "Perfecto. ¡Hasta ayer!",
+       "en": "Perfect. See you yesterday!",
+       "correct": false,
+       "feedback": "Ayer means yesterday."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Dinner is often light and late, around 8 or 9 at night, or later on weekends."
+ ]
+}

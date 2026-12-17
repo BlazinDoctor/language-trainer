@@ -315,6 +315,68 @@
    "en": [
     "here"
    ]
+  },
+  {
+   "id": "de-w-0129",
+   "pos": "word",
+   "target": "ich",
+   "en": [
+    "I"
+   ]
+  },
+  {
+   "id": "de-w-0130",
+   "pos": "word",
+   "target": "du",
+   "en": [
+    "you, to a friend",
+    "you"
+   ]
+  },
+  {
+   "id": "de-w-0131",
+   "pos": "word",
+   "target": "Sie",
+   "en": [
+    "you, to a stranger",
+    "you"
+   ],
+   "note": "Always with a capital S."
+  },
+  {
+   "id": "de-w-0132",
+   "pos": "word",
+   "target": "woher",
+   "en": [
+    "where from"
+   ]
+  },
+  {
+   "id": "de-w-0133",
+   "pos": "word",
+   "target": "aus",
+   "en": [
+    "from",
+    "out of"
+   ]
+  },
+  {
+   "id": "de-p-0039",
+   "pos": "phrase",
+   "target": "das ist",
+   "en": [
+    "this is",
+    "that is"
+   ]
+  },
+  {
+   "id": "de-p-0040",
+   "pos": "phrase",
+   "target": "ein bisschen",
+   "en": [
+    "a little",
+    "a bit"
+   ]
   }
  ],
  "sentences": [
@@ -325,6 +387,7 @@
     "My name is Anna."
    ],
    "uses": [
+    "de-w-0129",
     "de-v-0002"
    ],
    "grammar": [
@@ -338,6 +401,7 @@
     "I am tired."
    ],
    "uses": [
+    "de-w-0129",
     "de-v-0001",
     "de-a-0001"
    ],
@@ -353,6 +417,7 @@
    ],
    "uses": [
     "de-v-0001",
+    "de-w-0130",
     "de-a-0001"
    ],
    "grammar": [
@@ -380,7 +445,9 @@
     "Where do you come from?"
    ],
    "uses": [
-    "de-v-0003"
+    "de-w-0132",
+    "de-v-0003",
+    "de-w-0130"
    ],
    "grammar": [
     "de-g-sein"
@@ -393,11 +460,170 @@
     "I come from the USA."
    ],
    "uses": [
-    "de-v-0003"
+    "de-w-0129",
+    "de-v-0003",
+    "de-w-0133"
    ],
    "grammar": [
     "de-g-sein"
    ]
+  },
+  {
+   "id": "de-s-0018",
+   "target": "Das ist Anna.",
+   "en": [
+    "This is Anna."
+   ],
+   "grammar": [
+    "de-g-sein"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-p-0039"
+   ]
+  },
+  {
+   "id": "de-s-0019",
+   "target": "Ich verstehe nicht, langsamer, bitte.",
+   "en": [
+    "I don't understand, slower, please."
+   ],
+   "grammar": [
+    "de-g-sein"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-w-0005",
+    "de-p-0016",
+    "de-p-0018"
+   ]
   }
+ ],
+ "dialogues": [
+  {
+   "title": "A first meeting",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Hallo! Ich heiße Lukas. Wie heißt du?",
+     "en": "Hi! My name is Lukas. What is your name?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich heiße Alex. Freut mich!",
+       "en": "My name is Alex. Nice to meet you!",
+       "correct": true
+      },
+      {
+       "target": "Ich bin müde.",
+       "en": "I am tired.",
+       "correct": false,
+       "feedback": "That says you are tired. Ich heiße gives your name."
+      },
+      {
+       "target": "Auf Wiedersehen!",
+       "en": "Goodbye!",
+       "correct": false,
+       "feedback": "That ends the conversation before it starts."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Freut mich auch! Woher kommst du?",
+     "en": "Nice to meet you too! Where are you from?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich komme aus den USA.",
+       "en": "I come from the USA.",
+       "correct": true
+      },
+      {
+       "target": "Du kommst aus den USA.",
+       "en": "You come from the USA.",
+       "correct": false,
+       "feedback": "Du means you. For yourself, say ich komme."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Cool! Sprichst du Deutsch?",
+     "en": "Cool! Do you speak German?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, ein bisschen.",
+       "en": "Yes, a little.",
+       "correct": true
+      },
+      {
+       "target": "Ja, gute Nacht.",
+       "en": "Yes, good night.",
+       "correct": false,
+       "feedback": "Gute Nacht is only for bedtime."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "At a hotel desk",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Abend! Wie heißen Sie, bitte?",
+     "en": "Good evening! What is your name, please?"
+    },
+    {
+     "options": [
+      {
+       "target": "Guten Abend! Ich heiße Alex Miller.",
+       "en": "Good evening! My name is Alex Miller.",
+       "correct": true
+      },
+      {
+       "target": "Guten Abend! Wie heißt du?",
+       "en": "Good evening! What's your name?",
+       "correct": false,
+       "feedback": "Answer the question first. And at a hotel desk, use Sie, not du."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Willkommen! Verstehen Sie Deutsch?",
+     "en": "Welcome! Do you understand German?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ein bisschen. Langsamer, bitte.",
+       "en": "A little. Slower, please.",
+       "correct": true
+      },
+      {
+       "target": "Nein, danke.",
+       "en": "No, thank you.",
+       "correct": false,
+       "feedback": "Nein, danke turns down an offer. Here you want to ask for slower speech."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Natürlich! Gute Nacht!",
+     "en": "Of course! Good night!"
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "In shops and waiting rooms, people often say a general \"Guten Tag\" or \"Hallo\" to everyone when they walk in.",
+  "Use Sie with adults you don't know until they offer du. Between young people, du is normal from the start."
  ]
 }

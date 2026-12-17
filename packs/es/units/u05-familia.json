@@ -1,0 +1,589 @@
+{
+ "id": "es-u05",
+ "title": "Family and people",
+ "level": "A1",
+ "goals": [
+  "Talk about your family",
+  "Say my, your, his and her"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-posesivos",
+   "title": "mi, tu, su",
+   "body": "My is mi, your is tu, and su covers his, her, their and the polite your. They add -s when the thing is plural: mi hermano, mis hermanos. Our is nuestro, and it changes with the noun: nuestro hijo, nuestra hija. There is no apostrophe s in Spanish. Say the house of Ana: la casa de Ana. For age, use tener, to have: Tengo veinte años, literally I have twenty years.",
+   "examples": [
+    {
+     "target": "Mi hermana es alta.",
+     "en": "My sister is tall."
+    },
+    {
+     "target": "Sus padres viven aquí.",
+     "en": "His parents live here."
+    },
+    {
+     "target": "Tengo treinta años.",
+     "en": "I am thirty years old."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-n-0037",
+   "pos": "noun",
+   "target": "familia",
+   "gender": "f",
+   "plural": "familias",
+   "en": [
+    "family"
+   ]
+  },
+  {
+   "id": "es-n-0038",
+   "pos": "noun",
+   "target": "madre",
+   "gender": "f",
+   "plural": "madres",
+   "en": [
+    "mother"
+   ]
+  },
+  {
+   "id": "es-n-0039",
+   "pos": "noun",
+   "target": "padre",
+   "gender": "m",
+   "plural": "padres",
+   "en": [
+    "father"
+   ],
+   "note": "Los padres means the parents."
+  },
+  {
+   "id": "es-n-0040",
+   "pos": "noun",
+   "target": "hermano",
+   "gender": "m",
+   "plural": "hermanos",
+   "en": [
+    "brother"
+   ]
+  },
+  {
+   "id": "es-n-0041",
+   "pos": "noun",
+   "target": "hermana",
+   "gender": "f",
+   "plural": "hermanas",
+   "en": [
+    "sister"
+   ]
+  },
+  {
+   "id": "es-n-0042",
+   "pos": "noun",
+   "target": "hijo",
+   "gender": "m",
+   "plural": "hijos",
+   "en": [
+    "son"
+   ],
+   "note": "Los hijos can mean sons or children."
+  },
+  {
+   "id": "es-n-0043",
+   "pos": "noun",
+   "target": "hija",
+   "gender": "f",
+   "plural": "hijas",
+   "en": [
+    "daughter"
+   ]
+  },
+  {
+   "id": "es-n-0044",
+   "pos": "noun",
+   "target": "abuelo",
+   "gender": "m",
+   "plural": "abuelos",
+   "en": [
+    "grandfather"
+   ]
+  },
+  {
+   "id": "es-n-0045",
+   "pos": "noun",
+   "target": "abuela",
+   "gender": "f",
+   "plural": "abuelas",
+   "en": [
+    "grandmother"
+   ]
+  },
+  {
+   "id": "es-n-0046",
+   "pos": "noun",
+   "target": "tío",
+   "gender": "m",
+   "plural": "tíos",
+   "en": [
+    "uncle"
+   ]
+  },
+  {
+   "id": "es-n-0047",
+   "pos": "noun",
+   "target": "tía",
+   "gender": "f",
+   "plural": "tías",
+   "en": [
+    "aunt"
+   ]
+  },
+  {
+   "id": "es-n-0048",
+   "pos": "noun",
+   "target": "amigo",
+   "gender": "m",
+   "plural": "amigos",
+   "en": [
+    "friend"
+   ],
+   "note": "A woman is la amiga."
+  },
+  {
+   "id": "es-n-0049",
+   "pos": "noun",
+   "target": "novio",
+   "gender": "m",
+   "plural": "novios",
+   "en": [
+    "boyfriend"
+   ]
+  },
+  {
+   "id": "es-n-0050",
+   "pos": "noun",
+   "target": "novia",
+   "gender": "f",
+   "plural": "novias",
+   "en": [
+    "girlfriend"
+   ]
+  },
+  {
+   "id": "es-n-0051",
+   "pos": "noun",
+   "target": "esposo",
+   "gender": "m",
+   "plural": "esposos",
+   "en": [
+    "husband"
+   ]
+  },
+  {
+   "id": "es-n-0052",
+   "pos": "noun",
+   "target": "esposa",
+   "gender": "f",
+   "plural": "esposas",
+   "en": [
+    "wife"
+   ]
+  },
+  {
+   "id": "es-n-0053",
+   "pos": "noun",
+   "target": "niño",
+   "gender": "m",
+   "plural": "niños",
+   "en": [
+    "boy",
+    "child"
+   ]
+  },
+  {
+   "id": "es-n-0054",
+   "pos": "noun",
+   "target": "niña",
+   "gender": "f",
+   "plural": "niñas",
+   "en": [
+    "girl"
+   ]
+  },
+  {
+   "id": "es-n-0055",
+   "pos": "noun",
+   "target": "nombre",
+   "gender": "m",
+   "plural": "nombres",
+   "en": [
+    "name"
+   ]
+  },
+  {
+   "id": "es-n-0056",
+   "pos": "noun",
+   "target": "año",
+   "gender": "m",
+   "plural": "años",
+   "en": [
+    "year"
+   ]
+  },
+  {
+   "id": "es-n-0057",
+   "pos": "noun",
+   "target": "gente",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "people"
+   ],
+   "note": "Takes a singular verb: La gente es amable."
+  },
+  {
+   "id": "es-n-0058",
+   "pos": "noun",
+   "target": "cumpleaños",
+   "gender": "m",
+   "plural": "cumpleaños",
+   "en": [
+    "birthday"
+   ]
+  },
+  {
+   "id": "es-w-0055",
+   "pos": "word",
+   "target": "mi",
+   "en": [
+    "my"
+   ]
+  },
+  {
+   "id": "es-w-0056",
+   "pos": "word",
+   "target": "tu",
+   "en": [
+    "your"
+   ]
+  },
+  {
+   "id": "es-w-0057",
+   "pos": "word",
+   "target": "su",
+   "en": [
+    "his",
+    "her",
+    "your"
+   ]
+  },
+  {
+   "id": "es-w-0058",
+   "pos": "word",
+   "target": "nuestro",
+   "en": [
+    "our"
+   ]
+  },
+  {
+   "id": "es-w-0059",
+   "pos": "word",
+   "target": "quién",
+   "en": [
+    "who"
+   ]
+  },
+  {
+   "id": "es-w-0060",
+   "pos": "word",
+   "target": "con",
+   "en": [
+    "with"
+   ]
+  },
+  {
+   "id": "es-w-0061",
+   "pos": "word",
+   "target": "juntos",
+   "en": [
+    "together"
+   ]
+  },
+  {
+   "id": "es-a-0010",
+   "pos": "adjective",
+   "target": "joven",
+   "en": [
+    "young"
+   ]
+  },
+  {
+   "id": "es-a-0011",
+   "pos": "adjective",
+   "target": "amable",
+   "en": [
+    "kind",
+    "nice"
+   ]
+  },
+  {
+   "id": "es-a-0012",
+   "pos": "adjective",
+   "target": "alto",
+   "en": [
+    "tall",
+    "high"
+   ]
+  },
+  {
+   "id": "es-a-0013",
+   "pos": "adjective",
+   "target": "casado",
+   "en": [
+    "married"
+   ]
+  },
+  {
+   "id": "es-a-0014",
+   "pos": "adjective",
+   "target": "feliz",
+   "en": [
+    "happy"
+   ]
+  },
+  {
+   "id": "es-v-0017",
+   "pos": "verb",
+   "target": "tener",
+   "present": [
+    "tengo",
+    "tienes",
+    "tiene",
+    "tenemos",
+    "tienen"
+   ],
+   "participle": "tenido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to have"
+   ]
+  },
+  {
+   "id": "es-v-0018",
+   "pos": "verb",
+   "target": "amar",
+   "present": [
+    "amo",
+    "amas",
+    "ama",
+    "amamos",
+    "aman"
+   ],
+   "participle": "amado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to love"
+   ]
+  },
+  {
+   "id": "es-v-0019",
+   "pos": "verb",
+   "target": "conocer",
+   "present": [
+    "conozco",
+    "conoces",
+    "conoce",
+    "conocemos",
+    "conocen"
+   ],
+   "participle": "conocido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to know a person",
+    "to know"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0022",
+   "target": "Es mi madre.",
+   "en": [
+    "She is my mother."
+   ],
+   "grammar": [
+    "es-g-posesivos"
+   ],
+   "uses": [
+    "es-w-0055",
+    "es-n-0038"
+   ]
+  },
+  {
+   "id": "es-s-0023",
+   "target": "Tengo dos hermanos.",
+   "en": [
+    "I have two brothers."
+   ],
+   "grammar": [
+    "es-g-posesivos"
+   ],
+   "uses": [
+    "es-v-0017",
+    "es-w-0008",
+    "es-n-0040"
+   ]
+  },
+  {
+   "id": "es-s-0024",
+   "target": "¿Cuántos años tienes?",
+   "en": [
+    "How old are you?"
+   ],
+   "grammar": [
+    "es-g-posesivos"
+   ],
+   "uses": [
+    "es-n-0056",
+    "es-v-0017"
+   ]
+  },
+  {
+   "id": "es-s-0025",
+   "target": "Mi hija tiene cinco años.",
+   "en": [
+    "My daughter is five years old."
+   ],
+   "grammar": [
+    "es-g-posesivos"
+   ],
+   "uses": [
+    "es-w-0055",
+    "es-n-0043",
+    "es-v-0017",
+    "es-w-0011",
+    "es-n-0056"
+   ]
+  },
+  {
+   "id": "es-s-0026",
+   "target": "¿Quién es?",
+   "en": [
+    "Who is it?"
+   ],
+   "grammar": [
+    "es-g-posesivos"
+   ],
+   "uses": [
+    "es-w-0059"
+   ]
+  },
+  {
+   "id": "es-s-0027",
+   "target": "Nuestro perro es muy viejo.",
+   "en": [
+    "Our dog is very old."
+   ],
+   "grammar": [
+    "es-g-posesivos"
+   ],
+   "uses": [
+    "es-w-0058",
+    "es-n-0018",
+    "es-w-0045",
+    "es-a-0004"
+   ]
+  },
+  {
+   "id": "es-s-0028",
+   "target": "Vivimos juntos.",
+   "en": [
+    "We live together."
+   ],
+   "grammar": [
+    "es-g-posesivos"
+   ],
+   "uses": [
+    "es-v-0005",
+    "es-w-0061"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Looking at photos",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "¿Quién es?",
+     "en": "Who is it?"
+    },
+    {
+     "options": [
+      {
+       "target": "Es mi hermana.",
+       "en": "She is my sister.",
+       "correct": true
+      },
+      {
+       "target": "Es mis hermana.",
+       "en": "She is my sister.",
+       "correct": false,
+       "feedback": "Mis is for more than one. For one sister it is mi."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Cuántos años tiene?",
+     "en": "How old is she?"
+    },
+    {
+     "options": [
+      {
+       "target": "Tiene veinte años.",
+       "en": "She is twenty years old.",
+       "correct": true
+      },
+      {
+       "target": "Es veinte años.",
+       "en": "She is twenty years.",
+       "correct": false,
+       "feedback": "Spanish uses tener for age: tiene veinte años."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Y son tus padres?",
+     "en": "And are they your parents?"
+    },
+    {
+     "options": [
+      {
+       "target": "Sí, son mis padres.",
+       "en": "Yes, they are my parents.",
+       "correct": true
+      },
+      {
+       "target": "Sí, son tus padres.",
+       "en": "Yes, they are your parents.",
+       "correct": false,
+       "feedback": "They are your own parents, so say mis."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Many people have two last names, the first from the father and the second from the mother. Use the first one if you use only one."
+ ]
+}

@@ -1,0 +1,581 @@
+{
+ "id": "es-u09",
+ "title": "Travel, transport and weather",
+ "level": "A1",
+ "goals": [
+  "Get around",
+  "Say what you can and have to do"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-poder",
+   "title": "poder and tener que",
+   "body": "Poder means can: puedo, puedes, puede, podemos, pueden. Put the second verb right after it in its full form: ¿Puedo entrar? For have to, use tener que: Tengo que trabajar. For weather, use hace with heat, cold, sun and wind: Hace calor. Hace frío. For rain and snow, use the verb: Llueve. Nieva. To say you feel hot or cold yourself, use tener: Tengo frío.",
+   "examples": [
+    {
+     "target": "¿Puedes ayudarme?",
+     "en": "Can you help me?"
+    },
+    {
+     "target": "Tengo que manejar.",
+     "en": "I have to drive."
+    },
+    {
+     "target": "Hoy hace frío.",
+     "en": "It is cold today."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-v-0045",
+   "pos": "verb",
+   "target": "poder",
+   "present": [
+    "puedo",
+    "puedes",
+    "puede",
+    "podemos",
+    "pueden"
+   ],
+   "participle": "podido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "can",
+    "to be able to"
+   ]
+  },
+  {
+   "id": "es-v-0046",
+   "pos": "verb",
+   "target": "viajar",
+   "present": [
+    "viajo",
+    "viajas",
+    "viaja",
+    "viajamos",
+    "viajan"
+   ],
+   "participle": "viajado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to travel"
+   ]
+  },
+  {
+   "id": "es-v-0047",
+   "pos": "verb",
+   "target": "llegar",
+   "present": [
+    "llego",
+    "llegas",
+    "llega",
+    "llegamos",
+    "llegan"
+   ],
+   "participle": "llegado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to arrive"
+   ]
+  },
+  {
+   "id": "es-v-0048",
+   "pos": "verb",
+   "target": "volar",
+   "present": [
+    "vuelo",
+    "vuelas",
+    "vuela",
+    "volamos",
+    "vuelan"
+   ],
+   "participle": "volado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to fly"
+   ]
+  },
+  {
+   "id": "es-v-0049",
+   "pos": "verb",
+   "target": "volver",
+   "present": [
+    "vuelvo",
+    "vuelves",
+    "vuelve",
+    "volvemos",
+    "vuelven"
+   ],
+   "participle": "vuelto",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to return",
+    "to come back"
+   ]
+  },
+  {
+   "id": "es-v-0050",
+   "pos": "verb",
+   "target": "ayudar",
+   "present": [
+    "ayudo",
+    "ayudas",
+    "ayuda",
+    "ayudamos",
+    "ayudan"
+   ],
+   "participle": "ayudado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to help"
+   ]
+  },
+  {
+   "id": "es-n-0113",
+   "pos": "noun",
+   "target": "tren",
+   "gender": "m",
+   "plural": "trenes",
+   "en": [
+    "train"
+   ]
+  },
+  {
+   "id": "es-n-0114",
+   "pos": "noun",
+   "target": "autobús",
+   "gender": "m",
+   "plural": "autobuses",
+   "en": [
+    "bus"
+   ]
+  },
+  {
+   "id": "es-n-0115",
+   "pos": "noun",
+   "target": "estación",
+   "gender": "f",
+   "plural": "estaciones",
+   "en": [
+    "station",
+    "season"
+   ]
+  },
+  {
+   "id": "es-n-0116",
+   "pos": "noun",
+   "target": "aeropuerto",
+   "gender": "m",
+   "plural": "aeropuertos",
+   "en": [
+    "airport"
+   ]
+  },
+  {
+   "id": "es-n-0117",
+   "pos": "noun",
+   "target": "avión",
+   "gender": "m",
+   "plural": "aviones",
+   "en": [
+    "airplane"
+   ]
+  },
+  {
+   "id": "es-n-0118",
+   "pos": "noun",
+   "target": "bicicleta",
+   "gender": "f",
+   "plural": "bicicletas",
+   "en": [
+    "bicycle",
+    "bike"
+   ]
+  },
+  {
+   "id": "es-n-0119",
+   "pos": "noun",
+   "target": "taxi",
+   "gender": "m",
+   "plural": "taxis",
+   "en": [
+    "taxi"
+   ]
+  },
+  {
+   "id": "es-n-0120",
+   "pos": "noun",
+   "target": "boleto",
+   "gender": "m",
+   "plural": "boletos",
+   "en": [
+    "ticket"
+   ],
+   "note": "In Spain it is billete."
+  },
+  {
+   "id": "es-n-0121",
+   "pos": "noun",
+   "target": "maleta",
+   "gender": "f",
+   "plural": "maletas",
+   "en": [
+    "suitcase"
+   ]
+  },
+  {
+   "id": "es-n-0122",
+   "pos": "noun",
+   "target": "carretera",
+   "gender": "f",
+   "plural": "carreteras",
+   "en": [
+    "highway",
+    "road"
+   ]
+  },
+  {
+   "id": "es-n-0123",
+   "pos": "noun",
+   "target": "gasolinera",
+   "gender": "f",
+   "plural": "gasolineras",
+   "en": [
+    "gas station"
+   ]
+  },
+  {
+   "id": "es-n-0124",
+   "pos": "noun",
+   "target": "clima",
+   "gender": "m",
+   "plural": "climas",
+   "en": [
+    "weather",
+    "climate"
+   ]
+  },
+  {
+   "id": "es-n-0125",
+   "pos": "noun",
+   "target": "sol",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "sun"
+   ]
+  },
+  {
+   "id": "es-n-0126",
+   "pos": "noun",
+   "target": "lluvia",
+   "gender": "f",
+   "plural": "lluvias",
+   "en": [
+    "rain"
+   ]
+  },
+  {
+   "id": "es-n-0127",
+   "pos": "noun",
+   "target": "nieve",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "snow"
+   ]
+  },
+  {
+   "id": "es-n-0128",
+   "pos": "noun",
+   "target": "viento",
+   "gender": "m",
+   "plural": "vientos",
+   "en": [
+    "wind"
+   ]
+  },
+  {
+   "id": "es-n-0129",
+   "pos": "noun",
+   "target": "verano",
+   "gender": "m",
+   "plural": "veranos",
+   "en": [
+    "summer"
+   ]
+  },
+  {
+   "id": "es-n-0130",
+   "pos": "noun",
+   "target": "invierno",
+   "gender": "m",
+   "plural": "inviernos",
+   "en": [
+    "winter"
+   ]
+  },
+  {
+   "id": "es-n-0131",
+   "pos": "noun",
+   "target": "primavera",
+   "gender": "f",
+   "plural": "primaveras",
+   "en": [
+    "spring"
+   ]
+  },
+  {
+   "id": "es-n-0132",
+   "pos": "noun",
+   "target": "otoño",
+   "gender": "m",
+   "plural": "otoños",
+   "en": [
+    "fall",
+    "autumn"
+   ]
+  },
+  {
+   "id": "es-w-0080",
+   "pos": "word",
+   "target": "quizás",
+   "en": [
+    "maybe",
+    "perhaps"
+   ]
+  },
+  {
+   "id": "es-w-0081",
+   "pos": "word",
+   "target": "tener que",
+   "en": [
+    "to have to"
+   ]
+  },
+  {
+   "id": "es-w-0082",
+   "pos": "word",
+   "target": "para",
+   "en": [
+    "for",
+    "in order to"
+   ]
+  },
+  {
+   "id": "es-p-0024",
+   "pos": "phrase",
+   "target": "hace calor",
+   "en": [
+    "it's hot"
+   ]
+  },
+  {
+   "id": "es-p-0025",
+   "pos": "phrase",
+   "target": "hace frío",
+   "en": [
+    "it's cold"
+   ]
+  },
+  {
+   "id": "es-p-0026",
+   "pos": "phrase",
+   "target": "está lloviendo",
+   "en": [
+    "it's raining"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0050",
+   "target": "¿Puedes ayudarme?",
+   "en": [
+    "Can you help me?"
+   ],
+   "grammar": [
+    "es-g-poder"
+   ],
+   "uses": [
+    "es-v-0045"
+   ]
+  },
+  {
+   "id": "es-s-0051",
+   "target": "Tengo que trabajar mañana.",
+   "en": [
+    "I have to work tomorrow."
+   ],
+   "grammar": [
+    "es-g-poder"
+   ],
+   "uses": [
+    "es-v-0017",
+    "es-v-0003",
+    "es-w-0042"
+   ]
+  },
+  {
+   "id": "es-s-0052",
+   "target": "En invierno hace mucho frío.",
+   "en": [
+    "In winter it is very cold."
+   ],
+   "grammar": [
+    "es-g-poder"
+   ],
+   "uses": [
+    "es-w-0054",
+    "es-n-0130",
+    "es-v-0015",
+    "es-w-0046",
+    "es-a-0017"
+   ]
+  },
+  {
+   "id": "es-s-0053",
+   "target": "El tren llega a las nueve.",
+   "en": [
+    "The train arrives at nine."
+   ],
+   "grammar": [
+    "es-g-poder"
+   ],
+   "uses": [
+    "es-n-0113",
+    "es-v-0047",
+    "es-w-0064",
+    "es-w-0015"
+   ]
+  },
+  {
+   "id": "es-s-0054",
+   "target": "Quiero viajar a México.",
+   "en": [
+    "I want to travel to Mexico."
+   ],
+   "grammar": [
+    "es-g-poder"
+   ],
+   "uses": [
+    "es-v-0022",
+    "es-v-0046",
+    "es-w-0064"
+   ]
+  },
+  {
+   "id": "es-s-0055",
+   "target": "¿Dónde está la estación?",
+   "en": [
+    "Where is the station?"
+   ],
+   "grammar": [
+    "es-g-poder"
+   ],
+   "uses": [
+    "es-w-0044",
+    "es-v-0026",
+    "es-n-0115"
+   ]
+  },
+  {
+   "id": "es-s-0056",
+   "target": "El autobús sale a las diez.",
+   "en": [
+    "The bus leaves at ten."
+   ],
+   "grammar": [
+    "es-g-poder"
+   ],
+   "uses": [
+    "es-n-0114",
+    "es-v-0039",
+    "es-w-0064",
+    "es-w-0016"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Buying a bus ticket",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Buenos días. ¿Adónde va?",
+     "en": "Good morning. Where are you going?"
+    },
+    {
+     "options": [
+      {
+       "target": "Quisiera un boleto para Puebla.",
+       "en": "I would like a ticket to Puebla.",
+       "correct": true
+      },
+      {
+       "target": "Quisiera un zapato para Puebla.",
+       "en": "I would like a shoe to Puebla.",
+       "correct": false,
+       "feedback": "A ticket is un boleto."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Para hoy o para mañana?",
+     "en": "For today or for tomorrow?"
+    },
+    {
+     "options": [
+      {
+       "target": "Para hoy. ¿A qué hora sale?",
+       "en": "For today. What time does it leave?",
+       "correct": true
+      },
+      {
+       "target": "Para ayer. ¿A qué hora sale?",
+       "en": "For yesterday. What time does it leave?",
+       "correct": false,
+       "feedback": "Ayer means yesterday."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Sale a las once.",
+     "en": "It leaves at eleven."
+    },
+    {
+     "options": [
+      {
+       "target": "Gracias. ¿Cuánto cuesta?",
+       "en": "Thank you. How much is it?",
+       "correct": true
+      },
+      {
+       "target": "Gracias. ¿Cuántos años tiene?",
+       "en": "Thank you. How old are you?",
+       "correct": false,
+       "feedback": "That asks for someone's age. For a price, ask cuánto cuesta."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Long-distance buses are often the main way to travel between cities, and first-class ones are very comfortable.",
+  "Temperatures are in Celsius and distances in kilometers."
+ ]
+}

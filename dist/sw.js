@@ -1,6 +1,6 @@
 // Keeps the app working with no signal. Voice clips are saved separately by the
 // app itself (cache "lt-audio"), so an app update never downloads them again.
-const APP = 'lt-app-1a561479bb';
+const APP = 'lt-app-df1319df4d';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', event => {

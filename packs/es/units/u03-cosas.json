@@ -1,0 +1,492 @@
+{
+ "id": "es-u03",
+ "title": "Things and their genders",
+ "level": "A1",
+ "goals": [
+  "Name everyday objects",
+  "Use el, la, los and las"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-genero",
+   "title": "el and la",
+   "body": "Every Spanish noun is masculine or feminine, and the word for the matches: el for masculine, la for feminine. Most nouns in -o are masculine and most in -a are feminine, with a few exceptions like el día and la mano. In the plural they become los and las, and the noun adds -s, or -es after a consonant: los libros, las ciudades. Adjectives usually come after the noun and match it: la casa blanca, los zapatos negros. A or an is un or una.",
+   "examples": [
+    {
+     "target": "el libro",
+     "en": "the book"
+    },
+    {
+     "target": "la mesa",
+     "en": "the table"
+    },
+    {
+     "target": "La casa es pequeña.",
+     "en": "The house is small."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-n-0001",
+   "pos": "noun",
+   "target": "mesa",
+   "gender": "f",
+   "plural": "mesas",
+   "en": [
+    "table"
+   ]
+  },
+  {
+   "id": "es-n-0002",
+   "pos": "noun",
+   "target": "silla",
+   "gender": "f",
+   "plural": "sillas",
+   "en": [
+    "chair"
+   ]
+  },
+  {
+   "id": "es-n-0003",
+   "pos": "noun",
+   "target": "puerta",
+   "gender": "f",
+   "plural": "puertas",
+   "en": [
+    "door"
+   ]
+  },
+  {
+   "id": "es-n-0004",
+   "pos": "noun",
+   "target": "ventana",
+   "gender": "f",
+   "plural": "ventanas",
+   "en": [
+    "window"
+   ]
+  },
+  {
+   "id": "es-n-0005",
+   "pos": "noun",
+   "target": "casa",
+   "gender": "f",
+   "plural": "casas",
+   "en": [
+    "house",
+    "home"
+   ]
+  },
+  {
+   "id": "es-n-0006",
+   "pos": "noun",
+   "target": "carro",
+   "gender": "m",
+   "plural": "carros",
+   "en": [
+    "car"
+   ],
+   "note": "In Spain it is el coche."
+  },
+  {
+   "id": "es-n-0007",
+   "pos": "noun",
+   "target": "camión",
+   "gender": "m",
+   "plural": "camiones",
+   "en": [
+    "truck"
+   ],
+   "note": "In Mexico it can also mean a bus."
+  },
+  {
+   "id": "es-n-0008",
+   "pos": "noun",
+   "target": "llave",
+   "gender": "f",
+   "plural": "llaves",
+   "en": [
+    "key"
+   ]
+  },
+  {
+   "id": "es-n-0009",
+   "pos": "noun",
+   "target": "bolsa",
+   "gender": "f",
+   "plural": "bolsas",
+   "en": [
+    "bag"
+   ]
+  },
+  {
+   "id": "es-n-0010",
+   "pos": "noun",
+   "target": "libro",
+   "gender": "m",
+   "plural": "libros",
+   "en": [
+    "book"
+   ]
+  },
+  {
+   "id": "es-n-0011",
+   "pos": "noun",
+   "target": "teléfono",
+   "gender": "m",
+   "plural": "teléfonos",
+   "en": [
+    "phone",
+    "telephone"
+   ]
+  },
+  {
+   "id": "es-n-0012",
+   "pos": "noun",
+   "target": "reloj",
+   "gender": "m",
+   "plural": "relojes",
+   "en": [
+    "clock",
+    "watch"
+   ]
+  },
+  {
+   "id": "es-n-0013",
+   "pos": "noun",
+   "target": "botella",
+   "gender": "f",
+   "plural": "botellas",
+   "en": [
+    "bottle"
+   ]
+  },
+  {
+   "id": "es-n-0014",
+   "pos": "noun",
+   "target": "vaso",
+   "gender": "m",
+   "plural": "vasos",
+   "en": [
+    "glass"
+   ]
+  },
+  {
+   "id": "es-n-0015",
+   "pos": "noun",
+   "target": "taza",
+   "gender": "f",
+   "plural": "tazas",
+   "en": [
+    "cup"
+   ]
+  },
+  {
+   "id": "es-n-0016",
+   "pos": "noun",
+   "target": "lápiz",
+   "gender": "m",
+   "plural": "lápices",
+   "en": [
+    "pencil"
+   ]
+  },
+  {
+   "id": "es-n-0017",
+   "pos": "noun",
+   "target": "zapato",
+   "gender": "m",
+   "plural": "zapatos",
+   "en": [
+    "shoe"
+   ]
+  },
+  {
+   "id": "es-n-0018",
+   "pos": "noun",
+   "target": "perro",
+   "gender": "m",
+   "plural": "perros",
+   "en": [
+    "dog"
+   ]
+  },
+  {
+   "id": "es-n-0019",
+   "pos": "noun",
+   "target": "gato",
+   "gender": "m",
+   "plural": "gatos",
+   "en": [
+    "cat"
+   ]
+  },
+  {
+   "id": "es-n-0020",
+   "pos": "noun",
+   "target": "calle",
+   "gender": "f",
+   "plural": "calles",
+   "en": [
+    "street"
+   ]
+  },
+  {
+   "id": "es-n-0021",
+   "pos": "noun",
+   "target": "ciudad",
+   "gender": "f",
+   "plural": "ciudades",
+   "en": [
+    "city"
+   ]
+  },
+  {
+   "id": "es-n-0022",
+   "pos": "noun",
+   "target": "día",
+   "gender": "m",
+   "plural": "días",
+   "en": [
+    "day"
+   ]
+  },
+  {
+   "id": "es-n-0023",
+   "pos": "noun",
+   "target": "mano",
+   "gender": "f",
+   "plural": "manos",
+   "en": [
+    "hand"
+   ]
+  },
+  {
+   "id": "es-n-0024",
+   "pos": "noun",
+   "target": "hombre",
+   "gender": "m",
+   "plural": "hombres",
+   "en": [
+    "man"
+   ]
+  },
+  {
+   "id": "es-n-0025",
+   "pos": "noun",
+   "target": "mujer",
+   "gender": "f",
+   "plural": "mujeres",
+   "en": [
+    "woman"
+   ]
+  },
+  {
+   "id": "es-n-0026",
+   "pos": "noun",
+   "target": "cosa",
+   "gender": "f",
+   "plural": "cosas",
+   "en": [
+    "thing"
+   ]
+  },
+  {
+   "id": "es-a-0001",
+   "pos": "adjective",
+   "target": "grande",
+   "en": [
+    "big",
+    "large"
+   ]
+  },
+  {
+   "id": "es-a-0002",
+   "pos": "adjective",
+   "target": "pequeño",
+   "en": [
+    "small",
+    "little"
+   ]
+  },
+  {
+   "id": "es-a-0003",
+   "pos": "adjective",
+   "target": "nuevo",
+   "en": [
+    "new"
+   ]
+  },
+  {
+   "id": "es-a-0004",
+   "pos": "adjective",
+   "target": "viejo",
+   "en": [
+    "old"
+   ]
+  },
+  {
+   "id": "es-a-0005",
+   "pos": "adjective",
+   "target": "bueno",
+   "en": [
+    "good"
+   ]
+  },
+  {
+   "id": "es-a-0006",
+   "pos": "adjective",
+   "target": "malo",
+   "en": [
+    "bad"
+   ]
+  },
+  {
+   "id": "es-w-0044",
+   "pos": "word",
+   "target": "dónde",
+   "en": [
+    "where"
+   ]
+  },
+  {
+   "id": "es-w-0045",
+   "pos": "word",
+   "target": "muy",
+   "en": [
+    "very"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0011",
+   "target": "La casa es grande.",
+   "en": [
+    "The house is big."
+   ],
+   "grammar": [
+    "es-g-genero"
+   ],
+   "uses": [
+    "es-n-0005",
+    "es-a-0001"
+   ]
+  },
+  {
+   "id": "es-s-0012",
+   "target": "El perro es pequeño.",
+   "en": [
+    "The dog is small."
+   ],
+   "grammar": [
+    "es-g-genero"
+   ],
+   "uses": [
+    "es-n-0018",
+    "es-a-0002"
+   ]
+  },
+  {
+   "id": "es-s-0013",
+   "target": "El carro es nuevo.",
+   "en": [
+    "The car is new."
+   ],
+   "grammar": [
+    "es-g-genero"
+   ],
+   "uses": [
+    "es-n-0006",
+    "es-a-0003"
+   ]
+  },
+  {
+   "id": "es-s-0014",
+   "target": "La mesa es muy vieja.",
+   "en": [
+    "The table is very old."
+   ],
+   "grammar": [
+    "es-g-genero"
+   ],
+   "uses": [
+    "es-n-0001",
+    "es-w-0045",
+    "es-a-0004"
+   ]
+  },
+  {
+   "id": "es-s-0015",
+   "target": "Es una buena ciudad.",
+   "en": [
+    "It is a good city."
+   ],
+   "grammar": [
+    "es-g-genero"
+   ],
+   "uses": [
+    "es-w-0007",
+    "es-a-0005",
+    "es-n-0021"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Whose bag is it?",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "¿Es tu bolsa?",
+     "en": "Is it your bag?"
+    },
+    {
+     "options": [
+      {
+       "target": "No, la bolsa negra no es mi bolsa.",
+       "en": "No, the black bag is not my bag.",
+       "correct": true
+      },
+      {
+       "target": "No, el bolsa no es mi bolsa.",
+       "en": "No, the bag is not my bag.",
+       "correct": false,
+       "feedback": "Bolsa is feminine, so it is la bolsa."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Y el teléfono?",
+     "en": "And the phone?"
+    },
+    {
+     "options": [
+      {
+       "target": "Sí, es mi teléfono. ¡Gracias!",
+       "en": "Yes, it is my phone. Thanks!",
+       "correct": true
+      },
+      {
+       "target": "Sí, soy mi teléfono. ¡Gracias!",
+       "en": "Yes, I am my phone. Thanks!",
+       "correct": false,
+       "feedback": "Soy means I am. It is is es."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "De nada.",
+     "en": "You're welcome."
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Addresses put the street first and the number after: Calle Juárez 24."
+ ]
+}

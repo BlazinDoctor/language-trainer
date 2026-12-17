@@ -326,6 +326,87 @@
    "en": [
     "where"
    ]
+  },
+  {
+   "id": "de-n-0025",
+   "pos": "noun",
+   "target": "Tag",
+   "gender": "m",
+   "plural": "Tage",
+   "en": [
+    "day"
+   ]
+  },
+  {
+   "id": "de-n-0026",
+   "pos": "noun",
+   "target": "Mann",
+   "gender": "m",
+   "plural": "Männer",
+   "en": [
+    "man"
+   ]
+  },
+  {
+   "id": "de-n-0027",
+   "pos": "noun",
+   "target": "Frau",
+   "gender": "f",
+   "plural": "Frauen",
+   "en": [
+    "woman"
+   ]
+  },
+  {
+   "id": "de-n-0028",
+   "pos": "noun",
+   "target": "Kind",
+   "gender": "n",
+   "plural": "Kinder",
+   "en": [
+    "child"
+   ]
+  },
+  {
+   "id": "de-n-0029",
+   "pos": "noun",
+   "target": "Zimmer",
+   "gender": "n",
+   "plural": "Zimmer",
+   "en": [
+    "room"
+   ]
+  },
+  {
+   "id": "de-n-0030",
+   "pos": "noun",
+   "target": "Schrank",
+   "gender": "m",
+   "plural": "Schränke",
+   "en": [
+    "cupboard",
+    "closet"
+   ]
+  },
+  {
+   "id": "de-n-0031",
+   "pos": "noun",
+   "target": "Computer",
+   "gender": "m",
+   "plural": "Computer",
+   "en": [
+    "computer"
+   ]
+  },
+  {
+   "id": "de-n-0032",
+   "pos": "noun",
+   "target": "Foto",
+   "gender": "n",
+   "plural": "Fotos",
+   "en": [
+    "photo"
+   ]
   }
  ],
  "sentences": [
@@ -419,6 +500,91 @@
     "de-g-articles"
    ],
    "note": "nicht means not."
+  },
+  {
+   "id": "de-s-0022",
+   "target": "Die Frau ist hier.",
+   "en": [
+    "The woman is here."
+   ],
+   "grammar": [
+    "de-g-articles"
+   ],
+   "uses": [
+    "de-n-0027",
+    "de-v-0001",
+    "de-w-0008"
+   ]
+  },
+  {
+   "id": "de-s-0023",
+   "target": "Das Kind ist müde.",
+   "en": [
+    "The child is tired."
+   ],
+   "grammar": [
+    "de-g-articles"
+   ],
+   "uses": [
+    "de-n-0028",
+    "de-v-0001",
+    "de-a-0001"
+   ]
   }
+ ],
+ "dialogues": [
+  {
+   "title": "Looking for the keys",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Wo ist der Schlüssel?",
+     "en": "Where is the key?"
+    },
+    {
+     "options": [
+      {
+       "target": "Der Schlüssel ist hier.",
+       "en": "The key is here.",
+       "correct": true
+      },
+      {
+       "target": "Die Schlüssel ist hier.",
+       "en": "The key is here.",
+       "correct": false,
+       "feedback": "Schlüssel is masculine, so it is der Schlüssel."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Und wo ist die Tasche?",
+     "en": "And where is the bag?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich weiß nicht.",
+       "en": "I don't know.",
+       "correct": true
+      },
+      {
+       "target": "Ich verstehe nicht.",
+       "en": "I don't understand.",
+       "correct": false,
+       "feedback": "You understood the question. You just don't know the answer."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Ah, die Tasche ist hier. Danke!",
+     "en": "Ah, the bag is here. Thanks!"
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Windows in Germany tilt open at the top as well as swinging open. Airing out a room has its own verb: lüften."
  ]
 }

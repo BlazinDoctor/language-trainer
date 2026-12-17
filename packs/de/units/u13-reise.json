@@ -1,0 +1,786 @@
+{
+ "id": "de-u13",
+ "title": "Trip: hotel, train and emergencies",
+ "level": "A1",
+ "goals": [
+  "Check in to a hotel",
+  "Ask for help in an emergency"
+ ],
+ "travel": true,
+ "grammar": [
+  {
+   "id": "de-g-polite",
+   "title": "Asking politely",
+   "body": "The friendliest way to ask for something is ich hätte gern, I would like to have: Ich hätte gern ein Zimmer. Ask for a favor with Könnten Sie, could you: Könnten Sie mir helfen? Both put any second verb at the end. Is there is gibt es: Gibt es hier eine Toilette? Add bitte to almost anything and use Sie with everyone you don't know.",
+   "examples": [
+    {
+     "target": "Ich hätte gern einen Tisch für zwei.",
+     "en": "I'd like a table for two."
+    },
+    {
+     "target": "Könnten Sie mir bitte helfen?",
+     "en": "Could you please help me?"
+    },
+    {
+     "target": "Gibt es hier WLAN?",
+     "en": "Is there Wi-Fi here?"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-p-0021",
+   "pos": "phrase",
+   "target": "Hilfe!",
+   "en": [
+    "Help!"
+   ]
+  },
+  {
+   "id": "de-p-0022",
+   "pos": "phrase",
+   "target": "Ich hätte gern",
+   "en": [
+    "I would like"
+   ],
+   "note": "Follow it with the thing: Ich hätte gern einen Tee."
+  },
+  {
+   "id": "de-p-0023",
+   "pos": "phrase",
+   "target": "Gibt es hier eine Toilette?",
+   "en": [
+    "Is there a restroom here?"
+   ]
+  },
+  {
+   "id": "de-p-0024",
+   "pos": "phrase",
+   "target": "Ich habe eine Reservierung",
+   "en": [
+    "I have a reservation"
+   ]
+  },
+  {
+   "id": "de-p-0025",
+   "pos": "phrase",
+   "target": "Könnten Sie mir helfen?",
+   "en": [
+    "Could you help me?"
+   ]
+  },
+  {
+   "id": "de-p-0026",
+   "pos": "phrase",
+   "target": "Rufen Sie einen Arzt!",
+   "en": [
+    "Call a doctor!"
+   ]
+  },
+  {
+   "id": "de-p-0027",
+   "pos": "phrase",
+   "target": "Ich habe mich verlaufen",
+   "en": [
+    "I'm lost"
+   ],
+   "note": "On foot. By car: Ich habe mich verfahren."
+  },
+  {
+   "id": "de-p-0028",
+   "pos": "phrase",
+   "target": "Kann ich hier bezahlen?",
+   "en": [
+    "Can I pay here?"
+   ]
+  },
+  {
+   "id": "de-p-0029",
+   "pos": "phrase",
+   "target": "Einen Moment, bitte",
+   "en": [
+    "one moment, please"
+   ]
+  },
+  {
+   "id": "de-p-0030",
+   "pos": "phrase",
+   "target": "Gute Reise!",
+   "en": [
+    "Have a good trip!"
+   ]
+  },
+  {
+   "id": "de-p-0031",
+   "pos": "phrase",
+   "target": "Zum Mitnehmen",
+   "en": [
+    "to go",
+    "for takeout"
+   ]
+  },
+  {
+   "id": "de-p-0032",
+   "pos": "phrase",
+   "target": "Guten Appetit!",
+   "en": [
+    "Enjoy your meal!"
+   ]
+  },
+  {
+   "id": "de-p-0033",
+   "pos": "phrase",
+   "target": "Prost!",
+   "en": [
+    "Cheers!"
+   ],
+   "note": "Look each other in the eye when you clink glasses."
+  },
+  {
+   "id": "de-p-0034",
+   "pos": "phrase",
+   "target": "Das ist alles",
+   "en": [
+    "that's all"
+   ]
+  },
+  {
+   "id": "de-p-0035",
+   "pos": "phrase",
+   "target": "Keine Ursache",
+   "en": [
+    "you're welcome",
+    "no problem"
+   ]
+  },
+  {
+   "id": "de-p-0036",
+   "pos": "phrase",
+   "target": "Wie schreibt man das?",
+   "en": [
+    "How do you spell that?"
+   ]
+  },
+  {
+   "id": "de-p-0037",
+   "pos": "phrase",
+   "target": "Wo kann ich Geld abheben?",
+   "en": [
+    "Where can I withdraw money?"
+   ]
+  },
+  {
+   "id": "de-p-0038",
+   "pos": "phrase",
+   "target": "Ich bin allergisch gegen Nüsse",
+   "en": [
+    "I'm allergic to nuts"
+   ]
+  },
+  {
+   "id": "de-n-0204",
+   "pos": "noun",
+   "target": "Einzelzimmer",
+   "gender": "n",
+   "plural": "Einzelzimmer",
+   "en": [
+    "single room"
+   ]
+  },
+  {
+   "id": "de-n-0205",
+   "pos": "noun",
+   "target": "Doppelzimmer",
+   "gender": "n",
+   "plural": "Doppelzimmer",
+   "en": [
+    "double room"
+   ]
+  },
+  {
+   "id": "de-n-0206",
+   "pos": "noun",
+   "target": "Reisepass",
+   "gender": "m",
+   "plural": "Reisepässe",
+   "en": [
+    "passport"
+   ]
+  },
+  {
+   "id": "de-n-0207",
+   "pos": "noun",
+   "target": "Gepäck",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "luggage",
+    "baggage"
+   ]
+  },
+  {
+   "id": "de-n-0208",
+   "pos": "noun",
+   "target": "Aufzug",
+   "gender": "m",
+   "plural": "Aufzüge",
+   "en": [
+    "elevator"
+   ]
+  },
+  {
+   "id": "de-n-0209",
+   "pos": "noun",
+   "target": "Stock",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "floor",
+    "story"
+   ],
+   "note": "Im ersten Stock is one floor up, the American second floor."
+  },
+  {
+   "id": "de-n-0210",
+   "pos": "noun",
+   "target": "WLAN",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "Wi-Fi"
+   ],
+   "note": "Said \"vay-lahn\"."
+  },
+  {
+   "id": "de-n-0211",
+   "pos": "noun",
+   "target": "Handtuch",
+   "gender": "n",
+   "plural": "Handtücher",
+   "en": [
+    "towel"
+   ]
+  },
+  {
+   "id": "de-n-0212",
+   "pos": "noun",
+   "target": "Polizei",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "police"
+   ]
+  },
+  {
+   "id": "de-n-0213",
+   "pos": "noun",
+   "target": "Krankenwagen",
+   "gender": "m",
+   "plural": "Krankenwagen",
+   "en": [
+    "ambulance"
+   ]
+  },
+  {
+   "id": "de-n-0214",
+   "pos": "noun",
+   "target": "Notfall",
+   "gender": "m",
+   "plural": "Notfälle",
+   "en": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "de-n-0215",
+   "pos": "noun",
+   "target": "Notausgang",
+   "gender": "m",
+   "plural": "Notausgänge",
+   "en": [
+    "emergency exit"
+   ]
+  },
+  {
+   "id": "de-n-0216",
+   "pos": "noun",
+   "target": "Schmerz",
+   "gender": "m",
+   "plural": "Schmerzen",
+   "en": [
+    "pain"
+   ],
+   "note": "Mostly plural: Ich habe Schmerzen."
+  },
+  {
+   "id": "de-n-0217",
+   "pos": "noun",
+   "target": "Kopf",
+   "gender": "m",
+   "plural": "Köpfe",
+   "en": [
+    "head"
+   ]
+  },
+  {
+   "id": "de-n-0218",
+   "pos": "noun",
+   "target": "Bauch",
+   "gender": "m",
+   "plural": "Bäuche",
+   "en": [
+    "stomach",
+    "belly"
+   ]
+  },
+  {
+   "id": "de-n-0219",
+   "pos": "noun",
+   "target": "Tablette",
+   "gender": "f",
+   "plural": "Tabletten",
+   "en": [
+    "pill",
+    "tablet"
+   ]
+  },
+  {
+   "id": "de-n-0220",
+   "pos": "noun",
+   "target": "Verspätung",
+   "gender": "f",
+   "plural": "Verspätungen",
+   "en": [
+    "delay"
+   ]
+  },
+  {
+   "id": "de-n-0221",
+   "pos": "noun",
+   "target": "Abfahrt",
+   "gender": "f",
+   "plural": "Abfahrten",
+   "en": [
+    "departure"
+   ]
+  },
+  {
+   "id": "de-n-0222",
+   "pos": "noun",
+   "target": "Ankunft",
+   "gender": "f",
+   "plural": "Ankünfte",
+   "en": [
+    "arrival"
+   ]
+  },
+  {
+   "id": "de-n-0223",
+   "pos": "noun",
+   "target": "Haltestelle",
+   "gender": "f",
+   "plural": "Haltestellen",
+   "en": [
+    "stop",
+    "bus stop"
+   ]
+  },
+  {
+   "id": "de-n-0224",
+   "pos": "noun",
+   "target": "Geldautomat",
+   "gender": "m",
+   "plural": "Geldautomaten",
+   "en": [
+    "ATM"
+   ]
+  },
+  {
+   "id": "de-n-0225",
+   "pos": "noun",
+   "target": "Trinkgeld",
+   "gender": "n",
+   "plural": "Trinkgelder",
+   "en": [
+    "tip"
+   ]
+  },
+  {
+   "id": "de-n-0226",
+   "pos": "noun",
+   "target": "Deutschland",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "Germany"
+   ],
+   "note": "Normally used without das."
+  },
+  {
+   "id": "de-a-0049",
+   "pos": "adjective",
+   "target": "frei",
+   "en": [
+    "free",
+    "available"
+   ]
+  },
+  {
+   "id": "de-a-0050",
+   "pos": "adjective",
+   "target": "besetzt",
+   "en": [
+    "occupied",
+    "taken"
+   ]
+  },
+  {
+   "id": "de-a-0051",
+   "pos": "adjective",
+   "target": "offen",
+   "en": [
+    "open"
+   ]
+  },
+  {
+   "id": "de-a-0052",
+   "pos": "adjective",
+   "target": "geschlossen",
+   "en": [
+    "closed"
+   ]
+  },
+  {
+   "id": "de-a-0053",
+   "pos": "adjective",
+   "target": "gefährlich",
+   "en": [
+    "dangerous"
+   ]
+  },
+  {
+   "id": "de-v-0079",
+   "pos": "verb",
+   "target": "reservieren",
+   "present": [
+    "reserviere",
+    "reservierst",
+    "reserviert",
+    "reservieren",
+    "reserviert",
+    "reservieren"
+   ],
+   "participle": "reserviert",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to reserve"
+   ]
+  },
+  {
+   "id": "de-v-0080",
+   "pos": "verb",
+   "target": "buchen",
+   "present": [
+    "buche",
+    "buchst",
+    "bucht",
+    "buchen",
+    "bucht",
+    "buchen"
+   ],
+   "participle": "gebucht",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to book"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0114",
+   "target": "Ich hätte gern ein Doppelzimmer.",
+   "en": [
+    "I would like a double room."
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-w-0076",
+    "de-n-0081",
+    "de-n-0205",
+    "de-p-0022"
+   ]
+  },
+  {
+   "id": "de-s-0115",
+   "target": "Ist hier noch frei?",
+   "en": [
+    "Is this seat free?"
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-w-0008",
+    "de-w-0075",
+    "de-a-0049"
+   ]
+  },
+  {
+   "id": "de-s-0116",
+   "target": "Der Zug hat Verspätung.",
+   "en": [
+    "The train is delayed."
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-n-0129",
+    "de-v-0027",
+    "de-n-0220"
+   ]
+  },
+  {
+   "id": "de-s-0117",
+   "target": "Wo ist die Haltestelle?",
+   "en": [
+    "Where is the bus stop?"
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-w-0049",
+    "de-v-0001",
+    "de-n-0223"
+   ]
+  },
+  {
+   "id": "de-s-0118",
+   "target": "Einen Tisch für zwei, bitte.",
+   "en": [
+    "A table for two, please."
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-n-0001",
+    "de-w-0139",
+    "de-w-0011",
+    "de-w-0005"
+   ]
+  },
+  {
+   "id": "de-s-0119",
+   "target": "Ich habe meinen Reisepass verloren.",
+   "en": [
+    "I lost my passport.",
+    "I have lost my passport."
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0027",
+    "de-w-0062",
+    "de-n-0206",
+    "de-v-0066"
+   ]
+  },
+  {
+   "id": "de-s-0120",
+   "target": "Wann gibt es Frühstück?",
+   "en": [
+    "When is breakfast?"
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-w-0082",
+    "de-v-0072",
+    "de-w-0136",
+    "de-n-0088"
+   ]
+  },
+  {
+   "id": "de-s-0121",
+   "target": "Das WLAN ist kaputt.",
+   "en": [
+    "The Wi-Fi is broken."
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-w-0108",
+    "de-n-0210",
+    "de-v-0001",
+    "de-a-0023"
+   ]
+  },
+  {
+   "id": "de-s-0122",
+   "target": "Ich brauche einen Arzt.",
+   "en": [
+    "I need a doctor."
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0013",
+    "de-n-0040"
+   ]
+  },
+  {
+   "id": "de-s-0123",
+   "target": "Ist das Museum heute geschlossen?",
+   "en": [
+    "Is the museum closed today?"
+   ],
+   "grammar": [
+    "de-g-polite"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-w-0108",
+    "de-n-0159",
+    "de-w-0046",
+    "de-a-0052"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Checking in to a hotel",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Abend! Haben Sie eine Reservierung?",
+     "en": "Good evening! Do you have a reservation?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, ich habe eine Reservierung. Mein Name ist Miller.",
+       "en": "Yes, I have a reservation. My name is Miller.",
+       "correct": true
+      },
+      {
+       "target": "Ja, ich bin eine Reservierung.",
+       "en": "Yes, I am a reservation.",
+       "correct": false,
+       "feedback": "Use ich habe, I have."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Danke. Ihren Reisepass, bitte.",
+     "en": "Thank you. Your passport, please."
+    },
+    {
+     "options": [
+      {
+       "target": "Hier, bitte. Wann gibt es Frühstück?",
+       "en": "Here you are. When is breakfast?",
+       "correct": true
+      },
+      {
+       "target": "Hier, bitte. Wann gibt es Krankenwagen?",
+       "en": "Here you are. When is ambulance?",
+       "correct": false,
+       "feedback": "Krankenwagen is an ambulance. Breakfast is Frühstück."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Von sieben bis zehn Uhr. Ihr Zimmer ist im zweiten Stock.",
+     "en": "From seven to ten o'clock. Your room is on the third floor."
+    },
+    {
+     "options": [
+      {
+       "target": "Gibt es einen Aufzug?",
+       "en": "Is there an elevator?",
+       "correct": true
+      },
+      {
+       "target": "Gibt es ein Aufzug?",
+       "en": "Is there an elevator?",
+       "correct": false,
+       "feedback": "After es gibt, Aufzug is accusative: einen Aufzug."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Ja, dort rechts. Gute Nacht!",
+     "en": "Yes, over there on the right. Good night!"
+    }
+   ]
+  },
+  {
+   "title": "Finding a restroom",
+   "lines": [
+    {
+     "options": [
+      {
+       "target": "Entschuldigung, gibt es hier eine Toilette?",
+       "en": "Excuse me, is there a restroom here?",
+       "correct": true
+      },
+      {
+       "target": "Entschuldigung, bin ich eine Toilette?",
+       "en": "Excuse me, am I a toilet?",
+       "correct": false,
+       "feedback": "Ask gibt es hier, is there one here."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Ja, unten links. Das kostet fünfzig Cent.",
+     "en": "Yes, downstairs on the left. It costs fifty cents."
+    },
+    {
+     "options": [
+      {
+       "target": "Danke! Haben Sie Kleingeld?",
+       "en": "Thanks! Do you have change?",
+       "correct": true
+      },
+      {
+       "target": "Danke! Haben Sie Verspätung?",
+       "en": "Thanks! Are you delayed?",
+       "correct": false,
+       "feedback": "Verspätung is a delay. Small change is Kleingeld."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Ja, einen Moment, bitte.",
+     "en": "Yes, one moment, please."
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Emergency numbers: 112 for an ambulance or fire, 110 for the police. Both are free from any phone.",
+  "Hotels rarely have ice machines, and air conditioning is not a given. Ask before you book if it matters.",
+  "Public toilets often cost 50 cents to a euro. Keep some coins on you."
+ ]
+}

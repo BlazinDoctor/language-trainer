@@ -1,0 +1,620 @@
+{
+ "id": "es-u11",
+ "title": "Shopping, money and clothes",
+ "level": "A1",
+ "goals": [
+  "Shop for clothes",
+  "Point things out with this and that"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-demostrativos",
+   "title": "this, that, and matching colors",
+   "body": "This is este for masculine and esta for feminine: este carro, esta camisa. These are estos and estas. That is ese and esa, those are esos and esas. Colors come after the noun and match it: la camisa roja, los zapatos negros. Colors that don't end in -o only change in the plural: azul, azules. Too is demasiado: demasiado caro, too expensive.",
+   "examples": [
+    {
+     "target": "Esta camisa es bonita.",
+     "en": "This shirt is nice."
+    },
+    {
+     "target": "Los zapatos son negros.",
+     "en": "The shoes are black."
+    },
+    {
+     "target": "Es demasiado caro.",
+     "en": "It is too expensive."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-n-0152",
+   "pos": "noun",
+   "target": "ropa",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "clothes"
+   ]
+  },
+  {
+   "id": "es-n-0153",
+   "pos": "noun",
+   "target": "camisa",
+   "gender": "f",
+   "plural": "camisas",
+   "en": [
+    "shirt"
+   ]
+  },
+  {
+   "id": "es-n-0154",
+   "pos": "noun",
+   "target": "pantalón",
+   "gender": "m",
+   "plural": "pantalones",
+   "en": [
+    "pants"
+   ],
+   "note": "Both el pantalón and los pantalones are used."
+  },
+  {
+   "id": "es-n-0155",
+   "pos": "noun",
+   "target": "chaqueta",
+   "gender": "f",
+   "plural": "chaquetas",
+   "en": [
+    "jacket"
+   ],
+   "note": "In Mexico it is la chamarra."
+  },
+  {
+   "id": "es-n-0156",
+   "pos": "noun",
+   "target": "vestido",
+   "gender": "m",
+   "plural": "vestidos",
+   "en": [
+    "dress"
+   ]
+  },
+  {
+   "id": "es-n-0157",
+   "pos": "noun",
+   "target": "suéter",
+   "gender": "m",
+   "plural": "suéteres",
+   "en": [
+    "sweater"
+   ]
+  },
+  {
+   "id": "es-n-0158",
+   "pos": "noun",
+   "target": "abrigo",
+   "gender": "m",
+   "plural": "abrigos",
+   "en": [
+    "coat"
+   ]
+  },
+  {
+   "id": "es-n-0159",
+   "pos": "noun",
+   "target": "gorra",
+   "gender": "f",
+   "plural": "gorras",
+   "en": [
+    "cap"
+   ]
+  },
+  {
+   "id": "es-n-0160",
+   "pos": "noun",
+   "target": "guante",
+   "gender": "m",
+   "plural": "guantes",
+   "en": [
+    "glove"
+   ]
+  },
+  {
+   "id": "es-n-0161",
+   "pos": "noun",
+   "target": "calcetín",
+   "gender": "m",
+   "plural": "calcetines",
+   "en": [
+    "sock"
+   ]
+  },
+  {
+   "id": "es-n-0162",
+   "pos": "noun",
+   "target": "bota",
+   "gender": "f",
+   "plural": "botas",
+   "en": [
+    "boot"
+   ]
+  },
+  {
+   "id": "es-n-0163",
+   "pos": "noun",
+   "target": "talla",
+   "gender": "f",
+   "plural": "tallas",
+   "en": [
+    "size"
+   ],
+   "note": "For clothes. Shoe size is el número."
+  },
+  {
+   "id": "es-n-0164",
+   "pos": "noun",
+   "target": "color",
+   "gender": "m",
+   "plural": "colores",
+   "en": [
+    "color"
+   ]
+  },
+  {
+   "id": "es-n-0165",
+   "pos": "noun",
+   "target": "precio",
+   "gender": "m",
+   "plural": "precios",
+   "en": [
+    "price"
+   ]
+  },
+  {
+   "id": "es-n-0166",
+   "pos": "noun",
+   "target": "tarjeta",
+   "gender": "f",
+   "plural": "tarjetas",
+   "en": [
+    "card"
+   ]
+  },
+  {
+   "id": "es-n-0167",
+   "pos": "noun",
+   "target": "efectivo",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "cash"
+   ]
+  },
+  {
+   "id": "es-n-0168",
+   "pos": "noun",
+   "target": "regalo",
+   "gender": "m",
+   "plural": "regalos",
+   "en": [
+    "gift",
+    "present"
+   ]
+  },
+  {
+   "id": "es-n-0169",
+   "pos": "noun",
+   "target": "mercado",
+   "gender": "m",
+   "plural": "mercados",
+   "en": [
+    "market"
+   ]
+  },
+  {
+   "id": "es-a-0026",
+   "pos": "adjective",
+   "target": "caro",
+   "en": [
+    "expensive"
+   ]
+  },
+  {
+   "id": "es-a-0027",
+   "pos": "adjective",
+   "target": "barato",
+   "en": [
+    "cheap"
+   ]
+  },
+  {
+   "id": "es-a-0028",
+   "pos": "adjective",
+   "target": "corto",
+   "en": [
+    "short"
+   ]
+  },
+  {
+   "id": "es-a-0029",
+   "pos": "adjective",
+   "target": "largo",
+   "en": [
+    "long"
+   ]
+  },
+  {
+   "id": "es-a-0030",
+   "pos": "adjective",
+   "target": "rojo",
+   "en": [
+    "red"
+   ]
+  },
+  {
+   "id": "es-a-0031",
+   "pos": "adjective",
+   "target": "azul",
+   "en": [
+    "blue"
+   ]
+  },
+  {
+   "id": "es-a-0032",
+   "pos": "adjective",
+   "target": "verde",
+   "en": [
+    "green"
+   ]
+  },
+  {
+   "id": "es-a-0033",
+   "pos": "adjective",
+   "target": "amarillo",
+   "en": [
+    "yellow"
+   ]
+  },
+  {
+   "id": "es-a-0034",
+   "pos": "adjective",
+   "target": "negro",
+   "en": [
+    "black"
+   ]
+  },
+  {
+   "id": "es-a-0035",
+   "pos": "adjective",
+   "target": "blanco",
+   "en": [
+    "white"
+   ]
+  },
+  {
+   "id": "es-a-0036",
+   "pos": "adjective",
+   "target": "gris",
+   "en": [
+    "gray"
+   ]
+  },
+  {
+   "id": "es-a-0037",
+   "pos": "adjective",
+   "target": "café",
+   "en": [
+    "brown"
+   ],
+   "note": "Also marrón."
+  },
+  {
+   "id": "es-w-0095",
+   "pos": "word",
+   "target": "por qué",
+   "en": [
+    "why"
+   ]
+  },
+  {
+   "id": "es-w-0096",
+   "pos": "word",
+   "target": "cuál",
+   "en": [
+    "which"
+   ]
+  },
+  {
+   "id": "es-w-0097",
+   "pos": "word",
+   "target": "cuánto",
+   "en": [
+    "how much"
+   ]
+  },
+  {
+   "id": "es-w-0098",
+   "pos": "word",
+   "target": "demasiado",
+   "en": [
+    "too much",
+    "too"
+   ]
+  },
+  {
+   "id": "es-w-0099",
+   "pos": "word",
+   "target": "este",
+   "en": [
+    "this"
+   ]
+  },
+  {
+   "id": "es-w-0100",
+   "pos": "word",
+   "target": "ese",
+   "en": [
+    "that"
+   ]
+  },
+  {
+   "id": "es-v-0054",
+   "pos": "verb",
+   "target": "llevar",
+   "present": [
+    "llevo",
+    "llevas",
+    "lleva",
+    "llevamos",
+    "llevan"
+   ],
+   "participle": "llevado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to wear",
+    "to carry",
+    "to take"
+   ]
+  },
+  {
+   "id": "es-v-0055",
+   "pos": "verb",
+   "target": "probarse",
+   "present": [
+    "me pruebo",
+    "te pruebas",
+    "se prueba",
+    "nos probamos",
+    "se prueban"
+   ],
+   "participle": "probado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to try on"
+   ]
+  },
+  {
+   "id": "es-v-0056",
+   "pos": "verb",
+   "target": "vender",
+   "present": [
+    "vendo",
+    "vendes",
+    "vende",
+    "vendemos",
+    "venden"
+   ],
+   "participle": "vendido",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to sell"
+   ]
+  },
+  {
+   "id": "es-v-0057",
+   "pos": "verb",
+   "target": "costar",
+   "present": [
+    "cuesto",
+    "cuestas",
+    "cuesta",
+    "costamos",
+    "cuestan"
+   ],
+   "participle": "costado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "impersonal": true,
+   "en": [
+    "to cost"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0064",
+   "target": "¿Cuánto cuesta esta camisa?",
+   "en": [
+    "How much does this shirt cost?"
+   ],
+   "grammar": [
+    "es-g-demostrativos"
+   ],
+   "uses": [
+    "es-w-0097",
+    "es-v-0057",
+    "es-n-0153",
+    "es-p-0023"
+   ]
+  },
+  {
+   "id": "es-s-0065",
+   "target": "Es demasiado caro.",
+   "en": [
+    "It is too expensive."
+   ],
+   "grammar": [
+    "es-g-demostrativos"
+   ],
+   "uses": [
+    "es-w-0064",
+    "es-w-0098",
+    "es-a-0026"
+   ]
+  },
+  {
+   "id": "es-s-0066",
+   "target": "¿Puedo pagar con tarjeta?",
+   "en": [
+    "Can I pay by card?"
+   ],
+   "grammar": [
+    "es-g-demostrativos"
+   ],
+   "uses": [
+    "es-v-0045",
+    "es-v-0023",
+    "es-w-0060",
+    "es-n-0166"
+   ]
+  },
+  {
+   "id": "es-s-0067",
+   "target": "Busco un abrigo negro.",
+   "en": [
+    "I am looking for a black coat."
+   ],
+   "grammar": [
+    "es-g-demostrativos"
+   ],
+   "uses": [
+    "es-v-0012",
+    "es-n-0158",
+    "es-a-0034"
+   ]
+  },
+  {
+   "id": "es-s-0068",
+   "target": "Los zapatos son muy pequeños.",
+   "en": [
+    "The shoes are very small."
+   ],
+   "grammar": [
+    "es-g-demostrativos"
+   ],
+   "uses": [
+    "es-n-0017",
+    "es-v-0001",
+    "es-w-0045",
+    "es-a-0002"
+   ]
+  },
+  {
+   "id": "es-s-0069",
+   "target": "¿Tiene esto en azul?",
+   "en": [
+    "Do you have this in blue?"
+   ],
+   "grammar": [
+    "es-g-demostrativos"
+   ],
+   "uses": [
+    "es-v-0017",
+    "es-w-0054",
+    "es-a-0031"
+   ]
+  },
+  {
+   "id": "es-s-0070",
+   "target": "Me gusta la chaqueta verde.",
+   "en": [
+    "I like the green jacket."
+   ],
+   "grammar": [
+    "es-g-demostrativos"
+   ],
+   "uses": [
+    "es-n-0155",
+    "es-a-0032",
+    "es-p-0043"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "At the market",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "¡Buenos días! ¿Qué busca?",
+     "en": "Good morning! What are you looking for?"
+    },
+    {
+     "options": [
+      {
+       "target": "Busco una gorra.",
+       "en": "I'm looking for a cap.",
+       "correct": true
+      },
+      {
+       "target": "Busco un gorra.",
+       "en": "I'm looking for a cap.",
+       "correct": false,
+       "feedback": "Gorra is feminine, so it is una gorra."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Esta gorra es muy bonita.",
+     "en": "This cap is very nice."
+    },
+    {
+     "options": [
+      {
+       "target": "Sí, me gusta. ¿Cuánto cuesta?",
+       "en": "Yes, I like it. How much is it?",
+       "correct": true
+      },
+      {
+       "target": "Sí, me gusto. ¿Cuánto cuesta?",
+       "en": "Yes, I like myself. How much is it?",
+       "correct": false,
+       "feedback": "The thing you like decides the verb: me gusta."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Doscientos pesos.",
+     "en": "Two hundred pesos."
+    },
+    {
+     "options": [
+      {
+       "target": "Está bien. ¿Puedo pagar en efectivo?",
+       "en": "All right. Can I pay in cash?",
+       "correct": true
+      },
+      {
+       "target": "Está bien. ¿Puedo comer en efectivo?",
+       "en": "All right. Can I eat in cash?",
+       "correct": false,
+       "feedback": "Comer is to eat. To pay is pagar."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Friendly bargaining is fine at street and craft markets, but not in regular stores.",
+  "Carry small bills and coins. Small shops often can't change a large bill."
+ ]
+}

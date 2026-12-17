@@ -1,0 +1,717 @@
+{
+ "id": "de-u07",
+ "title": "Home, rooms and furniture",
+ "level": "A1",
+ "goals": [
+  "Describe your home",
+  "Say what you have and don't have"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-haben-kein",
+   "title": "haben, kein and nicht",
+   "body": "Haben means to have: ich habe, du hast, er hat, wir haben, ihr habt, sie haben. What you have is in the accusative: Ich habe einen Hund. German has two ways to say not. Use kein for not a or no with a noun: Ich habe kein Auto. It takes the same endings as ein. Use nicht for everything else: Ich arbeite nicht. Das ist nicht gut.",
+   "examples": [
+    {
+     "target": "Ich habe einen Garten.",
+     "en": "I have a garden."
+    },
+    {
+     "target": "Wir haben keine Zeit.",
+     "en": "We have no time."
+    },
+    {
+     "target": "Das Bad ist nicht groß.",
+     "en": "The bathroom is not big."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-n-0094",
+   "pos": "noun",
+   "target": "Wohnung",
+   "gender": "f",
+   "plural": "Wohnungen",
+   "en": [
+    "apartment"
+   ]
+  },
+  {
+   "id": "de-n-0095",
+   "pos": "noun",
+   "target": "Küche",
+   "gender": "f",
+   "plural": "Küchen",
+   "en": [
+    "kitchen"
+   ]
+  },
+  {
+   "id": "de-n-0096",
+   "pos": "noun",
+   "target": "Bad",
+   "gender": "n",
+   "plural": "Bäder",
+   "en": [
+    "bathroom"
+   ]
+  },
+  {
+   "id": "de-n-0097",
+   "pos": "noun",
+   "target": "Schlafzimmer",
+   "gender": "n",
+   "plural": "Schlafzimmer",
+   "en": [
+    "bedroom"
+   ]
+  },
+  {
+   "id": "de-n-0098",
+   "pos": "noun",
+   "target": "Wohnzimmer",
+   "gender": "n",
+   "plural": "Wohnzimmer",
+   "en": [
+    "living room"
+   ]
+  },
+  {
+   "id": "de-n-0099",
+   "pos": "noun",
+   "target": "Bett",
+   "gender": "n",
+   "plural": "Betten",
+   "en": [
+    "bed"
+   ]
+  },
+  {
+   "id": "de-n-0100",
+   "pos": "noun",
+   "target": "Sofa",
+   "gender": "n",
+   "plural": "Sofas",
+   "en": [
+    "sofa",
+    "couch"
+   ]
+  },
+  {
+   "id": "de-n-0101",
+   "pos": "noun",
+   "target": "Regal",
+   "gender": "n",
+   "plural": "Regale",
+   "en": [
+    "shelf"
+   ]
+  },
+  {
+   "id": "de-n-0102",
+   "pos": "noun",
+   "target": "Bild",
+   "gender": "n",
+   "plural": "Bilder",
+   "en": [
+    "picture"
+   ]
+  },
+  {
+   "id": "de-n-0103",
+   "pos": "noun",
+   "target": "Kühlschrank",
+   "gender": "m",
+   "plural": "Kühlschränke",
+   "en": [
+    "refrigerator",
+    "fridge"
+   ]
+  },
+  {
+   "id": "de-n-0104",
+   "pos": "noun",
+   "target": "Herd",
+   "gender": "m",
+   "plural": "Herde",
+   "en": [
+    "stove"
+   ]
+  },
+  {
+   "id": "de-n-0105",
+   "pos": "noun",
+   "target": "Dusche",
+   "gender": "f",
+   "plural": "Duschen",
+   "en": [
+    "shower"
+   ]
+  },
+  {
+   "id": "de-n-0106",
+   "pos": "noun",
+   "target": "Toilette",
+   "gender": "f",
+   "plural": "Toiletten",
+   "en": [
+    "toilet",
+    "restroom"
+   ]
+  },
+  {
+   "id": "de-n-0107",
+   "pos": "noun",
+   "target": "Garten",
+   "gender": "m",
+   "plural": "Gärten",
+   "en": [
+    "garden",
+    "yard"
+   ]
+  },
+  {
+   "id": "de-n-0108",
+   "pos": "noun",
+   "target": "Garage",
+   "gender": "f",
+   "plural": "Garagen",
+   "en": [
+    "garage"
+   ]
+  },
+  {
+   "id": "de-n-0109",
+   "pos": "noun",
+   "target": "Keller",
+   "gender": "m",
+   "plural": "Keller",
+   "en": [
+    "basement",
+    "cellar"
+   ]
+  },
+  {
+   "id": "de-n-0110",
+   "pos": "noun",
+   "target": "Treppe",
+   "gender": "f",
+   "plural": "Treppen",
+   "en": [
+    "stairs",
+    "staircase"
+   ]
+  },
+  {
+   "id": "de-n-0111",
+   "pos": "noun",
+   "target": "Wand",
+   "gender": "f",
+   "plural": "Wände",
+   "en": [
+    "wall"
+   ]
+  },
+  {
+   "id": "de-n-0112",
+   "pos": "noun",
+   "target": "Boden",
+   "gender": "m",
+   "plural": "Böden",
+   "en": [
+    "floor"
+   ]
+  },
+  {
+   "id": "de-n-0113",
+   "pos": "noun",
+   "target": "Fernseher",
+   "gender": "m",
+   "plural": "Fernseher",
+   "en": [
+    "television",
+    "TV"
+   ]
+  },
+  {
+   "id": "de-n-0114",
+   "pos": "noun",
+   "target": "Müll",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "trash",
+    "garbage"
+   ]
+  },
+  {
+   "id": "de-n-0115",
+   "pos": "noun",
+   "target": "Zeit",
+   "gender": "f",
+   "plural": "Zeiten",
+   "en": [
+    "time"
+   ]
+  },
+  {
+   "id": "de-v-0027",
+   "pos": "verb",
+   "target": "haben",
+   "present": [
+    "habe",
+    "hast",
+    "hat",
+    "haben",
+    "habt",
+    "haben"
+   ],
+   "participle": "gehabt",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to have"
+   ]
+  },
+  {
+   "id": "de-v-0028",
+   "pos": "verb",
+   "target": "putzen",
+   "present": [
+    "putze",
+    "putzt",
+    "putzt",
+    "putzen",
+    "putzt",
+    "putzen"
+   ],
+   "participle": "geputzt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to clean"
+   ]
+  },
+  {
+   "id": "de-v-0029",
+   "pos": "verb",
+   "target": "kochen",
+   "present": [
+    "koche",
+    "kochst",
+    "kocht",
+    "kochen",
+    "kocht",
+    "kochen"
+   ],
+   "participle": "gekocht",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to cook"
+   ]
+  },
+  {
+   "id": "de-v-0030",
+   "pos": "verb",
+   "target": "schlafen",
+   "present": [
+    "schlafe",
+    "schläfst",
+    "schläft",
+    "schlafen",
+    "schlaft",
+    "schlafen"
+   ],
+   "participle": "geschlafen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to sleep"
+   ]
+  },
+  {
+   "id": "de-v-0031",
+   "pos": "verb",
+   "target": "sehen",
+   "present": [
+    "sehe",
+    "siehst",
+    "sieht",
+    "sehen",
+    "seht",
+    "sehen"
+   ],
+   "participle": "gesehen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to see"
+   ]
+  },
+  {
+   "id": "de-v-0032",
+   "pos": "verb",
+   "target": "finden",
+   "present": [
+    "finde",
+    "findest",
+    "findet",
+    "finden",
+    "findet",
+    "finden"
+   ],
+   "participle": "gefunden",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to find"
+   ]
+  },
+  {
+   "id": "de-w-0077",
+   "pos": "word",
+   "target": "kein",
+   "en": [
+    "no",
+    "not a"
+   ]
+  },
+  {
+   "id": "de-w-0078",
+   "pos": "word",
+   "target": "sehr",
+   "en": [
+    "very"
+   ]
+  },
+  {
+   "id": "de-w-0079",
+   "pos": "word",
+   "target": "etwas",
+   "en": [
+    "something"
+   ]
+  },
+  {
+   "id": "de-w-0080",
+   "pos": "word",
+   "target": "nichts",
+   "en": [
+    "nothing"
+   ]
+  },
+  {
+   "id": "de-w-0081",
+   "pos": "word",
+   "target": "hier oben",
+   "en": [
+    "up here"
+   ]
+  },
+  {
+   "id": "de-a-0020",
+   "pos": "adjective",
+   "target": "schön",
+   "en": [
+    "beautiful",
+    "nice"
+   ]
+  },
+  {
+   "id": "de-a-0021",
+   "pos": "adjective",
+   "target": "sauber",
+   "en": [
+    "clean"
+   ]
+  },
+  {
+   "id": "de-a-0022",
+   "pos": "adjective",
+   "target": "schmutzig",
+   "en": [
+    "dirty"
+   ]
+  },
+  {
+   "id": "de-a-0023",
+   "pos": "adjective",
+   "target": "kaputt",
+   "en": [
+    "broken"
+   ]
+  },
+  {
+   "id": "de-a-0024",
+   "pos": "adjective",
+   "target": "leer",
+   "en": [
+    "empty"
+   ]
+  },
+  {
+   "id": "de-a-0025",
+   "pos": "adjective",
+   "target": "voll",
+   "en": [
+    "full"
+   ]
+  },
+  {
+   "id": "de-a-0026",
+   "pos": "adjective",
+   "target": "warm",
+   "en": [
+    "warm"
+   ]
+  },
+  {
+   "id": "de-a-0027",
+   "pos": "adjective",
+   "target": "gemütlich",
+   "en": [
+    "cozy",
+    "comfortable"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0054",
+   "target": "Ich habe keinen Garten.",
+   "en": [
+    "I don't have a garden.",
+    "I have no garden."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0027",
+    "de-w-0077",
+    "de-n-0107"
+   ]
+  },
+  {
+   "id": "de-s-0055",
+   "target": "Die Wohnung ist klein, aber gemütlich.",
+   "en": [
+    "The apartment is small but cozy."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-n-0094",
+    "de-v-0001",
+    "de-a-0003",
+    "de-w-0058",
+    "de-a-0027"
+   ]
+  },
+  {
+   "id": "de-s-0056",
+   "target": "Hast du Zeit?",
+   "en": [
+    "Do you have time?"
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-v-0027",
+    "de-w-0130",
+    "de-n-0115"
+   ]
+  },
+  {
+   "id": "de-s-0057",
+   "target": "Wir haben zwei Schlafzimmer.",
+   "en": [
+    "We have two bedrooms."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0027",
+    "de-w-0011",
+    "de-n-0097"
+   ]
+  },
+  {
+   "id": "de-s-0058",
+   "target": "Der Kühlschrank ist leer.",
+   "en": [
+    "The refrigerator is empty."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-n-0103",
+    "de-v-0001",
+    "de-a-0024"
+   ]
+  },
+  {
+   "id": "de-s-0059",
+   "target": "Die Dusche ist kaputt.",
+   "en": [
+    "The shower is broken."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-n-0105",
+    "de-v-0001",
+    "de-a-0023"
+   ]
+  },
+  {
+   "id": "de-s-0060",
+   "target": "Er kocht heute nicht.",
+   "en": [
+    "He is not cooking today."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-w-0134",
+    "de-v-0029",
+    "de-w-0046",
+    "de-w-0061"
+   ]
+  },
+  {
+   "id": "de-s-0061",
+   "target": "Ich sehe nichts.",
+   "en": [
+    "I don't see anything.",
+    "I see nothing."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0031",
+    "de-w-0080"
+   ]
+  },
+  {
+   "id": "de-s-0062",
+   "target": "Die Küche ist sehr sauber.",
+   "en": [
+    "The kitchen is very clean."
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-n-0095",
+    "de-v-0001",
+    "de-w-0078",
+    "de-a-0021"
+   ]
+  },
+  {
+   "id": "de-s-0063",
+   "target": "Wo ist die Toilette?",
+   "en": [
+    "Where is the restroom?"
+   ],
+   "grammar": [
+    "de-g-haben-kein"
+   ],
+   "uses": [
+    "de-w-0049",
+    "de-v-0001",
+    "de-n-0106"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Looking at an apartment",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Tag! Das ist die Wohnung.",
+     "en": "Hello! This is the apartment."
+    },
+    {
+     "options": [
+      {
+       "target": "Sie ist sehr schön!",
+       "en": "It is very nice!",
+       "correct": true
+      },
+      {
+       "target": "Es hat sehr schön!",
+       "en": "It has very nice!",
+       "correct": false,
+       "feedback": "Use ist for describing. And Wohnung is feminine, so it is sie."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Danke! Haben Sie einen Hund?",
+     "en": "Thank you! Do you have a dog?"
+    },
+    {
+     "options": [
+      {
+       "target": "Nein, ich habe keinen Hund.",
+       "en": "No, I don't have a dog.",
+       "correct": true
+      },
+      {
+       "target": "Nein, ich habe nicht Hund.",
+       "en": "No, I have not dog.",
+       "correct": false,
+       "feedback": "Not a with a noun is kein, here keinen Hund."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Gut. Möchten Sie den Garten sehen?",
+     "en": "Good. Would you like to see the garden?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, gern!",
+       "en": "Yes, gladly!",
+       "correct": true
+      },
+      {
+       "target": "Ja, kein!",
+       "en": "Yes, none!",
+       "correct": false,
+       "feedback": "Kein means no or not a. Gern is the friendly yes."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Many apartments are rented without a kitchen. People bring their own cabinets and stove.",
+  "Trash is sorted: paper, packaging, food waste, glass and the rest each have their own bin.",
+  "Sundays and nights are quiet time. Loud work like drilling or mowing isn't allowed then."
+ ]
+}

@@ -1,0 +1,803 @@
+{
+ "id": "de-u09",
+ "title": "Travel, transport and weather",
+ "level": "A1",
+ "goals": [
+  "Get around by train and bus",
+  "Say what you can, must and want to do"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-modal",
+   "title": "können, müssen, wollen",
+   "body": "These verbs work together with a second verb. Können is can, müssen is must or have to, wollen is want to, dürfen is may. Ich and er share the same form, with no ending: ich kann, er kann. The second verb goes to the very end in its dictionary form: Ich muss morgen früh aufstehen. Careful: ich will means I want, not I will. To be polite, use ich möchte instead.",
+   "examples": [
+    {
+     "target": "Ich kann gut fahren.",
+     "en": "I can drive well."
+    },
+    {
+     "target": "Wir müssen jetzt gehen.",
+     "en": "We have to go now."
+    },
+    {
+     "target": "Er will nach Hause.",
+     "en": "He wants to go home."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-v-0046",
+   "pos": "verb",
+   "target": "können",
+   "present": [
+    "kann",
+    "kannst",
+    "kann",
+    "können",
+    "könnt",
+    "können"
+   ],
+   "participle": "gekonnt",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "can",
+    "to be able to"
+   ]
+  },
+  {
+   "id": "de-v-0047",
+   "pos": "verb",
+   "target": "müssen",
+   "present": [
+    "muss",
+    "musst",
+    "muss",
+    "müssen",
+    "müsst",
+    "müssen"
+   ],
+   "participle": "gemusst",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "must",
+    "to have to"
+   ]
+  },
+  {
+   "id": "de-v-0048",
+   "pos": "verb",
+   "target": "wollen",
+   "present": [
+    "will",
+    "willst",
+    "will",
+    "wollen",
+    "wollt",
+    "wollen"
+   ],
+   "participle": "gewollt",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to want to",
+    "to want"
+   ]
+  },
+  {
+   "id": "de-v-0049",
+   "pos": "verb",
+   "target": "dürfen",
+   "present": [
+    "darf",
+    "darfst",
+    "darf",
+    "dürfen",
+    "dürft",
+    "dürfen"
+   ],
+   "participle": "gedurft",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "may",
+    "to be allowed to"
+   ]
+  },
+  {
+   "id": "de-v-0050",
+   "pos": "verb",
+   "target": "reisen",
+   "present": [
+    "reise",
+    "reist",
+    "reist",
+    "reisen",
+    "reist",
+    "reisen"
+   ],
+   "participle": "gereist",
+   "aux": "sein",
+   "separable": false,
+   "en": [
+    "to travel"
+   ]
+  },
+  {
+   "id": "de-v-0051",
+   "pos": "verb",
+   "target": "fliegen",
+   "present": [
+    "fliege",
+    "fliegst",
+    "fliegt",
+    "fliegen",
+    "fliegt",
+    "fliegen"
+   ],
+   "participle": "geflogen",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to fly"
+   ]
+  },
+  {
+   "id": "de-v-0052",
+   "pos": "verb",
+   "target": "umsteigen",
+   "present": [
+    "steige um",
+    "steigst um",
+    "steigt um",
+    "steigen um",
+    "steigt um",
+    "steigen um"
+   ],
+   "participle": "umgestiegen",
+   "aux": "sein",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to change trains",
+    "to transfer"
+   ]
+  },
+  {
+   "id": "de-v-0053",
+   "pos": "verb",
+   "target": "ankommen",
+   "present": [
+    "komme an",
+    "kommst an",
+    "kommt an",
+    "kommen an",
+    "kommt an",
+    "kommen an"
+   ],
+   "participle": "angekommen",
+   "aux": "sein",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to arrive"
+   ]
+  },
+  {
+   "id": "de-v-0054",
+   "pos": "verb",
+   "target": "regnen",
+   "present": [
+    "regne",
+    "regnest",
+    "regnet",
+    "regnen",
+    "regnet",
+    "regnen"
+   ],
+   "participle": "geregnet",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "impersonal": true,
+   "en": [
+    "to rain"
+   ],
+   "note": "Almost always es regnet, it is raining."
+  },
+  {
+   "id": "de-v-0055",
+   "pos": "verb",
+   "target": "schneien",
+   "present": [
+    "schneie",
+    "schneist",
+    "schneit",
+    "schneien",
+    "schneit",
+    "schneien"
+   ],
+   "participle": "geschneit",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "impersonal": true,
+   "en": [
+    "to snow"
+   ],
+   "note": "Almost always es schneit, it is snowing."
+  },
+  {
+   "id": "de-n-0129",
+   "pos": "noun",
+   "target": "Zug",
+   "gender": "m",
+   "plural": "Züge",
+   "en": [
+    "train"
+   ]
+  },
+  {
+   "id": "de-n-0130",
+   "pos": "noun",
+   "target": "Bus",
+   "gender": "m",
+   "plural": "Busse",
+   "en": [
+    "bus"
+   ]
+  },
+  {
+   "id": "de-n-0131",
+   "pos": "noun",
+   "target": "Bahnhof",
+   "gender": "m",
+   "plural": "Bahnhöfe",
+   "en": [
+    "train station"
+   ]
+  },
+  {
+   "id": "de-n-0132",
+   "pos": "noun",
+   "target": "Flughafen",
+   "gender": "m",
+   "plural": "Flughäfen",
+   "en": [
+    "airport"
+   ]
+  },
+  {
+   "id": "de-n-0133",
+   "pos": "noun",
+   "target": "Flugzeug",
+   "gender": "n",
+   "plural": "Flugzeuge",
+   "en": [
+    "airplane"
+   ]
+  },
+  {
+   "id": "de-n-0134",
+   "pos": "noun",
+   "target": "Fahrrad",
+   "gender": "n",
+   "plural": "Fahrräder",
+   "en": [
+    "bicycle",
+    "bike"
+   ]
+  },
+  {
+   "id": "de-n-0135",
+   "pos": "noun",
+   "target": "Taxi",
+   "gender": "n",
+   "plural": "Taxis",
+   "en": [
+    "taxi"
+   ]
+  },
+  {
+   "id": "de-n-0136",
+   "pos": "noun",
+   "target": "Gleis",
+   "gender": "n",
+   "plural": "Gleise",
+   "en": [
+    "track",
+    "platform"
+   ]
+  },
+  {
+   "id": "de-n-0137",
+   "pos": "noun",
+   "target": "Fahrkarte",
+   "gender": "f",
+   "plural": "Fahrkarten",
+   "en": [
+    "ticket"
+   ],
+   "note": "For trains and buses. A concert ticket is eine Karte or ein Ticket."
+  },
+  {
+   "id": "de-n-0138",
+   "pos": "noun",
+   "target": "Koffer",
+   "gender": "m",
+   "plural": "Koffer",
+   "en": [
+    "suitcase"
+   ]
+  },
+  {
+   "id": "de-n-0139",
+   "pos": "noun",
+   "target": "Autobahn",
+   "gender": "f",
+   "plural": "Autobahnen",
+   "en": [
+    "highway",
+    "freeway"
+   ]
+  },
+  {
+   "id": "de-n-0140",
+   "pos": "noun",
+   "target": "Tankstelle",
+   "gender": "f",
+   "plural": "Tankstellen",
+   "en": [
+    "gas station"
+   ]
+  },
+  {
+   "id": "de-n-0141",
+   "pos": "noun",
+   "target": "Wetter",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "weather"
+   ]
+  },
+  {
+   "id": "de-n-0142",
+   "pos": "noun",
+   "target": "Sonne",
+   "gender": "f",
+   "plural": "Sonnen",
+   "en": [
+    "sun"
+   ]
+  },
+  {
+   "id": "de-n-0143",
+   "pos": "noun",
+   "target": "Regen",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "rain"
+   ]
+  },
+  {
+   "id": "de-n-0144",
+   "pos": "noun",
+   "target": "Schnee",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "snow"
+   ]
+  },
+  {
+   "id": "de-n-0145",
+   "pos": "noun",
+   "target": "Wind",
+   "gender": "m",
+   "plural": "Winde",
+   "en": [
+    "wind"
+   ]
+  },
+  {
+   "id": "de-n-0146",
+   "pos": "noun",
+   "target": "Grad",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "degree",
+    "degrees"
+   ]
+  },
+  {
+   "id": "de-n-0147",
+   "pos": "noun",
+   "target": "Sommer",
+   "gender": "m",
+   "plural": "Sommer",
+   "en": [
+    "summer"
+   ]
+  },
+  {
+   "id": "de-n-0148",
+   "pos": "noun",
+   "target": "Winter",
+   "gender": "m",
+   "plural": "Winter",
+   "en": [
+    "winter"
+   ]
+  },
+  {
+   "id": "de-n-0149",
+   "pos": "noun",
+   "target": "Frühling",
+   "gender": "m",
+   "plural": "Frühlinge",
+   "en": [
+    "spring"
+   ]
+  },
+  {
+   "id": "de-n-0150",
+   "pos": "noun",
+   "target": "Herbst",
+   "gender": "m",
+   "plural": "Herbste",
+   "en": [
+    "fall",
+    "autumn"
+   ]
+  },
+  {
+   "id": "de-w-0094",
+   "pos": "word",
+   "target": "vielleicht",
+   "en": [
+    "maybe",
+    "perhaps"
+   ]
+  },
+  {
+   "id": "de-w-0095",
+   "pos": "word",
+   "target": "leider",
+   "en": [
+    "unfortunately"
+   ]
+  },
+  {
+   "id": "de-w-0096",
+   "pos": "word",
+   "target": "nach",
+   "en": [
+    "to",
+    "after"
+   ],
+   "note": "To a city or country: nach Berlin."
+  },
+  {
+   "id": "de-a-0028",
+   "pos": "adjective",
+   "target": "pünktlich",
+   "en": [
+    "on time",
+    "punctual"
+   ]
+  },
+  {
+   "id": "de-a-0029",
+   "pos": "adjective",
+   "target": "sonnig",
+   "en": [
+    "sunny"
+   ]
+  },
+  {
+   "id": "de-a-0030",
+   "pos": "adjective",
+   "target": "windig",
+   "en": [
+    "windy"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0074",
+   "target": "Es regnet heute.",
+   "en": [
+    "It is raining today."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-w-0136",
+    "de-v-0054",
+    "de-w-0046"
+   ]
+  },
+  {
+   "id": "de-s-0075",
+   "target": "Ich muss jetzt fahren.",
+   "en": [
+    "I have to drive now.",
+    "I have to go now."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0047",
+    "de-w-0055",
+    "de-v-0017"
+   ]
+  },
+  {
+   "id": "de-s-0076",
+   "target": "Kannst du mir helfen?",
+   "en": [
+    "Can you help me?"
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-v-0046",
+    "de-w-0130"
+   ]
+  },
+  {
+   "id": "de-s-0077",
+   "target": "Der Zug kommt um neun Uhr an.",
+   "en": [
+    "The train arrives at nine o'clock."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-n-0129",
+    "de-v-0003",
+    "de-w-0083",
+    "de-w-0018",
+    "de-n-0012"
+   ]
+  },
+  {
+   "id": "de-s-0078",
+   "target": "Wir wollen nach Berlin reisen.",
+   "en": [
+    "We want to travel to Berlin."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0048",
+    "de-w-0096",
+    "de-v-0050"
+   ]
+  },
+  {
+   "id": "de-s-0079",
+   "target": "Im Winter ist es sehr kalt.",
+   "en": [
+    "In winter it is very cold."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-n-0148",
+    "de-v-0001",
+    "de-w-0136",
+    "de-w-0078",
+    "de-a-0019"
+   ]
+  },
+  {
+   "id": "de-s-0080",
+   "target": "Der Bus ist leider nicht pünktlich.",
+   "en": [
+    "Unfortunately the bus is not on time."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-n-0130",
+    "de-v-0001",
+    "de-w-0095",
+    "de-w-0061",
+    "de-a-0028"
+   ]
+  },
+  {
+   "id": "de-s-0081",
+   "target": "Sie müssen in Hamburg umsteigen.",
+   "en": [
+    "You have to change trains in Hamburg."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-w-0131",
+    "de-v-0047",
+    "de-w-0060",
+    "de-v-0052"
+   ]
+  },
+  {
+   "id": "de-s-0082",
+   "target": "Wo ist Gleis sieben?",
+   "en": [
+    "Where is track seven?"
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-w-0049",
+    "de-v-0001",
+    "de-n-0136",
+    "de-w-0016"
+   ]
+  },
+  {
+   "id": "de-s-0083",
+   "target": "Morgen schneit es vielleicht.",
+   "en": [
+    "Maybe it will snow tomorrow."
+   ],
+   "grammar": [
+    "de-g-modal"
+   ],
+   "uses": [
+    "de-w-0047",
+    "de-v-0055",
+    "de-w-0136",
+    "de-w-0094"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Buying a train ticket",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Tag! Wohin möchten Sie fahren?",
+     "en": "Hello! Where would you like to go?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich möchte nach München fahren.",
+       "en": "I would like to go to Munich.",
+       "correct": true
+      },
+      {
+       "target": "Ich möchte fahren nach München.",
+       "en": "I would like to go to Munich.",
+       "correct": false,
+       "feedback": "The second verb goes to the end: nach München fahren."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Heute oder morgen?",
+     "en": "Today or tomorrow?"
+    },
+    {
+     "options": [
+      {
+       "target": "Heute, bitte. Wann fährt der Zug?",
+       "en": "Today, please. When does the train leave?",
+       "correct": true
+      },
+      {
+       "target": "Gestern, bitte.",
+       "en": "Yesterday, please.",
+       "correct": false,
+       "feedback": "Gestern means yesterday."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Um zehn Uhr. Sie müssen in Nürnberg umsteigen.",
+     "en": "At ten o'clock. You have to change in Nuremberg."
+    },
+    {
+     "options": [
+      {
+       "target": "Gut. Was kostet die Fahrkarte?",
+       "en": "Good. How much is the ticket?",
+       "correct": true
+      },
+      {
+       "target": "Gut. Was kostet der Bahnhof?",
+       "en": "Good. How much is the train station?",
+       "correct": false,
+       "feedback": "Bahnhof is the station. The ticket is die Fahrkarte."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Neunundvierzig Euro, bitte.",
+     "en": "Forty-nine euros, please."
+    }
+   ]
+  },
+  {
+   "title": "Talking about the weather",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Heute ist es kalt, oder?",
+     "en": "It's cold today, isn't it?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, sehr kalt. Es schneit!",
+       "en": "Yes, very cold. It's snowing!",
+       "correct": true
+      },
+      {
+       "target": "Ja, ich bin sehr kalt.",
+       "en": "Yes, I am very cold.",
+       "correct": false,
+       "feedback": "Ich bin kalt means you have a cold nature. For the weather, say es ist kalt."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Wie ist der Winter bei dir?",
+     "en": "What is winter like where you live?"
+    },
+    {
+     "options": [
+      {
+       "target": "Der Winter ist lang und windig.",
+       "en": "Winter is long and windy.",
+       "correct": true
+      },
+      {
+       "target": "Der Winter ist lang und pünktlich.",
+       "en": "Winter is long and punctual.",
+       "correct": false,
+       "feedback": "Pünktlich means on time. Windy is windig."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Parts of the Autobahn have no speed limit, but 130 km/h (about 80 mph) is the recommended top speed. Keep right except to pass.",
+  "A ticket for local trains and buses may need to be stamped in a small machine before you ride.",
+  "Temperatures are in Celsius. 0 is freezing, 20 is a mild day and 30 is hot."
+ ]
+}

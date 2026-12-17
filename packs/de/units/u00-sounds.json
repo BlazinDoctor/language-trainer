@@ -1,0 +1,225 @@
+{
+ "id": "de-u00",
+ "title": "Sounds",
+ "level": "A1",
+ "goals": [
+  "Know how the letters sound"
+ ],
+ "optional": true,
+ "grammar": [
+  {
+   "id": "de-g-sound-1",
+   "title": "ä, ö and ü",
+   "body": "Ä sounds like the e in bet. For ö, say ay as in day, then round your lips as if to say oh. For ü, say ee and round your lips as if to whistle. They are separate letters, and they can change the meaning.",
+   "examples": [
+    {
+     "target": "der Käse",
+     "en": "cheese"
+    },
+    {
+     "target": "schön",
+     "en": "beautiful"
+    },
+    {
+     "target": "müde",
+     "en": "tired"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-2",
+   "title": "ch",
+   "body": "After a, o, u and au, ch is a rough sound from the back of the throat. After other letters it is soft, like the h in huge said strongly.",
+   "examples": [
+    {
+     "target": "acht",
+     "en": "eight"
+    },
+    {
+     "target": "das Buch",
+     "en": "the book"
+    },
+    {
+     "target": "ich",
+     "en": "I"
+    },
+    {
+     "target": "nicht",
+     "en": "not"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-3",
+   "title": "r and -er",
+   "body": "The r is made in the back of the throat, like a light gargle. At the end of a word, -er softens to uh.",
+   "examples": [
+    {
+     "target": "rot",
+     "en": "red"
+    },
+    {
+     "target": "die Straße",
+     "en": "the street"
+    },
+    {
+     "target": "der Lehrer",
+     "en": "the teacher"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-4",
+   "title": "ei and ie",
+   "body": "Say the English name of the second letter. Ei sounds like the English I. Ie sounds like the English E.",
+   "examples": [
+    {
+     "target": "nein",
+     "en": "no"
+    },
+    {
+     "target": "drei",
+     "en": "three"
+    },
+    {
+     "target": "vier",
+     "en": "four"
+    },
+    {
+     "target": "spielen",
+     "en": "to play"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-5",
+   "title": "w and v",
+   "body": "W sounds like the English v. V usually sounds like f.",
+   "examples": [
+    {
+     "target": "Wasser",
+     "en": "water"
+    },
+    {
+     "target": "wo",
+     "en": "where"
+    },
+    {
+     "target": "Vater",
+     "en": "father"
+    },
+    {
+     "target": "viel",
+     "en": "a lot"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-6",
+   "title": "z",
+   "body": "Z sounds like the ts in cats, even at the start of a word.",
+   "examples": [
+    {
+     "target": "zehn",
+     "en": "ten"
+    },
+    {
+     "target": "zwei",
+     "en": "two"
+    },
+    {
+     "target": "die Zeit",
+     "en": "the time"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-7",
+   "title": "s, ß, st and sp",
+   "body": "Before a vowel, s sounds like an English z. The letter ß is a sharp ss. At the start of a word, st sounds like sht and sp like shp.",
+   "examples": [
+    {
+     "target": "die Sonne",
+     "en": "the sun"
+    },
+    {
+     "target": "heißen",
+     "en": "to be called"
+    },
+    {
+     "target": "die Stadt",
+     "en": "the city"
+    },
+    {
+     "target": "spät",
+     "en": "late"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-8",
+   "title": "eu, äu and au",
+   "body": "Eu and äu both sound like oy in boy. Au sounds like ow in now.",
+   "examples": [
+    {
+     "target": "neun",
+     "en": "nine"
+    },
+    {
+     "target": "die Häuser",
+     "en": "the houses"
+    },
+    {
+     "target": "das Haus",
+     "en": "the house"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-9",
+   "title": "j and the last e",
+   "body": "J sounds like the English y. An e at the end of a word is never silent. It is a soft uh.",
+   "examples": [
+    {
+     "target": "ja",
+     "en": "yes"
+    },
+    {
+     "target": "das Jahr",
+     "en": "the year"
+    },
+    {
+     "target": "danke",
+     "en": "thank you"
+    }
+   ]
+  },
+  {
+   "id": "de-g-sound-10",
+   "title": "b, d and g at the end",
+   "body": "At the end of a word, b sounds like p, d like t and g like k. The ending -ig sounds like -ich.",
+   "examples": [
+    {
+     "target": "gelb",
+     "en": "yellow"
+    },
+    {
+     "target": "der Hund",
+     "en": "the dog"
+    },
+    {
+     "target": "der Tag",
+     "en": "the day"
+    },
+    {
+     "target": "zwanzig",
+     "en": "twenty"
+    }
+   ]
+  }
+ ],
+ "items": [],
+ "sentences": [],
+ "dialogues": [],
+ "culture": []
+}

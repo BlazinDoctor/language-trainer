@@ -1,0 +1,749 @@
+{
+ "id": "de-u11",
+ "title": "Shopping, money and clothes",
+ "level": "A1",
+ "goals": [
+  "Shop for clothes",
+  "Ask questions with any question word"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-questions-adjectives",
+   "title": "Questions, and adjectives after sein",
+   "body": "After sein, an adjective never changes: Die Hose ist blau. Die Schuhe sind blau. For a yes or no question, put the verb first: Ist die Hose teuer? For other questions, the question word comes first and the verb second: Was kostet das? Warum ist das so teuer? The question words are wer (who), was (what), wo (where), wann (when), warum (why), wie (how), wie viel (how much) and welcher (which). Too is zu: zu klein, too small.",
+   "examples": [
+    {
+     "target": "Ist das Hemd neu?",
+     "en": "Is the shirt new?"
+    },
+    {
+     "target": "Warum sind die Schuhe so teuer?",
+     "en": "Why are the shoes so expensive?"
+    },
+    {
+     "target": "Die Jacke ist zu groß.",
+     "en": "The jacket is too big."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-n-0172",
+   "pos": "noun",
+   "target": "Hose",
+   "gender": "f",
+   "plural": "Hosen",
+   "en": [
+    "pants"
+   ]
+  },
+  {
+   "id": "de-n-0173",
+   "pos": "noun",
+   "target": "Hemd",
+   "gender": "n",
+   "plural": "Hemden",
+   "en": [
+    "shirt"
+   ]
+  },
+  {
+   "id": "de-n-0174",
+   "pos": "noun",
+   "target": "T-Shirt",
+   "gender": "n",
+   "plural": "T-Shirts",
+   "en": [
+    "T-shirt"
+   ]
+  },
+  {
+   "id": "de-n-0175",
+   "pos": "noun",
+   "target": "Pullover",
+   "gender": "m",
+   "plural": "Pullover",
+   "en": [
+    "sweater"
+   ]
+  },
+  {
+   "id": "de-n-0176",
+   "pos": "noun",
+   "target": "Kleid",
+   "gender": "n",
+   "plural": "Kleider",
+   "en": [
+    "dress"
+   ]
+  },
+  {
+   "id": "de-n-0177",
+   "pos": "noun",
+   "target": "Mantel",
+   "gender": "m",
+   "plural": "Mäntel",
+   "en": [
+    "coat"
+   ]
+  },
+  {
+   "id": "de-n-0178",
+   "pos": "noun",
+   "target": "Hut",
+   "gender": "m",
+   "plural": "Hüte",
+   "en": [
+    "hat"
+   ]
+  },
+  {
+   "id": "de-n-0179",
+   "pos": "noun",
+   "target": "Mütze",
+   "gender": "f",
+   "plural": "Mützen",
+   "en": [
+    "cap",
+    "beanie"
+   ]
+  },
+  {
+   "id": "de-n-0180",
+   "pos": "noun",
+   "target": "Handschuh",
+   "gender": "m",
+   "plural": "Handschuhe",
+   "en": [
+    "glove"
+   ]
+  },
+  {
+   "id": "de-n-0181",
+   "pos": "noun",
+   "target": "Socke",
+   "gender": "f",
+   "plural": "Socken",
+   "en": [
+    "sock"
+   ]
+  },
+  {
+   "id": "de-n-0182",
+   "pos": "noun",
+   "target": "Stiefel",
+   "gender": "m",
+   "plural": "Stiefel",
+   "en": [
+    "boot"
+   ]
+  },
+  {
+   "id": "de-n-0183",
+   "pos": "noun",
+   "target": "Größe",
+   "gender": "f",
+   "plural": "Größen",
+   "en": [
+    "size"
+   ]
+  },
+  {
+   "id": "de-n-0184",
+   "pos": "noun",
+   "target": "Farbe",
+   "gender": "f",
+   "plural": "Farben",
+   "en": [
+    "color"
+   ]
+  },
+  {
+   "id": "de-n-0185",
+   "pos": "noun",
+   "target": "Preis",
+   "gender": "m",
+   "plural": "Preise",
+   "en": [
+    "price"
+   ]
+  },
+  {
+   "id": "de-n-0186",
+   "pos": "noun",
+   "target": "Euro",
+   "gender": "m",
+   "plural": "Euro",
+   "en": [
+    "euro"
+   ]
+  },
+  {
+   "id": "de-n-0187",
+   "pos": "noun",
+   "target": "Karte",
+   "gender": "f",
+   "plural": "Karten",
+   "en": [
+    "card",
+    "map",
+    "ticket"
+   ]
+  },
+  {
+   "id": "de-n-0188",
+   "pos": "noun",
+   "target": "Kasse",
+   "gender": "f",
+   "plural": "Kassen",
+   "en": [
+    "checkout",
+    "cash register"
+   ]
+  },
+  {
+   "id": "de-n-0189",
+   "pos": "noun",
+   "target": "Tüte",
+   "gender": "f",
+   "plural": "Tüten",
+   "en": [
+    "bag",
+    "shopping bag"
+   ]
+  },
+  {
+   "id": "de-n-0190",
+   "pos": "noun",
+   "target": "Angebot",
+   "gender": "n",
+   "plural": "Angebote",
+   "en": [
+    "offer",
+    "special offer"
+   ]
+  },
+  {
+   "id": "de-n-0191",
+   "pos": "noun",
+   "target": "Geschenk",
+   "gender": "n",
+   "plural": "Geschenke",
+   "en": [
+    "gift",
+    "present"
+   ]
+  },
+  {
+   "id": "de-a-0033",
+   "pos": "adjective",
+   "target": "teuer",
+   "en": [
+    "expensive"
+   ]
+  },
+  {
+   "id": "de-a-0034",
+   "pos": "adjective",
+   "target": "billig",
+   "en": [
+    "cheap"
+   ]
+  },
+  {
+   "id": "de-a-0035",
+   "pos": "adjective",
+   "target": "kurz",
+   "en": [
+    "short"
+   ]
+  },
+  {
+   "id": "de-a-0036",
+   "pos": "adjective",
+   "target": "lang",
+   "en": [
+    "long"
+   ]
+  },
+  {
+   "id": "de-a-0037",
+   "pos": "adjective",
+   "target": "rot",
+   "en": [
+    "red"
+   ]
+  },
+  {
+   "id": "de-a-0038",
+   "pos": "adjective",
+   "target": "blau",
+   "en": [
+    "blue"
+   ]
+  },
+  {
+   "id": "de-a-0039",
+   "pos": "adjective",
+   "target": "grün",
+   "en": [
+    "green"
+   ]
+  },
+  {
+   "id": "de-a-0040",
+   "pos": "adjective",
+   "target": "gelb",
+   "en": [
+    "yellow"
+   ]
+  },
+  {
+   "id": "de-a-0041",
+   "pos": "adjective",
+   "target": "schwarz",
+   "en": [
+    "black"
+   ]
+  },
+  {
+   "id": "de-a-0042",
+   "pos": "adjective",
+   "target": "weiß",
+   "en": [
+    "white"
+   ]
+  },
+  {
+   "id": "de-a-0043",
+   "pos": "adjective",
+   "target": "grau",
+   "en": [
+    "gray"
+   ]
+  },
+  {
+   "id": "de-a-0044",
+   "pos": "adjective",
+   "target": "braun",
+   "en": [
+    "brown"
+   ]
+  },
+  {
+   "id": "de-w-0110",
+   "pos": "word",
+   "target": "warum",
+   "en": [
+    "why"
+   ]
+  },
+  {
+   "id": "de-w-0111",
+   "pos": "word",
+   "target": "welcher",
+   "en": [
+    "which"
+   ]
+  },
+  {
+   "id": "de-w-0112",
+   "pos": "word",
+   "target": "wie viel",
+   "en": [
+    "how much"
+   ]
+  },
+  {
+   "id": "de-w-0113",
+   "pos": "word",
+   "target": "zu viel",
+   "en": [
+    "too much"
+   ]
+  },
+  {
+   "id": "de-w-0114",
+   "pos": "word",
+   "target": "so",
+   "en": [
+    "so"
+   ]
+  },
+  {
+   "id": "de-w-0115",
+   "pos": "word",
+   "target": "bar",
+   "en": [
+    "cash",
+    "in cash"
+   ],
+   "note": "Ich zahle bar means I'm paying cash."
+  },
+  {
+   "id": "de-w-0116",
+   "pos": "word",
+   "target": "vielleicht später",
+   "en": [
+    "maybe later"
+   ]
+  },
+  {
+   "id": "de-v-0060",
+   "pos": "verb",
+   "target": "tragen",
+   "present": [
+    "trage",
+    "trägst",
+    "trägt",
+    "tragen",
+    "tragt",
+    "tragen"
+   ],
+   "participle": "getragen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to wear",
+    "to carry"
+   ]
+  },
+  {
+   "id": "de-v-0061",
+   "pos": "verb",
+   "target": "anprobieren",
+   "present": [
+    "probiere an",
+    "probierst an",
+    "probiert an",
+    "probieren an",
+    "probiert an",
+    "probieren an"
+   ],
+   "participle": "anprobiert",
+   "aux": "haben",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to try on"
+   ]
+  },
+  {
+   "id": "de-v-0062",
+   "pos": "verb",
+   "target": "gefallen",
+   "present": [
+    "gefalle",
+    "gefällst",
+    "gefällt",
+    "gefallen",
+    "gefallt",
+    "gefallen"
+   ],
+   "participle": "gefallen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to please"
+   ],
+   "note": "Das gefällt mir means I like it."
+  },
+  {
+   "id": "de-v-0063",
+   "pos": "verb",
+   "target": "passen",
+   "present": [
+    "passe",
+    "passt",
+    "passt",
+    "passen",
+    "passt",
+    "passen"
+   ],
+   "participle": "gepasst",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to fit"
+   ]
+  },
+  {
+   "id": "de-v-0064",
+   "pos": "verb",
+   "target": "zahlen",
+   "present": [
+    "zahle",
+    "zahlst",
+    "zahlt",
+    "zahlen",
+    "zahlt",
+    "zahlen"
+   ],
+   "participle": "gezahlt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to pay"
+   ],
+   "note": "The same as bezahlen. Common in restaurants."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0094",
+   "target": "Was kostet die Jacke?",
+   "en": [
+    "How much does the jacket cost?"
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-w-0059",
+    "de-v-0004",
+    "de-n-0019"
+   ]
+  },
+  {
+   "id": "de-s-0095",
+   "target": "Die Schuhe sind zu klein.",
+   "en": [
+    "The shoes are too small."
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-n-0020",
+    "de-v-0001",
+    "de-w-0106",
+    "de-a-0003"
+   ]
+  },
+  {
+   "id": "de-s-0096",
+   "target": "Haben Sie das in Grün?",
+   "en": [
+    "Do you have that in green?"
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-v-0027",
+    "de-w-0131",
+    "de-w-0108",
+    "de-w-0060",
+    "de-a-0039"
+   ]
+  },
+  {
+   "id": "de-s-0097",
+   "target": "Kann ich mit Karte zahlen?",
+   "en": [
+    "Can I pay by card?"
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-v-0046",
+    "de-w-0129",
+    "de-w-0069",
+    "de-n-0187",
+    "de-v-0064"
+   ]
+  },
+  {
+   "id": "de-s-0098",
+   "target": "Das Hemd gefällt mir.",
+   "en": [
+    "I like the shirt."
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-w-0108",
+    "de-n-0173",
+    "de-v-0062"
+   ]
+  },
+  {
+   "id": "de-s-0099",
+   "target": "Ich suche einen Mantel.",
+   "en": [
+    "I am looking for a coat."
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0015",
+    "de-n-0177"
+   ]
+  },
+  {
+   "id": "de-s-0100",
+   "target": "Warum ist das so teuer?",
+   "en": [
+    "Why is that so expensive?"
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-w-0110",
+    "de-v-0001",
+    "de-w-0108",
+    "de-w-0114",
+    "de-a-0033"
+   ]
+  },
+  {
+   "id": "de-s-0101",
+   "target": "Er trägt eine schwarze Mütze.",
+   "en": [
+    "He is wearing a black cap."
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-w-0134",
+    "de-v-0060",
+    "de-a-0041",
+    "de-n-0179"
+   ]
+  },
+  {
+   "id": "de-s-0102",
+   "target": "Die Hose passt nicht.",
+   "en": [
+    "The pants don't fit."
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-n-0172",
+    "de-v-0063",
+    "de-w-0061"
+   ]
+  },
+  {
+   "id": "de-s-0103",
+   "target": "Wie viel kostet das zusammen?",
+   "en": [
+    "How much is that all together?"
+   ],
+   "grammar": [
+    "de-g-questions-adjectives"
+   ],
+   "uses": [
+    "de-w-0068",
+    "de-w-0050",
+    "de-v-0004",
+    "de-w-0108",
+    "de-w-0072",
+    "de-w-0112"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Buying a jacket",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Hallo! Kann ich Ihnen helfen?",
+     "en": "Hello! Can I help you?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, ich suche eine Jacke.",
+       "en": "Yes, I'm looking for a jacket.",
+       "correct": true
+      },
+      {
+       "target": "Ja, ich suche ein Jacke.",
+       "en": "Yes, I'm looking for a jacket.",
+       "correct": false,
+       "feedback": "Jacke is feminine, so it is eine Jacke."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Welche Größe haben Sie?",
+     "en": "What size are you?"
+    },
+    {
+     "options": [
+      {
+       "target": "Größe fünfzig, bitte.",
+       "en": "Size fifty, please.",
+       "correct": true
+      },
+      {
+       "target": "Ich bin fünfzig, bitte.",
+       "en": "I am fifty, please.",
+       "correct": false,
+       "feedback": "That gives your age. Say Größe fünfzig."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Diese ist im Angebot. Gefällt sie Ihnen?",
+     "en": "This one is on sale. Do you like it?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, sehr. Kann ich sie anprobieren?",
+       "en": "Yes, very much. Can I try it on?",
+       "correct": true
+      },
+      {
+       "target": "Ja, sehr. Kann ich sie essen?",
+       "en": "Yes, very much. Can I eat it?",
+       "correct": false,
+       "feedback": "Essen is to eat. To try on is anprobieren."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Natürlich! Die Kasse ist dort.",
+     "en": "Of course! The checkout is over there."
+    },
+    {
+     "options": [
+      {
+       "target": "Kann ich mit Karte zahlen?",
+       "en": "Can I pay by card?",
+       "correct": true
+      },
+      {
+       "target": "Kann ich mit Karte spielen?",
+       "en": "Can I play with a card?",
+       "correct": false,
+       "feedback": "Spielen is to play. To pay is zahlen."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Cash is still common, and some small shops and bakeries take only cash or the German Girocard. Carry some.",
+  "Bottles and cans carry a deposit called Pfand, up to 25 cents. Put the empties in the machine at a supermarket to get it back.",
+  "You bag your own groceries, and bags cost extra. Bring one."
+ ]
+}

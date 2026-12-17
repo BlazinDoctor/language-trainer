@@ -444,7 +444,8 @@
    ],
    "uses": [
     "de-w-0047",
-    "de-v-0003"
+    "de-v-0003",
+    "de-w-0129"
    ],
    "grammar": [
     "de-g-verb-second"
@@ -464,6 +465,91 @@
     "de-g-verb-second"
    ],
    "note": "war is the past of ist."
+  },
+  {
+   "id": "de-s-0020",
+   "target": "Heute ist Freitag.",
+   "en": [
+    "Today is Friday."
+   ],
+   "grammar": [
+    "de-g-verb-second"
+   ],
+   "uses": [
+    "de-w-0046",
+    "de-v-0001",
+    "de-w-0043"
+   ]
+  },
+  {
+   "id": "de-s-0021",
+   "target": "Es ist acht Uhr.",
+   "en": [
+    "It is eight o'clock."
+   ],
+   "grammar": [
+    "de-g-verb-second"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-w-0017"
+   ]
   }
+ ],
+ "dialogues": [
+  {
+   "title": "What time is it?",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Entschuldigung, wie spät ist es?",
+     "en": "Excuse me, what time is it?"
+    },
+    {
+     "options": [
+      {
+       "target": "Es ist drei Uhr.",
+       "en": "It is three o'clock.",
+       "correct": true
+      },
+      {
+       "target": "Es ist Montag.",
+       "en": "It is Monday.",
+       "correct": false,
+       "feedback": "That is the day. The question asks for the time."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Danke! Und welcher Tag ist heute?",
+     "en": "Thanks! And what day is it today?"
+    },
+    {
+     "options": [
+      {
+       "target": "Heute ist Mittwoch.",
+       "en": "Today is Wednesday.",
+       "correct": true
+      },
+      {
+       "target": "Morgen ist Mittwoch.",
+       "en": "Tomorrow is Wednesday.",
+       "correct": false,
+       "feedback": "Morgen means tomorrow. Heute means today."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Super, vielen Dank!",
+     "en": "Great, thank you very much!"
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Prices use a comma, so 3,50 € is three euros fifty. Big numbers use a dot: 1.000 is one thousand.",
+  "Timetables use the 24-hour clock. 14:30 is said \"vierzehn Uhr dreißig\"."
  ]
 }

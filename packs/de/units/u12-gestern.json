@@ -1,0 +1,814 @@
+{
+ "id": "de-u12",
+ "title": "Talking about the past",
+ "level": "A1",
+ "goals": [
+  "Say what you did yesterday",
+  "Choose haben or sein"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-perfekt",
+   "title": "The past with haben and sein",
+   "body": "To talk about the past, use haben plus a special form of the verb, called the participle, at the end: Ich habe gearbeitet. Regular verbs put ge- in front and -t on the end: machen, gemacht. Others end in -en and may change: trinken, getrunken. Learn those one by one. Verbs about going somewhere or changing state use sein instead: Ich bin gefahren. Ich bin aufgestanden. Two verbs mostly use a short past: ich war, I was, and ich hatte, I had.",
+   "examples": [
+    {
+     "target": "Ich habe gestern gearbeitet.",
+     "en": "I worked yesterday."
+    },
+    {
+     "target": "Wir sind nach Berlin gefahren.",
+     "en": "We drove to Berlin."
+    },
+    {
+     "target": "Es war sehr gut.",
+     "en": "It was very good."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-v-0065",
+   "pos": "verb",
+   "target": "vergessen",
+   "present": [
+    "vergesse",
+    "vergisst",
+    "vergisst",
+    "vergessen",
+    "vergesst",
+    "vergessen"
+   ],
+   "participle": "vergessen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to forget"
+   ]
+  },
+  {
+   "id": "de-v-0066",
+   "pos": "verb",
+   "target": "verlieren",
+   "present": [
+    "verliere",
+    "verlierst",
+    "verliert",
+    "verlieren",
+    "verliert",
+    "verlieren"
+   ],
+   "participle": "verloren",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to lose"
+   ]
+  },
+  {
+   "id": "de-v-0067",
+   "pos": "verb",
+   "target": "bekommen",
+   "present": [
+    "bekomme",
+    "bekommst",
+    "bekommt",
+    "bekommen",
+    "bekommt",
+    "bekommen"
+   ],
+   "participle": "bekommen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to get",
+    "to receive"
+   ],
+   "note": "It does not mean to become. That is werden."
+  },
+  {
+   "id": "de-v-0068",
+   "pos": "verb",
+   "target": "treffen",
+   "present": [
+    "treffe",
+    "triffst",
+    "trifft",
+    "treffen",
+    "trefft",
+    "treffen"
+   ],
+   "participle": "getroffen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to meet"
+   ]
+  },
+  {
+   "id": "de-v-0069",
+   "pos": "verb",
+   "target": "besuchen",
+   "present": [
+    "besuche",
+    "besuchst",
+    "besucht",
+    "besuchen",
+    "besucht",
+    "besuchen"
+   ],
+   "participle": "besucht",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to visit"
+   ]
+  },
+  {
+   "id": "de-v-0070",
+   "pos": "verb",
+   "target": "denken",
+   "present": [
+    "denke",
+    "denkst",
+    "denkt",
+    "denken",
+    "denkt",
+    "denken"
+   ],
+   "participle": "gedacht",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to think"
+   ]
+  },
+  {
+   "id": "de-v-0071",
+   "pos": "verb",
+   "target": "glauben",
+   "present": [
+    "glaube",
+    "glaubst",
+    "glaubt",
+    "glauben",
+    "glaubt",
+    "glauben"
+   ],
+   "participle": "geglaubt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to believe",
+    "to think"
+   ]
+  },
+  {
+   "id": "de-v-0072",
+   "pos": "verb",
+   "target": "geben",
+   "present": [
+    "gebe",
+    "gibst",
+    "gibt",
+    "geben",
+    "gebt",
+    "geben"
+   ],
+   "participle": "gegeben",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to give"
+   ]
+  },
+  {
+   "id": "de-v-0073",
+   "pos": "verb",
+   "target": "laufen",
+   "present": [
+    "laufe",
+    "läufst",
+    "läuft",
+    "laufen",
+    "lauft",
+    "laufen"
+   ],
+   "participle": "gelaufen",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to run",
+    "to walk"
+   ]
+  },
+  {
+   "id": "de-v-0074",
+   "pos": "verb",
+   "target": "schwimmen",
+   "present": [
+    "schwimme",
+    "schwimmst",
+    "schwimmt",
+    "schwimmen",
+    "schwimmt",
+    "schwimmen"
+   ],
+   "participle": "geschwommen",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to swim"
+   ]
+  },
+  {
+   "id": "de-v-0075",
+   "pos": "verb",
+   "target": "tanzen",
+   "present": [
+    "tanze",
+    "tanzt",
+    "tanzt",
+    "tanzen",
+    "tanzt",
+    "tanzen"
+   ],
+   "participle": "getanzt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to dance"
+   ]
+  },
+  {
+   "id": "de-v-0076",
+   "pos": "verb",
+   "target": "feiern",
+   "present": [
+    "feiere",
+    "feierst",
+    "feiert",
+    "feiern",
+    "feiert",
+    "feiern"
+   ],
+   "participle": "gefeiert",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to celebrate",
+    "to party"
+   ]
+  },
+  {
+   "id": "de-v-0077",
+   "pos": "verb",
+   "target": "passieren",
+   "present": [
+    "passiere",
+    "passierst",
+    "passiert",
+    "passieren",
+    "passiert",
+    "passieren"
+   ],
+   "participle": "passiert",
+   "aux": "sein",
+   "separable": false,
+   "impersonal": true,
+   "en": [
+    "to happen"
+   ]
+  },
+  {
+   "id": "de-v-0078",
+   "pos": "verb",
+   "target": "werden",
+   "present": [
+    "werde",
+    "wirst",
+    "wird",
+    "werden",
+    "werdet",
+    "werden"
+   ],
+   "participle": "geworden",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to become"
+   ]
+  },
+  {
+   "id": "de-n-0192",
+   "pos": "noun",
+   "target": "Urlaub",
+   "gender": "m",
+   "plural": "Urlaube",
+   "en": [
+    "vacation"
+   ]
+  },
+  {
+   "id": "de-n-0193",
+   "pos": "noun",
+   "target": "Party",
+   "gender": "f",
+   "plural": "Partys",
+   "en": [
+    "party"
+   ]
+  },
+  {
+   "id": "de-n-0194",
+   "pos": "noun",
+   "target": "Konzert",
+   "gender": "n",
+   "plural": "Konzerte",
+   "en": [
+    "concert"
+   ]
+  },
+  {
+   "id": "de-n-0195",
+   "pos": "noun",
+   "target": "Spiel",
+   "gender": "n",
+   "plural": "Spiele",
+   "en": [
+    "game"
+   ]
+  },
+  {
+   "id": "de-n-0196",
+   "pos": "noun",
+   "target": "Monat",
+   "gender": "m",
+   "plural": "Monate",
+   "en": [
+    "month"
+   ]
+  },
+  {
+   "id": "de-n-0197",
+   "pos": "noun",
+   "target": "Brief",
+   "gender": "m",
+   "plural": "Briefe",
+   "en": [
+    "letter"
+   ]
+  },
+  {
+   "id": "de-n-0198",
+   "pos": "noun",
+   "target": "Nachricht",
+   "gender": "f",
+   "plural": "Nachrichten",
+   "en": [
+    "message"
+   ],
+   "note": "In the plural it also means the news."
+  },
+  {
+   "id": "de-n-0199",
+   "pos": "noun",
+   "target": "Geschichte",
+   "gender": "f",
+   "plural": "Geschichten",
+   "en": [
+    "story",
+    "history"
+   ]
+  },
+  {
+   "id": "de-n-0200",
+   "pos": "noun",
+   "target": "Reise",
+   "gender": "f",
+   "plural": "Reisen",
+   "en": [
+    "trip",
+    "journey"
+   ]
+  },
+  {
+   "id": "de-n-0201",
+   "pos": "noun",
+   "target": "Strand",
+   "gender": "m",
+   "plural": "Strände",
+   "en": [
+    "beach"
+   ]
+  },
+  {
+   "id": "de-n-0202",
+   "pos": "noun",
+   "target": "Berg",
+   "gender": "m",
+   "plural": "Berge",
+   "en": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "de-n-0203",
+   "pos": "noun",
+   "target": "See",
+   "gender": "m",
+   "plural": "Seen",
+   "en": [
+    "lake"
+   ],
+   "note": "Die See, with die, means the sea."
+  },
+  {
+   "id": "de-w-0117",
+   "pos": "word",
+   "target": "schon",
+   "en": [
+    "already"
+   ]
+  },
+  {
+   "id": "de-w-0118",
+   "pos": "word",
+   "target": "noch nicht",
+   "en": [
+    "not yet"
+   ]
+  },
+  {
+   "id": "de-w-0119",
+   "pos": "word",
+   "target": "letzte Woche",
+   "en": [
+    "last week"
+   ]
+  },
+  {
+   "id": "de-w-0120",
+   "pos": "word",
+   "target": "letztes Jahr",
+   "en": [
+    "last year"
+   ]
+  },
+  {
+   "id": "de-w-0121",
+   "pos": "word",
+   "target": "vor zwei Tagen",
+   "en": [
+    "two days ago"
+   ]
+  },
+  {
+   "id": "de-w-0122",
+   "pos": "word",
+   "target": "einmal",
+   "en": [
+    "once"
+   ]
+  },
+  {
+   "id": "de-w-0123",
+   "pos": "word",
+   "target": "wieder",
+   "en": [
+    "again"
+   ]
+  },
+  {
+   "id": "de-w-0124",
+   "pos": "word",
+   "target": "heute Morgen",
+   "en": [
+    "this morning"
+   ]
+  },
+  {
+   "id": "de-w-0125",
+   "pos": "word",
+   "target": "gestern Abend",
+   "en": [
+    "last night",
+    "yesterday evening"
+   ]
+  },
+  {
+   "id": "de-w-0126",
+   "pos": "word",
+   "target": "war",
+   "en": [
+    "was"
+   ]
+  },
+  {
+   "id": "de-w-0127",
+   "pos": "word",
+   "target": "hatte",
+   "en": [
+    "had"
+   ]
+  },
+  {
+   "id": "de-w-0128",
+   "pos": "word",
+   "target": "weil",
+   "en": [
+    "because"
+   ],
+   "note": "It sends the verb to the end: weil ich müde bin."
+  },
+  {
+   "id": "de-a-0045",
+   "pos": "adjective",
+   "target": "krank",
+   "en": [
+    "sick",
+    "ill"
+   ]
+  },
+  {
+   "id": "de-a-0046",
+   "pos": "adjective",
+   "target": "langweilig",
+   "en": [
+    "boring"
+   ]
+  },
+  {
+   "id": "de-a-0047",
+   "pos": "adjective",
+   "target": "interessant",
+   "en": [
+    "interesting"
+   ]
+  },
+  {
+   "id": "de-a-0048",
+   "pos": "adjective",
+   "target": "toll",
+   "en": [
+    "great"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0104",
+   "target": "Ich habe gestern viel gearbeitet.",
+   "en": [
+    "I worked a lot yesterday."
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0027",
+    "de-w-0048",
+    "de-w-0050",
+    "de-v-0005"
+   ]
+  },
+  {
+   "id": "de-s-0105",
+   "target": "Was hast du am Wochenende gemacht?",
+   "en": [
+    "What did you do on the weekend?"
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0059",
+    "de-v-0027",
+    "de-w-0130",
+    "de-w-0084",
+    "de-n-0124",
+    "de-v-0007"
+   ]
+  },
+  {
+   "id": "de-s-0106",
+   "target": "Wir sind nach Berlin gefahren.",
+   "en": [
+    "We went to Berlin.",
+    "We drove to Berlin."
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0001",
+    "de-w-0096",
+    "de-v-0017"
+   ]
+  },
+  {
+   "id": "de-s-0107",
+   "target": "Ich habe meinen Schlüssel verloren.",
+   "en": [
+    "I lost my key.",
+    "I have lost my key."
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0027",
+    "de-w-0062",
+    "de-n-0008",
+    "de-v-0066"
+   ]
+  },
+  {
+   "id": "de-s-0108",
+   "target": "Das Konzert war toll.",
+   "en": [
+    "The concert was great."
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0108",
+    "de-n-0194",
+    "de-w-0126",
+    "de-a-0048"
+   ]
+  },
+  {
+   "id": "de-s-0109",
+   "target": "Bist du schon aufgestanden?",
+   "en": [
+    "Did you get up already?",
+    "Are you up already?"
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-w-0130",
+    "de-w-0117",
+    "de-v-0033"
+   ]
+  },
+  {
+   "id": "de-s-0110",
+   "target": "Er hat den Film noch nicht gesehen.",
+   "en": [
+    "He has not seen the movie yet."
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0134",
+    "de-v-0027",
+    "de-n-0126",
+    "de-w-0075",
+    "de-w-0061",
+    "de-v-0031",
+    "de-w-0118"
+   ]
+  },
+  {
+   "id": "de-s-0111",
+   "target": "Letzte Woche war ich krank.",
+   "en": [
+    "Last week I was sick."
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-n-0123",
+    "de-w-0126",
+    "de-w-0129",
+    "de-a-0045",
+    "de-w-0119"
+   ]
+  },
+  {
+   "id": "de-s-0112",
+   "target": "Wir haben gestern Abend Pizza gegessen.",
+   "en": [
+    "We ate pizza last night."
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0027",
+    "de-w-0048",
+    "de-n-0119",
+    "de-v-0021",
+    "de-w-0125"
+   ]
+  },
+  {
+   "id": "de-s-0113",
+   "target": "Was ist passiert?",
+   "en": [
+    "What happened?"
+   ],
+   "grammar": [
+    "de-g-perfekt"
+   ],
+   "uses": [
+    "de-w-0059",
+    "de-v-0001",
+    "de-v-0077"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "After the weekend",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Morgen! Wie war dein Wochenende?",
+     "en": "Good morning! How was your weekend?"
+    },
+    {
+     "options": [
+      {
+       "target": "Es war toll, danke!",
+       "en": "It was great, thanks!",
+       "correct": true
+      },
+      {
+       "target": "Es ist toll, danke!",
+       "en": "It is great, thanks!",
+       "correct": false,
+       "feedback": "The weekend is over, so use war, was."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Was hast du gemacht?",
+     "en": "What did you do?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich bin nach Hamburg gefahren.",
+       "en": "I went to Hamburg.",
+       "correct": true
+      },
+      {
+       "target": "Ich habe nach Hamburg gefahren.",
+       "en": "I went to Hamburg.",
+       "correct": false,
+       "feedback": "Going somewhere uses sein: ich bin gefahren."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Schön! Hast du Freunde getroffen?",
+     "en": "Nice! Did you meet friends?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, wir haben zusammen gekocht.",
+       "en": "Yes, we cooked together.",
+       "correct": true
+      },
+      {
+       "target": "Ja, wir haben zusammen kochen.",
+       "en": "Yes, we cook together.",
+       "correct": false,
+       "feedback": "After haben you need the participle: gekocht."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Full-time workers get at least 20 paid vacation days a year by law, and around 30 is common. Asking about someone's last Urlaub is easy small talk.",
+  "In the south of Germany, Austria and Switzerland you will hear the past with haben and sein almost all the time. In the north, the short past is used a little more."
+ ]
+}

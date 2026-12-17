@@ -1,0 +1,767 @@
+{
+ "id": "de-u08",
+ "title": "Daily routine",
+ "level": "A1",
+ "goals": [
+  "Describe your day",
+  "Use verbs that split in two"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-separable",
+   "title": "Verbs that split",
+   "body": "Some verbs have a small front part that breaks off and goes to the end of the sentence. Aufstehen, to get up, becomes Ich stehe auf. With more words in between: Ich stehe heute um sechs Uhr auf. In the dictionary form the two parts are together and the first part is stressed. Common front parts are auf, an, ein, aus, mit and zurück. For at a time, use um: um acht Uhr. For on a day, use am: am Montag.",
+   "examples": [
+    {
+     "target": "Ich stehe um sechs Uhr auf.",
+     "en": "I get up at six o'clock."
+    },
+    {
+     "target": "Der Film fängt jetzt an.",
+     "en": "The movie is starting now."
+    },
+    {
+     "target": "Wann rufst du an?",
+     "en": "When are you calling?"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-v-0033",
+   "pos": "verb",
+   "target": "aufstehen",
+   "present": [
+    "stehe auf",
+    "stehst auf",
+    "steht auf",
+    "stehen auf",
+    "steht auf",
+    "stehen auf"
+   ],
+   "participle": "aufgestanden",
+   "aux": "sein",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to get up"
+   ]
+  },
+  {
+   "id": "de-v-0034",
+   "pos": "verb",
+   "target": "anfangen",
+   "present": [
+    "fange an",
+    "fängst an",
+    "fängt an",
+    "fangen an",
+    "fangt an",
+    "fangen an"
+   ],
+   "participle": "angefangen",
+   "aux": "haben",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to begin",
+    "to start"
+   ]
+  },
+  {
+   "id": "de-v-0035",
+   "pos": "verb",
+   "target": "anrufen",
+   "present": [
+    "rufe an",
+    "rufst an",
+    "ruft an",
+    "rufen an",
+    "ruft an",
+    "rufen an"
+   ],
+   "participle": "angerufen",
+   "aux": "haben",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to call",
+    "to phone"
+   ]
+  },
+  {
+   "id": "de-v-0036",
+   "pos": "verb",
+   "target": "einkaufen",
+   "present": [
+    "kaufe ein",
+    "kaufst ein",
+    "kauft ein",
+    "kaufen ein",
+    "kauft ein",
+    "kaufen ein"
+   ],
+   "participle": "eingekauft",
+   "aux": "haben",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to go shopping",
+    "to shop"
+   ]
+  },
+  {
+   "id": "de-v-0037",
+   "pos": "verb",
+   "target": "aufmachen",
+   "present": [
+    "mache auf",
+    "machst auf",
+    "macht auf",
+    "machen auf",
+    "macht auf",
+    "machen auf"
+   ],
+   "participle": "aufgemacht",
+   "aux": "haben",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to open"
+   ]
+  },
+  {
+   "id": "de-v-0038",
+   "pos": "verb",
+   "target": "zumachen",
+   "present": [
+    "mache zu",
+    "machst zu",
+    "macht zu",
+    "machen zu",
+    "macht zu",
+    "machen zu"
+   ],
+   "participle": "zugemacht",
+   "aux": "haben",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to close"
+   ]
+  },
+  {
+   "id": "de-v-0039",
+   "pos": "verb",
+   "target": "fernsehen",
+   "present": [
+    "sehe fern",
+    "siehst fern",
+    "sieht fern",
+    "sehen fern",
+    "seht fern",
+    "sehen fern"
+   ],
+   "participle": "ferngesehen",
+   "aux": "haben",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to watch TV"
+   ]
+  },
+  {
+   "id": "de-v-0040",
+   "pos": "verb",
+   "target": "mitkommen",
+   "present": [
+    "komme mit",
+    "kommst mit",
+    "kommt mit",
+    "kommen mit",
+    "kommt mit",
+    "kommen mit"
+   ],
+   "participle": "mitgekommen",
+   "aux": "sein",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to come along"
+   ]
+  },
+  {
+   "id": "de-v-0041",
+   "pos": "verb",
+   "target": "gehen",
+   "present": [
+    "gehe",
+    "gehst",
+    "geht",
+    "gehen",
+    "geht",
+    "gehen"
+   ],
+   "participle": "gegangen",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to go",
+    "to walk"
+   ]
+  },
+  {
+   "id": "de-v-0042",
+   "pos": "verb",
+   "target": "duschen",
+   "present": [
+    "dusche",
+    "duschst",
+    "duscht",
+    "duschen",
+    "duscht",
+    "duschen"
+   ],
+   "participle": "geduscht",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to shower",
+    "to take a shower"
+   ]
+  },
+  {
+   "id": "de-v-0043",
+   "pos": "verb",
+   "target": "lesen",
+   "present": [
+    "lese",
+    "liest",
+    "liest",
+    "lesen",
+    "lest",
+    "lesen"
+   ],
+   "participle": "gelesen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to read"
+   ]
+  },
+  {
+   "id": "de-v-0044",
+   "pos": "verb",
+   "target": "schreiben",
+   "present": [
+    "schreibe",
+    "schreibst",
+    "schreibt",
+    "schreiben",
+    "schreibt",
+    "schreiben"
+   ],
+   "participle": "geschrieben",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to write"
+   ]
+  },
+  {
+   "id": "de-v-0045",
+   "pos": "verb",
+   "target": "bleiben",
+   "present": [
+    "bleibe",
+    "bleibst",
+    "bleibt",
+    "bleiben",
+    "bleibt",
+    "bleiben"
+   ],
+   "participle": "geblieben",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to stay"
+   ]
+  },
+  {
+   "id": "de-n-0116",
+   "pos": "noun",
+   "target": "Morgen",
+   "gender": "m",
+   "plural": "Morgen",
+   "en": [
+    "morning"
+   ]
+  },
+  {
+   "id": "de-n-0117",
+   "pos": "noun",
+   "target": "Mittag",
+   "gender": "m",
+   "plural": "Mittage",
+   "en": [
+    "noon",
+    "midday"
+   ]
+  },
+  {
+   "id": "de-n-0118",
+   "pos": "noun",
+   "target": "Nachmittag",
+   "gender": "m",
+   "plural": "Nachmittage",
+   "en": [
+    "afternoon"
+   ]
+  },
+  {
+   "id": "de-n-0119",
+   "pos": "noun",
+   "target": "Abend",
+   "gender": "m",
+   "plural": "Abende",
+   "en": [
+    "evening"
+   ]
+  },
+  {
+   "id": "de-n-0120",
+   "pos": "noun",
+   "target": "Nacht",
+   "gender": "f",
+   "plural": "Nächte",
+   "en": [
+    "night"
+   ]
+  },
+  {
+   "id": "de-n-0121",
+   "pos": "noun",
+   "target": "Stunde",
+   "gender": "f",
+   "plural": "Stunden",
+   "en": [
+    "hour"
+   ]
+  },
+  {
+   "id": "de-n-0122",
+   "pos": "noun",
+   "target": "Minute",
+   "gender": "f",
+   "plural": "Minuten",
+   "en": [
+    "minute"
+   ]
+  },
+  {
+   "id": "de-n-0123",
+   "pos": "noun",
+   "target": "Woche",
+   "gender": "f",
+   "plural": "Wochen",
+   "en": [
+    "week"
+   ]
+  },
+  {
+   "id": "de-n-0124",
+   "pos": "noun",
+   "target": "Wochenende",
+   "gender": "n",
+   "plural": "Wochenenden",
+   "en": [
+    "weekend"
+   ]
+  },
+  {
+   "id": "de-n-0125",
+   "pos": "noun",
+   "target": "Wecker",
+   "gender": "m",
+   "plural": "Wecker",
+   "en": [
+    "alarm clock"
+   ]
+  },
+  {
+   "id": "de-n-0126",
+   "pos": "noun",
+   "target": "Film",
+   "gender": "m",
+   "plural": "Filme",
+   "en": [
+    "movie",
+    "film"
+   ]
+  },
+  {
+   "id": "de-n-0127",
+   "pos": "noun",
+   "target": "Schule",
+   "gender": "f",
+   "plural": "Schulen",
+   "en": [
+    "school"
+   ]
+  },
+  {
+   "id": "de-n-0128",
+   "pos": "noun",
+   "target": "Sport",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "sports",
+    "exercise"
+   ]
+  },
+  {
+   "id": "de-w-0082",
+   "pos": "word",
+   "target": "wann",
+   "en": [
+    "when"
+   ]
+  },
+  {
+   "id": "de-w-0083",
+   "pos": "word",
+   "target": "um",
+   "en": [
+    "at"
+   ],
+   "note": "For clock times: um acht Uhr."
+  },
+  {
+   "id": "de-w-0084",
+   "pos": "word",
+   "target": "am",
+   "en": [
+    "on"
+   ],
+   "note": "For days: am Montag."
+  },
+  {
+   "id": "de-w-0085",
+   "pos": "word",
+   "target": "früh",
+   "en": [
+    "early"
+   ]
+  },
+  {
+   "id": "de-w-0086",
+   "pos": "word",
+   "target": "spät",
+   "en": [
+    "late"
+   ]
+  },
+  {
+   "id": "de-w-0087",
+   "pos": "word",
+   "target": "dann",
+   "en": [
+    "then"
+   ]
+  },
+  {
+   "id": "de-w-0088",
+   "pos": "word",
+   "target": "zuerst",
+   "en": [
+    "first"
+   ]
+  },
+  {
+   "id": "de-w-0089",
+   "pos": "word",
+   "target": "nach Hause",
+   "en": [
+    "home"
+   ],
+   "note": "Going home. Being at home is zu Hause."
+  },
+  {
+   "id": "de-w-0090",
+   "pos": "word",
+   "target": "zu Hause",
+   "en": [
+    "at home"
+   ]
+  },
+  {
+   "id": "de-w-0091",
+   "pos": "word",
+   "target": "jeden Tag",
+   "en": [
+    "every day"
+   ]
+  },
+  {
+   "id": "de-w-0092",
+   "pos": "word",
+   "target": "nie",
+   "en": [
+    "never"
+   ]
+  },
+  {
+   "id": "de-w-0093",
+   "pos": "word",
+   "target": "bald",
+   "en": [
+    "soon"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0064",
+   "target": "Ich stehe um sechs Uhr auf.",
+   "en": [
+    "I get up at six o'clock."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0033",
+    "de-w-0083",
+    "de-w-0015",
+    "de-n-0012"
+   ]
+  },
+  {
+   "id": "de-s-0065",
+   "target": "Wann fängt die Arbeit an?",
+   "en": [
+    "When does work start?"
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0082",
+    "de-v-0034",
+    "de-n-0033"
+   ]
+  },
+  {
+   "id": "de-s-0066",
+   "target": "Am Samstag kaufe ich ein.",
+   "en": [
+    "On Saturday I go shopping."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0084",
+    "de-w-0044",
+    "de-v-0014",
+    "de-w-0129",
+    "de-n-0081"
+   ]
+  },
+  {
+   "id": "de-s-0067",
+   "target": "Zuerst dusche ich, dann trinke ich Kaffee.",
+   "en": [
+    "First I shower, then I drink coffee."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0088",
+    "de-n-0105",
+    "de-w-0129",
+    "de-w-0087",
+    "de-v-0022",
+    "de-n-0068"
+   ]
+  },
+  {
+   "id": "de-s-0068",
+   "target": "Er geht jetzt nach Hause.",
+   "en": [
+    "He is going home now."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0134",
+    "de-v-0041",
+    "de-w-0055",
+    "de-n-0005",
+    "de-w-0089"
+   ]
+  },
+  {
+   "id": "de-s-0069",
+   "target": "Am Wochenende bin ich zu Hause.",
+   "en": [
+    "On the weekend I am at home."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0084",
+    "de-n-0124",
+    "de-v-0001",
+    "de-w-0129",
+    "de-n-0005",
+    "de-w-0090"
+   ]
+  },
+  {
+   "id": "de-s-0070",
+   "target": "Kommst du heute Abend mit?",
+   "en": [
+    "Are you coming along this evening?"
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-v-0003",
+    "de-w-0130",
+    "de-w-0046",
+    "de-n-0119",
+    "de-w-0069"
+   ]
+  },
+  {
+   "id": "de-s-0071",
+   "target": "Ich rufe dich morgen an.",
+   "en": [
+    "I will call you tomorrow."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0035",
+    "de-w-0047"
+   ]
+  },
+  {
+   "id": "de-s-0072",
+   "target": "Wir sehen jeden Tag fern.",
+   "en": [
+    "We watch TV every day."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0031",
+    "de-n-0025",
+    "de-w-0091"
+   ]
+  },
+  {
+   "id": "de-s-0073",
+   "target": "Sie steht nie früh auf.",
+   "en": [
+    "She never gets up early."
+   ],
+   "grammar": [
+    "de-g-separable"
+   ],
+   "uses": [
+    "de-w-0131",
+    "de-v-0033",
+    "de-w-0092",
+    "de-w-0085"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Making plans",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Hallo! Was machst du am Samstag?",
+     "en": "Hi! What are you doing on Saturday?"
+    },
+    {
+     "options": [
+      {
+       "target": "Am Samstag arbeite ich.",
+       "en": "On Saturday I'm working.",
+       "correct": true
+      },
+      {
+       "target": "Am Samstag ich arbeite.",
+       "en": "On Saturday I'm working.",
+       "correct": false,
+       "feedback": "The verb comes second, so it is Am Samstag arbeite ich."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Und am Sonntag? Kommst du mit ins Kino?",
+     "en": "And on Sunday? Are you coming along to the movies?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, ich komme gern mit!",
+       "en": "Yes, I'd love to come along!",
+       "correct": true
+      },
+      {
+       "target": "Ja, ich mitkomme gern!",
+       "en": "Yes, I'd love to come along!",
+       "correct": false,
+       "feedback": "Mitkommen splits: ich komme, and mit goes to the end."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Super! Der Film fängt um acht Uhr an.",
+     "en": "Great! The movie starts at eight o'clock."
+    },
+    {
+     "options": [
+      {
+       "target": "Gut, bis Sonntag!",
+       "en": "Good, see you Sunday!",
+       "correct": true
+      },
+      {
+       "target": "Gut, bis Samstag!",
+       "en": "Good, see you Saturday!",
+       "correct": false,
+       "feedback": "You're working on Saturday. The movie is on Sunday."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Stores are closed on Sundays, except some at train stations and gas stations. Do the shopping on Saturday.",
+  "Being on time matters. For an appointment, five minutes early is better than one minute late."
+ ]
+}

@@ -1,0 +1,736 @@
+{
+ "id": "de-u10",
+ "title": "Places and directions",
+ "level": "A1",
+ "goals": [
+  "Ask the way",
+  "Say where things are"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-dative",
+   "title": "Where something is",
+   "body": "After in, an, auf, bei, mit, zu and von, the word for the often changes to the dative case. Der and das become dem, die becomes der: in dem Haus, mit der Katze, mit dem Auto. Some pairs shrink into one word: in dem is im, an dem is am, zu dem is zum and zu der is zur. So: Ich bin im Büro. Ich gehe zum Bahnhof. Wie komme ich zur Post? With in, an and auf, use the dative for where something is. For where it is going, use the accusative: Ich gehe in die Küche.",
+   "examples": [
+    {
+     "target": "Ich bin im Supermarkt.",
+     "en": "I am in the supermarket."
+    },
+    {
+     "target": "Wie komme ich zum Bahnhof?",
+     "en": "How do I get to the train station?"
+    },
+    {
+     "target": "Wir fahren mit dem Bus.",
+     "en": "We are going by bus."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-n-0151",
+   "pos": "noun",
+   "target": "Supermarkt",
+   "gender": "m",
+   "plural": "Supermärkte",
+   "en": [
+    "supermarket",
+    "grocery store"
+   ]
+  },
+  {
+   "id": "de-n-0152",
+   "pos": "noun",
+   "target": "Apotheke",
+   "gender": "f",
+   "plural": "Apotheken",
+   "en": [
+    "pharmacy"
+   ]
+  },
+  {
+   "id": "de-n-0153",
+   "pos": "noun",
+   "target": "Krankenhaus",
+   "gender": "n",
+   "plural": "Krankenhäuser",
+   "en": [
+    "hospital"
+   ]
+  },
+  {
+   "id": "de-n-0154",
+   "pos": "noun",
+   "target": "Post",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "post office",
+    "mail"
+   ]
+  },
+  {
+   "id": "de-n-0155",
+   "pos": "noun",
+   "target": "Bank",
+   "gender": "f",
+   "plural": "Banken",
+   "en": [
+    "bank"
+   ]
+  },
+  {
+   "id": "de-n-0156",
+   "pos": "noun",
+   "target": "Kirche",
+   "gender": "f",
+   "plural": "Kirchen",
+   "en": [
+    "church"
+   ]
+  },
+  {
+   "id": "de-n-0157",
+   "pos": "noun",
+   "target": "Park",
+   "gender": "m",
+   "plural": "Parks",
+   "en": [
+    "park"
+   ]
+  },
+  {
+   "id": "de-n-0158",
+   "pos": "noun",
+   "target": "Platz",
+   "gender": "m",
+   "plural": "Plätze",
+   "en": [
+    "square",
+    "place",
+    "seat"
+   ]
+  },
+  {
+   "id": "de-n-0159",
+   "pos": "noun",
+   "target": "Museum",
+   "gender": "n",
+   "plural": "Museen",
+   "en": [
+    "museum"
+   ]
+  },
+  {
+   "id": "de-n-0160",
+   "pos": "noun",
+   "target": "Hotel",
+   "gender": "n",
+   "plural": "Hotels",
+   "en": [
+    "hotel"
+   ]
+  },
+  {
+   "id": "de-n-0161",
+   "pos": "noun",
+   "target": "Geschäft",
+   "gender": "n",
+   "plural": "Geschäfte",
+   "en": [
+    "store",
+    "shop"
+   ]
+  },
+  {
+   "id": "de-n-0162",
+   "pos": "noun",
+   "target": "Bäckerei",
+   "gender": "f",
+   "plural": "Bäckereien",
+   "en": [
+    "bakery"
+   ]
+  },
+  {
+   "id": "de-n-0163",
+   "pos": "noun",
+   "target": "Kino",
+   "gender": "n",
+   "plural": "Kinos",
+   "en": [
+    "movie theater"
+   ]
+  },
+  {
+   "id": "de-n-0164",
+   "pos": "noun",
+   "target": "Ampel",
+   "gender": "f",
+   "plural": "Ampeln",
+   "en": [
+    "traffic light"
+   ]
+  },
+  {
+   "id": "de-n-0165",
+   "pos": "noun",
+   "target": "Kreuzung",
+   "gender": "f",
+   "plural": "Kreuzungen",
+   "en": [
+    "intersection"
+   ]
+  },
+  {
+   "id": "de-n-0166",
+   "pos": "noun",
+   "target": "Ecke",
+   "gender": "f",
+   "plural": "Ecken",
+   "en": [
+    "corner"
+   ]
+  },
+  {
+   "id": "de-n-0167",
+   "pos": "noun",
+   "target": "Brücke",
+   "gender": "f",
+   "plural": "Brücken",
+   "en": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "de-n-0168",
+   "pos": "noun",
+   "target": "Weg",
+   "gender": "m",
+   "plural": "Wege",
+   "en": [
+    "way",
+    "path"
+   ]
+  },
+  {
+   "id": "de-n-0169",
+   "pos": "noun",
+   "target": "Stadtplan",
+   "gender": "m",
+   "plural": "Stadtpläne",
+   "en": [
+    "city map"
+   ]
+  },
+  {
+   "id": "de-n-0170",
+   "pos": "noun",
+   "target": "Eingang",
+   "gender": "m",
+   "plural": "Eingänge",
+   "en": [
+    "entrance"
+   ]
+  },
+  {
+   "id": "de-n-0171",
+   "pos": "noun",
+   "target": "Ausgang",
+   "gender": "m",
+   "plural": "Ausgänge",
+   "en": [
+    "exit"
+   ]
+  },
+  {
+   "id": "de-w-0097",
+   "pos": "word",
+   "target": "links",
+   "en": [
+    "left",
+    "on the left"
+   ]
+  },
+  {
+   "id": "de-w-0098",
+   "pos": "word",
+   "target": "rechts",
+   "en": [
+    "right",
+    "on the right"
+   ]
+  },
+  {
+   "id": "de-w-0099",
+   "pos": "word",
+   "target": "geradeaus",
+   "en": [
+    "straight ahead"
+   ]
+  },
+  {
+   "id": "de-w-0100",
+   "pos": "word",
+   "target": "auf",
+   "en": [
+    "on",
+    "on top of"
+   ]
+  },
+  {
+   "id": "de-w-0101",
+   "pos": "word",
+   "target": "unter",
+   "en": [
+    "under",
+    "below"
+   ]
+  },
+  {
+   "id": "de-w-0102",
+   "pos": "word",
+   "target": "neben",
+   "en": [
+    "next to"
+   ]
+  },
+  {
+   "id": "de-w-0103",
+   "pos": "word",
+   "target": "zwischen",
+   "en": [
+    "between"
+   ]
+  },
+  {
+   "id": "de-w-0104",
+   "pos": "word",
+   "target": "hinter",
+   "en": [
+    "behind"
+   ]
+  },
+  {
+   "id": "de-w-0105",
+   "pos": "word",
+   "target": "vor",
+   "en": [
+    "in front of"
+   ]
+  },
+  {
+   "id": "de-w-0106",
+   "pos": "word",
+   "target": "zu",
+   "en": [
+    "to"
+   ],
+   "note": "With the article: zum Bahnhof, zur Post."
+  },
+  {
+   "id": "de-w-0107",
+   "pos": "word",
+   "target": "bei",
+   "en": [
+    "at",
+    "near"
+   ]
+  },
+  {
+   "id": "de-w-0108",
+   "pos": "word",
+   "target": "da",
+   "en": [
+    "there"
+   ]
+  },
+  {
+   "id": "de-w-0109",
+   "pos": "word",
+   "target": "dort",
+   "en": [
+    "over there"
+   ]
+  },
+  {
+   "id": "de-a-0031",
+   "pos": "adjective",
+   "target": "nah",
+   "en": [
+    "near",
+    "close"
+   ]
+  },
+  {
+   "id": "de-a-0032",
+   "pos": "adjective",
+   "target": "weit",
+   "en": [
+    "far"
+   ]
+  },
+  {
+   "id": "de-v-0056",
+   "pos": "verb",
+   "target": "stehen",
+   "present": [
+    "stehe",
+    "stehst",
+    "steht",
+    "stehen",
+    "steht",
+    "stehen"
+   ],
+   "participle": "gestanden",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to stand"
+   ]
+  },
+  {
+   "id": "de-v-0057",
+   "pos": "verb",
+   "target": "liegen",
+   "present": [
+    "liege",
+    "liegst",
+    "liegt",
+    "liegen",
+    "liegt",
+    "liegen"
+   ],
+   "participle": "gelegen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to lie",
+    "to be located"
+   ]
+  },
+  {
+   "id": "de-v-0058",
+   "pos": "verb",
+   "target": "abbiegen",
+   "present": [
+    "biege ab",
+    "biegst ab",
+    "biegt ab",
+    "biegen ab",
+    "biegt ab",
+    "biegen ab"
+   ],
+   "participle": "abgebogen",
+   "aux": "sein",
+   "separable": true,
+   "irregular": true,
+   "en": [
+    "to turn"
+   ],
+   "note": "Links abbiegen is to turn left."
+  },
+  {
+   "id": "de-v-0059",
+   "pos": "verb",
+   "target": "helfen",
+   "present": [
+    "helfe",
+    "hilfst",
+    "hilft",
+    "helfen",
+    "helft",
+    "helfen"
+   ],
+   "participle": "geholfen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to help"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0084",
+   "target": "Wie komme ich zum Bahnhof?",
+   "en": [
+    "How do I get to the train station?"
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-w-0068",
+    "de-v-0003",
+    "de-w-0129",
+    "de-n-0131"
+   ]
+  },
+  {
+   "id": "de-s-0085",
+   "target": "Gehen Sie hier geradeaus.",
+   "en": [
+    "Go straight ahead here."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-v-0041",
+    "de-w-0131",
+    "de-w-0008",
+    "de-w-0099"
+   ]
+  },
+  {
+   "id": "de-s-0086",
+   "target": "An der Ampel biegen Sie links ab.",
+   "en": [
+    "At the traffic light, turn left."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-n-0164",
+    "de-v-0058",
+    "de-w-0131",
+    "de-w-0097"
+   ]
+  },
+  {
+   "id": "de-s-0087",
+   "target": "Das Hotel ist neben der Kirche.",
+   "en": [
+    "The hotel is next to the church."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-w-0108",
+    "de-n-0160",
+    "de-v-0001",
+    "de-w-0102",
+    "de-n-0156"
+   ]
+  },
+  {
+   "id": "de-s-0088",
+   "target": "Die Katze schläft unter dem Tisch.",
+   "en": [
+    "The cat is sleeping under the table."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-n-0022",
+    "de-v-0030",
+    "de-w-0101",
+    "de-n-0001"
+   ]
+  },
+  {
+   "id": "de-s-0089",
+   "target": "Ist die Apotheke weit?",
+   "en": [
+    "Is the pharmacy far?"
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-n-0152",
+    "de-a-0032"
+   ]
+  },
+  {
+   "id": "de-s-0090",
+   "target": "Ich fahre mit dem Auto zur Arbeit.",
+   "en": [
+    "I drive to work by car."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0017",
+    "de-w-0069",
+    "de-n-0006",
+    "de-n-0033"
+   ]
+  },
+  {
+   "id": "de-s-0091",
+   "target": "Das Buch liegt auf dem Tisch.",
+   "en": [
+    "The book is on the table."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-w-0108",
+    "de-n-0010",
+    "de-v-0057",
+    "de-w-0100",
+    "de-n-0001"
+   ]
+  },
+  {
+   "id": "de-s-0092",
+   "target": "Der Park ist hinter dem Museum.",
+   "en": [
+    "The park is behind the museum."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-n-0157",
+    "de-v-0001",
+    "de-w-0104",
+    "de-n-0159"
+   ]
+  },
+  {
+   "id": "de-s-0093",
+   "target": "Ich bin im Supermarkt.",
+   "en": [
+    "I am in the supermarket."
+   ],
+   "grammar": [
+    "de-g-dative"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0001",
+    "de-n-0151"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Asking the way",
+   "lines": [
+    {
+     "options": [
+      {
+       "target": "Entschuldigung, wie komme ich zum Bahnhof?",
+       "en": "Excuse me, how do I get to the train station?",
+       "correct": true
+      },
+      {
+       "target": "Entschuldigung, wer ist der Bahnhof?",
+       "en": "Excuse me, who is the train station?",
+       "correct": false,
+       "feedback": "Wer means who. Ask wie komme ich zum."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Gehen Sie geradeaus, dann links.",
+     "en": "Go straight, then left."
+    },
+    {
+     "options": [
+      {
+       "target": "Geradeaus und dann links. Ist es weit?",
+       "en": "Straight and then left. Is it far?",
+       "correct": true
+      },
+      {
+       "target": "Geradeaus und dann rechts. Ist es weit?",
+       "en": "Straight and then right. Is it far?",
+       "correct": false,
+       "feedback": "They said links, left. Repeating directions back is a good way to check."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Nein, nur fünf Minuten.",
+     "en": "No, only five minutes."
+    },
+    {
+     "options": [
+      {
+       "target": "Vielen Dank!",
+       "en": "Thank you very much!",
+       "correct": true
+      },
+      {
+       "target": "Keine Ursache!",
+       "en": "You're welcome!",
+       "correct": false,
+       "feedback": "That is the reply to a thank-you. You are the one saying thanks here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "At the pharmacy",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Tag! Kann ich Ihnen helfen?",
+     "en": "Hello! Can I help you?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, ich brauche etwas gegen Kopfschmerzen.",
+       "en": "Yes, I need something for a headache.",
+       "correct": true
+      },
+      {
+       "target": "Ja, ich habe einen Kopf.",
+       "en": "Yes, I have a head.",
+       "correct": false,
+       "feedback": "True, but a headache is Kopfschmerzen."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Nehmen Sie die Tabletten mit Wasser.",
+     "en": "Take the pills with water."
+    },
+    {
+     "options": [
+      {
+       "target": "Wie oft am Tag?",
+       "en": "How many times a day?",
+       "correct": true
+      },
+      {
+       "target": "Wie weit am Tag?",
+       "en": "How far a day?",
+       "correct": false,
+       "feedback": "Weit is far. How often is wie oft."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Dreimal am Tag. Gute Besserung!",
+     "en": "Three times a day. Get well soon!"
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Wait for the green light before crossing the street, even with no cars. Many Germans will remind you, especially if children are near.",
+  "An Apotheke sells medicine. A Drogerie such as dm or Rossmann sells soap, shampoo and similar things, but not medicine like strong painkillers."
+ ]
+}

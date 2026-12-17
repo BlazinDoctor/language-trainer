@@ -1,0 +1,561 @@
+{
+ "id": "es-u10",
+ "title": "Places and directions",
+ "level": "A1",
+ "goals": [
+  "Ask the way",
+  "Say where things are"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-direcciones",
+   "title": "Getting around",
+   "body": "A plus el becomes al, and de plus el becomes del: Voy al banco. Está cerca del parque. With la nothing changes: Voy a la farmacia. Where something is always uses estar: El hotel está al lado de la iglesia. For directions you will hear polite commands: siga derecho, go straight, and doble a la izquierda, turn left.",
+   "examples": [
+    {
+     "target": "¿Cómo llego al hotel?",
+     "en": "How do I get to the hotel?"
+    },
+    {
+     "target": "Está cerca del parque.",
+     "en": "It is near the park."
+    },
+    {
+     "target": "Doble a la derecha.",
+     "en": "Turn right."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-n-0133",
+   "pos": "noun",
+   "target": "supermercado",
+   "gender": "m",
+   "plural": "supermercados",
+   "en": [
+    "supermarket",
+    "grocery store"
+   ]
+  },
+  {
+   "id": "es-n-0134",
+   "pos": "noun",
+   "target": "farmacia",
+   "gender": "f",
+   "plural": "farmacias",
+   "en": [
+    "pharmacy"
+   ]
+  },
+  {
+   "id": "es-n-0135",
+   "pos": "noun",
+   "target": "hospital",
+   "gender": "m",
+   "plural": "hospitales",
+   "en": [
+    "hospital"
+   ]
+  },
+  {
+   "id": "es-n-0136",
+   "pos": "noun",
+   "target": "banco",
+   "gender": "m",
+   "plural": "bancos",
+   "en": [
+    "bank",
+    "bench"
+   ]
+  },
+  {
+   "id": "es-n-0137",
+   "pos": "noun",
+   "target": "iglesia",
+   "gender": "f",
+   "plural": "iglesias",
+   "en": [
+    "church"
+   ]
+  },
+  {
+   "id": "es-n-0138",
+   "pos": "noun",
+   "target": "parque",
+   "gender": "m",
+   "plural": "parques",
+   "en": [
+    "park"
+   ]
+  },
+  {
+   "id": "es-n-0139",
+   "pos": "noun",
+   "target": "plaza",
+   "gender": "f",
+   "plural": "plazas",
+   "en": [
+    "square",
+    "plaza"
+   ]
+  },
+  {
+   "id": "es-n-0140",
+   "pos": "noun",
+   "target": "museo",
+   "gender": "m",
+   "plural": "museos",
+   "en": [
+    "museum"
+   ]
+  },
+  {
+   "id": "es-n-0141",
+   "pos": "noun",
+   "target": "hotel",
+   "gender": "m",
+   "plural": "hoteles",
+   "en": [
+    "hotel"
+   ]
+  },
+  {
+   "id": "es-n-0142",
+   "pos": "noun",
+   "target": "tienda",
+   "gender": "f",
+   "plural": "tiendas",
+   "en": [
+    "store",
+    "shop"
+   ]
+  },
+  {
+   "id": "es-n-0143",
+   "pos": "noun",
+   "target": "panadería",
+   "gender": "f",
+   "plural": "panaderías",
+   "en": [
+    "bakery"
+   ]
+  },
+  {
+   "id": "es-n-0144",
+   "pos": "noun",
+   "target": "cine",
+   "gender": "m",
+   "plural": "cines",
+   "en": [
+    "movie theater"
+   ]
+  },
+  {
+   "id": "es-n-0145",
+   "pos": "noun",
+   "target": "semáforo",
+   "gender": "m",
+   "plural": "semáforos",
+   "en": [
+    "traffic light"
+   ]
+  },
+  {
+   "id": "es-n-0146",
+   "pos": "noun",
+   "target": "esquina",
+   "gender": "f",
+   "plural": "esquinas",
+   "en": [
+    "corner"
+   ]
+  },
+  {
+   "id": "es-n-0147",
+   "pos": "noun",
+   "target": "puente",
+   "gender": "m",
+   "plural": "puentes",
+   "en": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "es-n-0148",
+   "pos": "noun",
+   "target": "mapa",
+   "gender": "m",
+   "plural": "mapas",
+   "en": [
+    "map"
+   ],
+   "note": "Masculine, even though it ends in -a."
+  },
+  {
+   "id": "es-n-0149",
+   "pos": "noun",
+   "target": "entrada",
+   "gender": "f",
+   "plural": "entradas",
+   "en": [
+    "entrance",
+    "ticket"
+   ]
+  },
+  {
+   "id": "es-n-0150",
+   "pos": "noun",
+   "target": "salida",
+   "gender": "f",
+   "plural": "salidas",
+   "en": [
+    "exit"
+   ]
+  },
+  {
+   "id": "es-n-0151",
+   "pos": "noun",
+   "target": "cuadra",
+   "gender": "f",
+   "plural": "cuadras",
+   "en": [
+    "block"
+   ],
+   "note": "A city block. Directions are often given in cuadras."
+  },
+  {
+   "id": "es-w-0083",
+   "pos": "word",
+   "target": "a la izquierda",
+   "en": [
+    "to the left",
+    "on the left"
+   ]
+  },
+  {
+   "id": "es-w-0084",
+   "pos": "word",
+   "target": "a la derecha",
+   "en": [
+    "to the right",
+    "on the right"
+   ]
+  },
+  {
+   "id": "es-w-0085",
+   "pos": "word",
+   "target": "derecho",
+   "en": [
+    "straight ahead",
+    "right"
+   ]
+  },
+  {
+   "id": "es-w-0086",
+   "pos": "word",
+   "target": "cerca",
+   "en": [
+    "near",
+    "close"
+   ]
+  },
+  {
+   "id": "es-w-0087",
+   "pos": "word",
+   "target": "lejos",
+   "en": [
+    "far"
+   ]
+  },
+  {
+   "id": "es-w-0088",
+   "pos": "word",
+   "target": "al lado de",
+   "en": [
+    "next to"
+   ]
+  },
+  {
+   "id": "es-w-0089",
+   "pos": "word",
+   "target": "entre",
+   "en": [
+    "between"
+   ]
+  },
+  {
+   "id": "es-w-0090",
+   "pos": "word",
+   "target": "detrás de",
+   "en": [
+    "behind"
+   ]
+  },
+  {
+   "id": "es-w-0091",
+   "pos": "word",
+   "target": "enfrente de",
+   "en": [
+    "in front of",
+    "across from"
+   ]
+  },
+  {
+   "id": "es-w-0092",
+   "pos": "word",
+   "target": "debajo de",
+   "en": [
+    "under",
+    "below"
+   ]
+  },
+  {
+   "id": "es-w-0093",
+   "pos": "word",
+   "target": "encima de",
+   "en": [
+    "on top of"
+   ]
+  },
+  {
+   "id": "es-w-0094",
+   "pos": "word",
+   "target": "allí",
+   "en": [
+    "there"
+   ]
+  },
+  {
+   "id": "es-v-0051",
+   "pos": "verb",
+   "target": "caminar",
+   "present": [
+    "camino",
+    "caminas",
+    "camina",
+    "caminamos",
+    "caminan"
+   ],
+   "participle": "caminado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to walk"
+   ]
+  },
+  {
+   "id": "es-v-0052",
+   "pos": "verb",
+   "target": "doblar",
+   "present": [
+    "doblo",
+    "doblas",
+    "dobla",
+    "doblamos",
+    "doblan"
+   ],
+   "participle": "doblado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to turn"
+   ]
+  },
+  {
+   "id": "es-v-0053",
+   "pos": "verb",
+   "target": "cruzar",
+   "present": [
+    "cruzo",
+    "cruzas",
+    "cruza",
+    "cruzamos",
+    "cruzan"
+   ],
+   "participle": "cruzado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to cross"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0057",
+   "target": "¿Cómo llego a la estación?",
+   "en": [
+    "How do I get to the station?"
+   ],
+   "grammar": [
+    "es-g-direcciones"
+   ],
+   "uses": [
+    "es-v-0047",
+    "es-w-0064",
+    "es-n-0115"
+   ]
+  },
+  {
+   "id": "es-s-0058",
+   "target": "Siga derecho dos cuadras.",
+   "en": [
+    "Go straight for two blocks."
+   ],
+   "grammar": [
+    "es-g-direcciones"
+   ],
+   "uses": [
+    "es-w-0085",
+    "es-w-0008",
+    "es-n-0151"
+   ]
+  },
+  {
+   "id": "es-s-0059",
+   "target": "El hotel está al lado de la iglesia.",
+   "en": [
+    "The hotel is next to the church."
+   ],
+   "grammar": [
+    "es-g-direcciones"
+   ],
+   "uses": [
+    "es-n-0141",
+    "es-v-0026",
+    "es-w-0004",
+    "es-n-0137",
+    "es-w-0088"
+   ]
+  },
+  {
+   "id": "es-s-0060",
+   "target": "La farmacia está cerca.",
+   "en": [
+    "The pharmacy is near."
+   ],
+   "grammar": [
+    "es-g-direcciones"
+   ],
+   "uses": [
+    "es-n-0134",
+    "es-v-0026",
+    "es-w-0086"
+   ]
+  },
+  {
+   "id": "es-s-0061",
+   "target": "El gato está debajo de la mesa.",
+   "en": [
+    "The cat is under the table."
+   ],
+   "grammar": [
+    "es-g-direcciones"
+   ],
+   "uses": [
+    "es-n-0019",
+    "es-v-0026",
+    "es-w-0004",
+    "es-n-0001",
+    "es-w-0092"
+   ]
+  },
+  {
+   "id": "es-s-0062",
+   "target": "En el semáforo, doble a la izquierda.",
+   "en": [
+    "At the traffic light, turn left."
+   ],
+   "grammar": [
+    "es-g-direcciones"
+   ],
+   "uses": [
+    "es-w-0054",
+    "es-n-0145",
+    "es-w-0064",
+    "es-w-0083"
+   ]
+  },
+  {
+   "id": "es-s-0063",
+   "target": "¿Está lejos?",
+   "en": [
+    "Is it far?"
+   ],
+   "grammar": [
+    "es-g-direcciones"
+   ],
+   "uses": [
+    "es-v-0026",
+    "es-w-0087"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Asking the way",
+   "lines": [
+    {
+     "options": [
+      {
+       "target": "Perdón, ¿cómo llego al banco?",
+       "en": "Excuse me, how do I get to the bank?",
+       "correct": true
+      },
+      {
+       "target": "Perdón, ¿quién es el banco?",
+       "en": "Excuse me, who is the bank?",
+       "correct": false,
+       "feedback": "Quién means who. Ask cómo llego."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Siga derecho y doble a la derecha.",
+     "en": "Go straight and turn right."
+    },
+    {
+     "options": [
+      {
+       "target": "Derecho y a la derecha. ¿Está lejos?",
+       "en": "Straight and to the right. Is it far?",
+       "correct": true
+      },
+      {
+       "target": "Derecho y a la izquierda. ¿Está lejos?",
+       "en": "Straight and to the left. Is it far?",
+       "correct": false,
+       "feedback": "Izquierda is left. They said derecha, right."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "No, está a dos cuadras.",
+     "en": "No, it's two blocks away."
+    },
+    {
+     "options": [
+      {
+       "target": "¡Muchas gracias!",
+       "en": "Thank you very much!",
+       "correct": true
+      },
+      {
+       "target": "¡De nada!",
+       "en": "You're welcome!",
+       "correct": false,
+       "feedback": "That is the reply to a thank-you."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Directions often use landmarks and blocks instead of street names: two blocks past the church, across from the bank."
+ ]
+}

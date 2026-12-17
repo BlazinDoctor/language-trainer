@@ -1,0 +1,598 @@
+{
+ "id": "es-u07",
+ "title": "Home, rooms and furniture",
+ "level": "A1",
+ "goals": [
+  "Describe your home",
+  "Say where things are with estar"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-estar",
+   "title": "estar, and hay",
+   "body": "The second verb for to be is estar: estoy, estás, está, estamos, están. Use it for where something is and how someone feels right now: Estoy en casa. Estoy cansado. Compare: Es aburrido, he is boring, and Está aburrido, he is bored. Ser is for what something is, estar for how or where it is. There is and there are are both hay: Hay dos baños.",
+   "examples": [
+    {
+     "target": "El baño está aquí.",
+     "en": "The bathroom is here."
+    },
+    {
+     "target": "Estoy cansado.",
+     "en": "I am tired."
+    },
+    {
+     "target": "Hay una mesa en la cocina.",
+     "en": "There is a table in the kitchen."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-n-0087",
+   "pos": "noun",
+   "target": "apartamento",
+   "gender": "m",
+   "plural": "apartamentos",
+   "en": [
+    "apartment"
+   ]
+  },
+  {
+   "id": "es-n-0088",
+   "pos": "noun",
+   "target": "cocina",
+   "gender": "f",
+   "plural": "cocinas",
+   "en": [
+    "kitchen"
+   ]
+  },
+  {
+   "id": "es-n-0089",
+   "pos": "noun",
+   "target": "baño",
+   "gender": "m",
+   "plural": "baños",
+   "en": [
+    "bathroom",
+    "restroom"
+   ]
+  },
+  {
+   "id": "es-n-0090",
+   "pos": "noun",
+   "target": "cuarto",
+   "gender": "m",
+   "plural": "cuartos",
+   "en": [
+    "room",
+    "bedroom"
+   ]
+  },
+  {
+   "id": "es-n-0091",
+   "pos": "noun",
+   "target": "sala",
+   "gender": "f",
+   "plural": "salas",
+   "en": [
+    "living room"
+   ]
+  },
+  {
+   "id": "es-n-0092",
+   "pos": "noun",
+   "target": "cama",
+   "gender": "f",
+   "plural": "camas",
+   "en": [
+    "bed"
+   ]
+  },
+  {
+   "id": "es-n-0093",
+   "pos": "noun",
+   "target": "sofá",
+   "gender": "m",
+   "plural": "sofás",
+   "en": [
+    "sofa",
+    "couch"
+   ]
+  },
+  {
+   "id": "es-n-0094",
+   "pos": "noun",
+   "target": "refrigerador",
+   "gender": "m",
+   "plural": "refrigeradores",
+   "en": [
+    "refrigerator",
+    "fridge"
+   ]
+  },
+  {
+   "id": "es-n-0095",
+   "pos": "noun",
+   "target": "estufa",
+   "gender": "f",
+   "plural": "estufas",
+   "en": [
+    "stove"
+   ]
+  },
+  {
+   "id": "es-n-0096",
+   "pos": "noun",
+   "target": "ducha",
+   "gender": "f",
+   "plural": "duchas",
+   "en": [
+    "shower"
+   ],
+   "note": "In Mexico it is la regadera."
+  },
+  {
+   "id": "es-n-0097",
+   "pos": "noun",
+   "target": "jardín",
+   "gender": "m",
+   "plural": "jardines",
+   "en": [
+    "garden",
+    "yard"
+   ]
+  },
+  {
+   "id": "es-n-0098",
+   "pos": "noun",
+   "target": "pared",
+   "gender": "f",
+   "plural": "paredes",
+   "en": [
+    "wall"
+   ]
+  },
+  {
+   "id": "es-n-0099",
+   "pos": "noun",
+   "target": "piso",
+   "gender": "m",
+   "plural": "pisos",
+   "en": [
+    "floor"
+   ]
+  },
+  {
+   "id": "es-n-0100",
+   "pos": "noun",
+   "target": "escalera",
+   "gender": "f",
+   "plural": "escaleras",
+   "en": [
+    "stairs",
+    "ladder"
+   ]
+  },
+  {
+   "id": "es-n-0101",
+   "pos": "noun",
+   "target": "basura",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "trash",
+    "garbage"
+   ]
+  },
+  {
+   "id": "es-n-0102",
+   "pos": "noun",
+   "target": "tiempo",
+   "gender": "m",
+   "plural": "tiempos",
+   "en": [
+    "time",
+    "weather"
+   ]
+  },
+  {
+   "id": "es-n-0103",
+   "pos": "noun",
+   "target": "televisión",
+   "gender": "f",
+   "plural": "televisiones",
+   "en": [
+    "television",
+    "TV"
+   ]
+  },
+  {
+   "id": "es-n-0104",
+   "pos": "noun",
+   "target": "luz",
+   "gender": "f",
+   "plural": "luces",
+   "en": [
+    "light",
+    "electricity"
+   ]
+  },
+  {
+   "id": "es-v-0026",
+   "pos": "verb",
+   "target": "estar",
+   "present": [
+    "estoy",
+    "estás",
+    "está",
+    "estamos",
+    "están"
+   ],
+   "participle": "estado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to be, for now",
+    "to be"
+   ]
+  },
+  {
+   "id": "es-v-0027",
+   "pos": "verb",
+   "target": "limpiar",
+   "present": [
+    "limpio",
+    "limpias",
+    "limpia",
+    "limpiamos",
+    "limpian"
+   ],
+   "participle": "limpiado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to clean"
+   ]
+  },
+  {
+   "id": "es-v-0028",
+   "pos": "verb",
+   "target": "cocinar",
+   "present": [
+    "cocino",
+    "cocinas",
+    "cocina",
+    "cocinamos",
+    "cocinan"
+   ],
+   "participle": "cocinado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to cook"
+   ]
+  },
+  {
+   "id": "es-v-0029",
+   "pos": "verb",
+   "target": "dormir",
+   "present": [
+    "duermo",
+    "duermes",
+    "duerme",
+    "dormimos",
+    "duermen"
+   ],
+   "participle": "dormido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to sleep"
+   ]
+  },
+  {
+   "id": "es-v-0030",
+   "pos": "verb",
+   "target": "ver",
+   "present": [
+    "veo",
+    "ves",
+    "ve",
+    "vemos",
+    "ven"
+   ],
+   "participle": "visto",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to see",
+    "to watch"
+   ]
+  },
+  {
+   "id": "es-v-0031",
+   "pos": "verb",
+   "target": "encontrar",
+   "present": [
+    "encuentro",
+    "encuentras",
+    "encuentra",
+    "encontramos",
+    "encuentran"
+   ],
+   "participle": "encontrado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to find"
+   ]
+  },
+  {
+   "id": "es-w-0068",
+   "pos": "word",
+   "target": "hay",
+   "en": [
+    "there is",
+    "there are"
+   ]
+  },
+  {
+   "id": "es-w-0069",
+   "pos": "word",
+   "target": "algo",
+   "en": [
+    "something"
+   ]
+  },
+  {
+   "id": "es-w-0070",
+   "pos": "word",
+   "target": "nada",
+   "en": [
+    "nothing"
+   ]
+  },
+  {
+   "id": "es-a-0019",
+   "pos": "adjective",
+   "target": "cansado",
+   "en": [
+    "tired"
+   ]
+  },
+  {
+   "id": "es-a-0020",
+   "pos": "adjective",
+   "target": "bonito",
+   "en": [
+    "pretty",
+    "nice"
+   ]
+  },
+  {
+   "id": "es-a-0021",
+   "pos": "adjective",
+   "target": "limpio",
+   "en": [
+    "clean"
+   ]
+  },
+  {
+   "id": "es-a-0022",
+   "pos": "adjective",
+   "target": "sucio",
+   "en": [
+    "dirty"
+   ]
+  },
+  {
+   "id": "es-a-0023",
+   "pos": "adjective",
+   "target": "roto",
+   "en": [
+    "broken"
+   ]
+  },
+  {
+   "id": "es-a-0024",
+   "pos": "adjective",
+   "target": "vacío",
+   "en": [
+    "empty"
+   ]
+  },
+  {
+   "id": "es-a-0025",
+   "pos": "adjective",
+   "target": "lleno",
+   "en": [
+    "full"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0036",
+   "target": "¿Dónde está el baño?",
+   "en": [
+    "Where is the bathroom?"
+   ],
+   "grammar": [
+    "es-g-estar"
+   ],
+   "uses": [
+    "es-w-0044",
+    "es-v-0026",
+    "es-n-0089"
+   ]
+  },
+  {
+   "id": "es-s-0037",
+   "target": "Estoy en casa.",
+   "en": [
+    "I am at home."
+   ],
+   "grammar": [
+    "es-g-estar"
+   ],
+   "uses": [
+    "es-v-0026",
+    "es-w-0054",
+    "es-n-0005"
+   ]
+  },
+  {
+   "id": "es-s-0038",
+   "target": "No tengo tiempo.",
+   "en": [
+    "I don't have time."
+   ],
+   "grammar": [
+    "es-g-estar"
+   ],
+   "uses": [
+    "es-w-0002",
+    "es-v-0017",
+    "es-n-0102"
+   ]
+  },
+  {
+   "id": "es-s-0039",
+   "target": "Hay dos cuartos.",
+   "en": [
+    "There are two bedrooms."
+   ],
+   "grammar": [
+    "es-g-estar"
+   ],
+   "uses": [
+    "es-w-0068",
+    "es-w-0008",
+    "es-n-0090"
+   ]
+  },
+  {
+   "id": "es-s-0040",
+   "target": "La ducha está rota.",
+   "en": [
+    "The shower is broken."
+   ],
+   "grammar": [
+    "es-g-estar"
+   ],
+   "uses": [
+    "es-n-0096",
+    "es-v-0026",
+    "es-a-0023"
+   ]
+  },
+  {
+   "id": "es-s-0041",
+   "target": "El perro duerme en el sofá.",
+   "en": [
+    "The dog sleeps on the sofa."
+   ],
+   "grammar": [
+    "es-g-estar"
+   ],
+   "uses": [
+    "es-n-0018",
+    "es-v-0029",
+    "es-w-0054",
+    "es-n-0093"
+   ]
+  },
+  {
+   "id": "es-s-0042",
+   "target": "La cocina está muy limpia.",
+   "en": [
+    "The kitchen is very clean."
+   ],
+   "grammar": [
+    "es-g-estar"
+   ],
+   "uses": [
+    "es-n-0088",
+    "es-v-0026",
+    "es-w-0045",
+    "es-v-0027"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Looking at an apartment",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Buenas tardes. Este es el apartamento.",
+     "en": "Good afternoon. This is the apartment."
+    },
+    {
+     "options": [
+      {
+       "target": "¡Es muy bonito!",
+       "en": "It is very nice!",
+       "correct": true
+      },
+      {
+       "target": "¡Soy muy bonito!",
+       "en": "I am very pretty!",
+       "correct": false,
+       "feedback": "Soy means I am. It is is es."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Gracias. ¿Tiene perro?",
+     "en": "Thank you. Do you have a dog?"
+    },
+    {
+     "options": [
+      {
+       "target": "No, no tengo perro.",
+       "en": "No, I don't have a dog.",
+       "correct": true
+      },
+      {
+       "target": "No, no soy perro.",
+       "en": "No, I am not a dog.",
+       "correct": false,
+       "feedback": "To have is tener: no tengo."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Bien. La cocina está aquí.",
+     "en": "Good. The kitchen is here."
+    },
+    {
+     "options": [
+      {
+       "target": "¿Y dónde está el baño?",
+       "en": "And where is the bathroom?",
+       "correct": true
+      },
+      {
+       "target": "¿Y dónde es el baño?",
+       "en": "And where is the bathroom?",
+       "correct": false,
+       "feedback": "For where things are, use estar: dónde está."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "In some places toilet paper goes in a small bin, not the toilet. Look for a sign or a bin with a lid."
+ ]
+}

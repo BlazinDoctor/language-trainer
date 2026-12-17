@@ -1,0 +1,649 @@
+{
+ "id": "de-u05",
+ "title": "Family and people",
+ "level": "A1",
+ "goals": [
+  "Talk about your family",
+  "Say my, your, his and her"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-possessive",
+   "title": "mein, dein, sein, ihr",
+   "body": "My is mein, your is dein, his is sein and her is ihr. They take the same endings as ein. Before a masculine or neuter noun there is no ending: mein Vater, mein Kind. Before a feminine noun or any plural, add -e: meine Mutter, meine Eltern. Sein also means its. Ihr with a capital I is the polite your. Our is unser.",
+   "examples": [
+    {
+     "target": "Das ist mein Bruder.",
+     "en": "This is my brother."
+    },
+    {
+     "target": "Deine Schwester ist nett.",
+     "en": "Your sister is nice."
+    },
+    {
+     "target": "Seine Eltern wohnen hier.",
+     "en": "His parents live here."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-n-0045",
+   "pos": "noun",
+   "target": "Familie",
+   "gender": "f",
+   "plural": "Familien",
+   "en": [
+    "family"
+   ]
+  },
+  {
+   "id": "de-n-0046",
+   "pos": "noun",
+   "target": "Mutter",
+   "gender": "f",
+   "plural": "Mütter",
+   "en": [
+    "mother"
+   ]
+  },
+  {
+   "id": "de-n-0047",
+   "pos": "noun",
+   "target": "Vater",
+   "gender": "m",
+   "plural": "Väter",
+   "en": [
+    "father"
+   ]
+  },
+  {
+   "id": "de-n-0048",
+   "pos": "noun",
+   "target": "Eltern",
+   "gender": "p",
+   "plural": null,
+   "en": [
+    "parents"
+   ],
+   "note": "Only used in the plural."
+  },
+  {
+   "id": "de-n-0049",
+   "pos": "noun",
+   "target": "Bruder",
+   "gender": "m",
+   "plural": "Brüder",
+   "en": [
+    "brother"
+   ]
+  },
+  {
+   "id": "de-n-0050",
+   "pos": "noun",
+   "target": "Schwester",
+   "gender": "f",
+   "plural": "Schwestern",
+   "en": [
+    "sister"
+   ]
+  },
+  {
+   "id": "de-n-0051",
+   "pos": "noun",
+   "target": "Sohn",
+   "gender": "m",
+   "plural": "Söhne",
+   "en": [
+    "son"
+   ]
+  },
+  {
+   "id": "de-n-0052",
+   "pos": "noun",
+   "target": "Tochter",
+   "gender": "f",
+   "plural": "Töchter",
+   "en": [
+    "daughter"
+   ]
+  },
+  {
+   "id": "de-n-0053",
+   "pos": "noun",
+   "target": "Oma",
+   "gender": "f",
+   "plural": "Omas",
+   "en": [
+    "grandma"
+   ]
+  },
+  {
+   "id": "de-n-0054",
+   "pos": "noun",
+   "target": "Opa",
+   "gender": "m",
+   "plural": "Opas",
+   "en": [
+    "grandpa"
+   ]
+  },
+  {
+   "id": "de-n-0055",
+   "pos": "noun",
+   "target": "Onkel",
+   "gender": "m",
+   "plural": "Onkel",
+   "en": [
+    "uncle"
+   ]
+  },
+  {
+   "id": "de-n-0056",
+   "pos": "noun",
+   "target": "Tante",
+   "gender": "f",
+   "plural": "Tanten",
+   "en": [
+    "aunt"
+   ]
+  },
+  {
+   "id": "de-n-0057",
+   "pos": "noun",
+   "target": "Freund",
+   "gender": "m",
+   "plural": "Freunde",
+   "en": [
+    "friend",
+    "boyfriend"
+   ],
+   "note": "Mein Freund often means my boyfriend. Ein Freund von mir is a friend of mine."
+  },
+  {
+   "id": "de-n-0058",
+   "pos": "noun",
+   "target": "Freundin",
+   "gender": "f",
+   "plural": "Freundinnen",
+   "en": [
+    "female friend",
+    "girlfriend"
+   ]
+  },
+  {
+   "id": "de-n-0059",
+   "pos": "noun",
+   "target": "Name",
+   "gender": "m",
+   "plural": "Namen",
+   "en": [
+    "name"
+   ]
+  },
+  {
+   "id": "de-n-0060",
+   "pos": "noun",
+   "target": "Baby",
+   "gender": "n",
+   "plural": "Babys",
+   "en": [
+    "baby"
+   ]
+  },
+  {
+   "id": "de-n-0061",
+   "pos": "noun",
+   "target": "Leute",
+   "gender": "p",
+   "plural": null,
+   "en": [
+    "people"
+   ],
+   "note": "Only used in the plural."
+  },
+  {
+   "id": "de-n-0062",
+   "pos": "noun",
+   "target": "Junge",
+   "gender": "m",
+   "plural": "Jungen",
+   "en": [
+    "boy"
+   ]
+  },
+  {
+   "id": "de-n-0063",
+   "pos": "noun",
+   "target": "Mädchen",
+   "gender": "n",
+   "plural": "Mädchen",
+   "en": [
+    "girl"
+   ],
+   "note": "Neuter because it ends in -chen."
+  },
+  {
+   "id": "de-n-0064",
+   "pos": "noun",
+   "target": "Jahr",
+   "gender": "n",
+   "plural": "Jahre",
+   "en": [
+    "year"
+   ]
+  },
+  {
+   "id": "de-n-0065",
+   "pos": "noun",
+   "target": "Geburtstag",
+   "gender": "m",
+   "plural": "Geburtstage",
+   "en": [
+    "birthday"
+   ]
+  },
+  {
+   "id": "de-w-0062",
+   "pos": "word",
+   "target": "mein",
+   "en": [
+    "my"
+   ]
+  },
+  {
+   "id": "de-w-0063",
+   "pos": "word",
+   "target": "dein",
+   "en": [
+    "your"
+   ]
+  },
+  {
+   "id": "de-w-0064",
+   "pos": "word",
+   "target": "sein",
+   "en": [
+    "his"
+   ]
+  },
+  {
+   "id": "de-w-0065",
+   "pos": "word",
+   "target": "ihr",
+   "en": [
+    "her"
+   ]
+  },
+  {
+   "id": "de-w-0066",
+   "pos": "word",
+   "target": "unser",
+   "en": [
+    "our"
+   ]
+  },
+  {
+   "id": "de-w-0067",
+   "pos": "word",
+   "target": "wer",
+   "en": [
+    "who"
+   ]
+  },
+  {
+   "id": "de-w-0068",
+   "pos": "word",
+   "target": "wie",
+   "en": [
+    "how"
+   ]
+  },
+  {
+   "id": "de-w-0069",
+   "pos": "word",
+   "target": "mit",
+   "en": [
+    "with"
+   ]
+  },
+  {
+   "id": "de-w-0070",
+   "pos": "word",
+   "target": "von",
+   "en": [
+    "from",
+    "of"
+   ]
+  },
+  {
+   "id": "de-w-0071",
+   "pos": "word",
+   "target": "nur",
+   "en": [
+    "only"
+   ]
+  },
+  {
+   "id": "de-w-0072",
+   "pos": "word",
+   "target": "zusammen",
+   "en": [
+    "together"
+   ]
+  },
+  {
+   "id": "de-a-0011",
+   "pos": "adjective",
+   "target": "jung",
+   "en": [
+    "young"
+   ]
+  },
+  {
+   "id": "de-a-0012",
+   "pos": "adjective",
+   "target": "nett",
+   "en": [
+    "nice",
+    "kind"
+   ]
+  },
+  {
+   "id": "de-a-0013",
+   "pos": "adjective",
+   "target": "verheiratet",
+   "en": [
+    "married"
+   ]
+  },
+  {
+   "id": "de-a-0014",
+   "pos": "adjective",
+   "target": "glücklich",
+   "en": [
+    "happy"
+   ]
+  },
+  {
+   "id": "de-a-0015",
+   "pos": "adjective",
+   "target": "wichtig",
+   "en": [
+    "important"
+   ]
+  },
+  {
+   "id": "de-v-0019",
+   "pos": "verb",
+   "target": "lieben",
+   "present": [
+    "liebe",
+    "liebst",
+    "liebt",
+    "lieben",
+    "liebt",
+    "lieben"
+   ],
+   "participle": "geliebt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to love"
+   ]
+  },
+  {
+   "id": "de-v-0020",
+   "pos": "verb",
+   "target": "kennen",
+   "present": [
+    "kenne",
+    "kennst",
+    "kennt",
+    "kennen",
+    "kennt",
+    "kennen"
+   ],
+   "participle": "gekannt",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to know a person",
+    "to know"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0034",
+   "target": "Das ist meine Mutter.",
+   "en": [
+    "This is my mother."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-w-0062",
+    "de-n-0046",
+    "de-p-0039"
+   ]
+  },
+  {
+   "id": "de-s-0035",
+   "target": "Mein Bruder heißt Tom.",
+   "en": [
+    "My brother is called Tom."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-w-0062",
+    "de-n-0049",
+    "de-v-0002"
+   ]
+  },
+  {
+   "id": "de-s-0036",
+   "target": "Wie alt ist dein Vater?",
+   "en": [
+    "How old is your father?"
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-w-0068",
+    "de-a-0005",
+    "de-v-0001",
+    "de-w-0063",
+    "de-n-0047"
+   ]
+  },
+  {
+   "id": "de-s-0037",
+   "target": "Meine Tochter ist fünf Jahre alt.",
+   "en": [
+    "My daughter is five years old."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-w-0062",
+    "de-n-0052",
+    "de-v-0001",
+    "de-w-0014",
+    "de-n-0064",
+    "de-a-0005"
+   ]
+  },
+  {
+   "id": "de-s-0038",
+   "target": "Wer ist das?",
+   "en": [
+    "Who is that?"
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-w-0067",
+    "de-v-0001"
+   ]
+  },
+  {
+   "id": "de-s-0039",
+   "target": "Seine Schwester ist verheiratet.",
+   "en": [
+    "His sister is married."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-n-0050",
+    "de-a-0013"
+   ]
+  },
+  {
+   "id": "de-s-0040",
+   "target": "Unser Hund ist sehr alt.",
+   "en": [
+    "Our dog is very old."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-w-0066",
+    "de-n-0021",
+    "de-v-0001",
+    "de-a-0005"
+   ]
+  },
+  {
+   "id": "de-s-0041",
+   "target": "Die Leute hier sind nett.",
+   "en": [
+    "The people here are nice."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-n-0061",
+    "de-w-0008",
+    "de-v-0001",
+    "de-a-0012"
+   ]
+  },
+  {
+   "id": "de-s-0042",
+   "target": "Wir wohnen zusammen.",
+   "en": [
+    "We live together."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0006",
+    "de-w-0072"
+   ]
+  },
+  {
+   "id": "de-s-0043",
+   "target": "Heute ist mein Geburtstag.",
+   "en": [
+    "Today is my birthday."
+   ],
+   "grammar": [
+    "de-g-possessive"
+   ],
+   "uses": [
+    "de-w-0046",
+    "de-v-0001",
+    "de-w-0062",
+    "de-n-0065"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Looking at photos",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Wer ist das?",
+     "en": "Who is that?"
+    },
+    {
+     "options": [
+      {
+       "target": "Das ist meine Schwester.",
+       "en": "That is my sister.",
+       "correct": true
+      },
+      {
+       "target": "Das ist mein Schwester.",
+       "en": "That is my sister.",
+       "correct": false,
+       "feedback": "Schwester is feminine, so it is meine Schwester."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Wie alt ist sie?",
+     "en": "How old is she?"
+    },
+    {
+     "options": [
+      {
+       "target": "Sie ist zwanzig Jahre alt.",
+       "en": "She is twenty years old.",
+       "correct": true
+      },
+      {
+       "target": "Sie hat zwanzig Jahre.",
+       "en": "She has twenty years.",
+       "correct": false,
+       "feedback": "German uses sein for age, the same as English."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Und ist das dein Vater?",
+     "en": "And is that your father?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, das ist mein Vater.",
+       "en": "Yes, that is my father.",
+       "correct": true
+      },
+      {
+       "target": "Ja, das ist dein Vater.",
+       "en": "Yes, that is your father.",
+       "correct": false,
+       "feedback": "It is your own father, so say mein Vater."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Wishing someone a happy birthday before the day is thought to bring bad luck. Wait until the day itself.",
+  "Friends and family usually hug. With new people, a short handshake or just a hello is fine."
+ ]
+}

@@ -1,0 +1,814 @@
+{
+ "id": "de-u06",
+ "title": "Food, drink and ordering",
+ "level": "A1",
+ "goals": [
+  "Order in a café",
+  "Use den and einen"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-accusative",
+   "title": "den and einen",
+   "body": "The thing you want, have, see or buy is in the accusative case. Only masculine words change: der becomes den, and ein becomes einen. Feminine, neuter and plural stay the same. So: Der Kaffee ist gut, but Ich möchte den Kaffee. To order politely, use ich möchte, I would like: ich möchte, du möchtest, er möchte, wir möchten, ihr möchtet, sie möchten. A second verb goes to the end: Ich möchte einen Kaffee trinken.",
+   "examples": [
+    {
+     "target": "Ich möchte einen Kaffee.",
+     "en": "I would like a coffee."
+    },
+    {
+     "target": "Ich nehme den Salat.",
+     "en": "I'll take the salad."
+    },
+    {
+     "target": "Wir essen das Brot.",
+     "en": "We are eating the bread."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-n-0066",
+   "pos": "noun",
+   "target": "Essen",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "food",
+    "meal"
+   ]
+  },
+  {
+   "id": "de-n-0067",
+   "pos": "noun",
+   "target": "Wasser",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "water"
+   ]
+  },
+  {
+   "id": "de-n-0068",
+   "pos": "noun",
+   "target": "Kaffee",
+   "gender": "m",
+   "plural": "Kaffees",
+   "en": [
+    "coffee"
+   ]
+  },
+  {
+   "id": "de-n-0069",
+   "pos": "noun",
+   "target": "Tee",
+   "gender": "m",
+   "plural": "Tees",
+   "en": [
+    "tea"
+   ]
+  },
+  {
+   "id": "de-n-0070",
+   "pos": "noun",
+   "target": "Bier",
+   "gender": "n",
+   "plural": "Biere",
+   "en": [
+    "beer"
+   ]
+  },
+  {
+   "id": "de-n-0071",
+   "pos": "noun",
+   "target": "Wein",
+   "gender": "m",
+   "plural": "Weine",
+   "en": [
+    "wine"
+   ]
+  },
+  {
+   "id": "de-n-0072",
+   "pos": "noun",
+   "target": "Milch",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "milk"
+   ]
+  },
+  {
+   "id": "de-n-0073",
+   "pos": "noun",
+   "target": "Saft",
+   "gender": "m",
+   "plural": "Säfte",
+   "en": [
+    "juice"
+   ]
+  },
+  {
+   "id": "de-n-0074",
+   "pos": "noun",
+   "target": "Brot",
+   "gender": "n",
+   "plural": "Brote",
+   "en": [
+    "bread"
+   ]
+  },
+  {
+   "id": "de-n-0075",
+   "pos": "noun",
+   "target": "Brötchen",
+   "gender": "n",
+   "plural": "Brötchen",
+   "en": [
+    "bread roll",
+    "roll"
+   ]
+  },
+  {
+   "id": "de-n-0076",
+   "pos": "noun",
+   "target": "Käse",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "cheese"
+   ]
+  },
+  {
+   "id": "de-n-0077",
+   "pos": "noun",
+   "target": "Fleisch",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "meat"
+   ]
+  },
+  {
+   "id": "de-n-0078",
+   "pos": "noun",
+   "target": "Wurst",
+   "gender": "f",
+   "plural": "Würste",
+   "en": [
+    "sausage"
+   ]
+  },
+  {
+   "id": "de-n-0079",
+   "pos": "noun",
+   "target": "Fisch",
+   "gender": "m",
+   "plural": "Fische",
+   "en": [
+    "fish"
+   ]
+  },
+  {
+   "id": "de-n-0080",
+   "pos": "noun",
+   "target": "Huhn",
+   "gender": "n",
+   "plural": "Hühner",
+   "en": [
+    "chicken"
+   ],
+   "note": "On menus you will mostly see Hähnchen."
+  },
+  {
+   "id": "de-n-0081",
+   "pos": "noun",
+   "target": "Ei",
+   "gender": "n",
+   "plural": "Eier",
+   "en": [
+    "egg"
+   ]
+  },
+  {
+   "id": "de-n-0082",
+   "pos": "noun",
+   "target": "Kartoffel",
+   "gender": "f",
+   "plural": "Kartoffeln",
+   "en": [
+    "potato"
+   ]
+  },
+  {
+   "id": "de-n-0083",
+   "pos": "noun",
+   "target": "Salat",
+   "gender": "m",
+   "plural": "Salate",
+   "en": [
+    "salad"
+   ]
+  },
+  {
+   "id": "de-n-0084",
+   "pos": "noun",
+   "target": "Suppe",
+   "gender": "f",
+   "plural": "Suppen",
+   "en": [
+    "soup"
+   ]
+  },
+  {
+   "id": "de-n-0085",
+   "pos": "noun",
+   "target": "Apfel",
+   "gender": "m",
+   "plural": "Äpfel",
+   "en": [
+    "apple"
+   ]
+  },
+  {
+   "id": "de-n-0086",
+   "pos": "noun",
+   "target": "Kuchen",
+   "gender": "m",
+   "plural": "Kuchen",
+   "en": [
+    "cake"
+   ]
+  },
+  {
+   "id": "de-n-0087",
+   "pos": "noun",
+   "target": "Eis",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "ice cream",
+    "ice"
+   ]
+  },
+  {
+   "id": "de-n-0088",
+   "pos": "noun",
+   "target": "Frühstück",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "breakfast"
+   ]
+  },
+  {
+   "id": "de-n-0089",
+   "pos": "noun",
+   "target": "Mittagessen",
+   "gender": "n",
+   "plural": "Mittagessen",
+   "en": [
+    "lunch"
+   ]
+  },
+  {
+   "id": "de-n-0090",
+   "pos": "noun",
+   "target": "Abendessen",
+   "gender": "n",
+   "plural": "Abendessen",
+   "en": [
+    "dinner"
+   ]
+  },
+  {
+   "id": "de-n-0091",
+   "pos": "noun",
+   "target": "Rechnung",
+   "gender": "f",
+   "plural": "Rechnungen",
+   "en": [
+    "bill",
+    "check"
+   ]
+  },
+  {
+   "id": "de-n-0092",
+   "pos": "noun",
+   "target": "Speisekarte",
+   "gender": "f",
+   "plural": "Speisekarten",
+   "en": [
+    "menu"
+   ]
+  },
+  {
+   "id": "de-n-0093",
+   "pos": "noun",
+   "target": "Restaurant",
+   "gender": "n",
+   "plural": "Restaurants",
+   "en": [
+    "restaurant"
+   ]
+  },
+  {
+   "id": "de-v-0021",
+   "pos": "verb",
+   "target": "essen",
+   "present": [
+    "esse",
+    "isst",
+    "isst",
+    "essen",
+    "esst",
+    "essen"
+   ],
+   "participle": "gegessen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to eat"
+   ]
+  },
+  {
+   "id": "de-v-0022",
+   "pos": "verb",
+   "target": "trinken",
+   "present": [
+    "trinke",
+    "trinkst",
+    "trinkt",
+    "trinken",
+    "trinkt",
+    "trinken"
+   ],
+   "participle": "getrunken",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to drink"
+   ]
+  },
+  {
+   "id": "de-v-0023",
+   "pos": "verb",
+   "target": "möchten",
+   "present": [
+    "möchte",
+    "möchtest",
+    "möchte",
+    "möchten",
+    "möchtet",
+    "möchten"
+   ],
+   "participle": "gemocht",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "would like"
+   ],
+   "note": "A polite form of mögen. Say ich möchte to order anything."
+  },
+  {
+   "id": "de-v-0024",
+   "pos": "verb",
+   "target": "nehmen",
+   "present": [
+    "nehme",
+    "nimmst",
+    "nimmt",
+    "nehmen",
+    "nehmt",
+    "nehmen"
+   ],
+   "participle": "genommen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to take"
+   ]
+  },
+  {
+   "id": "de-v-0025",
+   "pos": "verb",
+   "target": "bezahlen",
+   "present": [
+    "bezahle",
+    "bezahlst",
+    "bezahlt",
+    "bezahlen",
+    "bezahlt",
+    "bezahlen"
+   ],
+   "participle": "bezahlt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to pay"
+   ]
+  },
+  {
+   "id": "de-v-0026",
+   "pos": "verb",
+   "target": "schmecken",
+   "present": [
+    "schmecke",
+    "schmeckst",
+    "schmeckt",
+    "schmecken",
+    "schmeckt",
+    "schmecken"
+   ],
+   "participle": "geschmeckt",
+   "aux": "haben",
+   "separable": false,
+   "impersonal": true,
+   "en": [
+    "to taste good",
+    "to taste"
+   ]
+  },
+  {
+   "id": "de-w-0073",
+   "pos": "word",
+   "target": "ohne",
+   "en": [
+    "without"
+   ]
+  },
+  {
+   "id": "de-w-0074",
+   "pos": "word",
+   "target": "oder",
+   "en": [
+    "or"
+   ]
+  },
+  {
+   "id": "de-w-0075",
+   "pos": "word",
+   "target": "noch",
+   "en": [
+    "still",
+    "another"
+   ],
+   "note": "Noch ein Bier means another beer."
+  },
+  {
+   "id": "de-w-0076",
+   "pos": "word",
+   "target": "gern",
+   "en": [
+    "gladly"
+   ],
+   "note": "Ich esse gern Kuchen means I like eating cake."
+  },
+  {
+   "id": "de-a-0016",
+   "pos": "adjective",
+   "target": "lecker",
+   "en": [
+    "delicious",
+    "tasty"
+   ]
+  },
+  {
+   "id": "de-a-0017",
+   "pos": "adjective",
+   "target": "hungrig",
+   "en": [
+    "hungry"
+   ]
+  },
+  {
+   "id": "de-a-0018",
+   "pos": "adjective",
+   "target": "heiß",
+   "en": [
+    "hot"
+   ]
+  },
+  {
+   "id": "de-a-0019",
+   "pos": "adjective",
+   "target": "kalt",
+   "en": [
+    "cold"
+   ]
+  },
+  {
+   "id": "de-w-0139",
+   "pos": "word",
+   "target": "für",
+   "en": [
+    "for"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0044",
+   "target": "Ich möchte einen Kaffee, bitte.",
+   "en": [
+    "I would like a coffee, please."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0023",
+    "de-n-0068",
+    "de-w-0005"
+   ]
+  },
+  {
+   "id": "de-s-0045",
+   "target": "Ich trinke gern Tee.",
+   "en": [
+    "I like drinking tea."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0022",
+    "de-w-0076",
+    "de-n-0069"
+   ]
+  },
+  {
+   "id": "de-s-0046",
+   "target": "Er isst den Apfel.",
+   "en": [
+    "He is eating the apple."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-w-0134",
+    "de-v-0021",
+    "de-n-0085"
+   ]
+  },
+  {
+   "id": "de-s-0047",
+   "target": "Das Essen ist sehr lecker.",
+   "en": [
+    "The food is very delicious."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-n-0066",
+    "de-v-0001",
+    "de-a-0016"
+   ]
+  },
+  {
+   "id": "de-s-0048",
+   "target": "Die Rechnung, bitte.",
+   "en": [
+    "The bill, please."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-n-0091",
+    "de-w-0005"
+   ]
+  },
+  {
+   "id": "de-s-0049",
+   "target": "Nimmst du die Suppe oder den Salat?",
+   "en": [
+    "Are you having the soup or the salad?"
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-v-0024",
+    "de-w-0130",
+    "de-n-0084",
+    "de-w-0074",
+    "de-n-0083"
+   ]
+  },
+  {
+   "id": "de-s-0050",
+   "target": "Einen Kaffee ohne Milch, bitte.",
+   "en": [
+    "A coffee without milk, please."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-n-0068",
+    "de-w-0073",
+    "de-n-0072",
+    "de-w-0005"
+   ]
+  },
+  {
+   "id": "de-s-0051",
+   "target": "Ich bin nicht hungrig.",
+   "en": [
+    "I am not hungry."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0001",
+    "de-w-0061",
+    "de-a-0017"
+   ]
+  },
+  {
+   "id": "de-s-0052",
+   "target": "Wir möchten bezahlen.",
+   "en": [
+    "We would like to pay."
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0023",
+    "de-v-0025"
+   ]
+  },
+  {
+   "id": "de-s-0053",
+   "target": "Was möchten Sie trinken?",
+   "en": [
+    "What would you like to drink?"
+   ],
+   "grammar": [
+    "de-g-accusative"
+   ],
+   "uses": [
+    "de-w-0059",
+    "de-v-0023",
+    "de-w-0131",
+    "de-v-0022"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Ordering lunch",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Tag! Was möchten Sie trinken?",
+     "en": "Hello! What would you like to drink?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich möchte ein Wasser, bitte.",
+       "en": "I would like a water, please.",
+       "correct": true
+      },
+      {
+       "target": "Ich bin ein Wasser, bitte.",
+       "en": "I am a water, please.",
+       "correct": false,
+       "feedback": "Ich bin means I am. Use ich möchte to order."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Gern. Und was möchten Sie essen?",
+     "en": "Certainly. And what would you like to eat?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich nehme den Salat.",
+       "en": "I'll take the salad.",
+       "correct": true
+      },
+      {
+       "target": "Ich nehme der Salat.",
+       "en": "I'll take the salad.",
+       "correct": false,
+       "feedback": "Salat is what you are taking, so der becomes den."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Möchten Sie noch etwas?",
+     "en": "Would you like anything else?"
+    },
+    {
+     "options": [
+      {
+       "target": "Nein, danke. Die Rechnung, bitte.",
+       "en": "No, thank you. The bill, please.",
+       "correct": true
+      },
+      {
+       "target": "Nein, bitte. Die Speisekarte, danke.",
+       "en": "No, please. The menu, thanks.",
+       "correct": false,
+       "feedback": "That asks for the menu. The bill is die Rechnung."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Das macht zwölf Euro fünfzig.",
+     "en": "That comes to twelve euros fifty."
+    },
+    {
+     "options": [
+      {
+       "target": "Vierzehn Euro, bitte.",
+       "en": "Fourteen euros, please.",
+       "correct": true
+      },
+      {
+       "target": "Stimmt nicht.",
+       "en": "That's not right.",
+       "correct": false,
+       "feedback": "That disputes the bill. To tip, say the rounded-up total."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "At the bakery",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Guten Morgen! Was darf es sein?",
+     "en": "Good morning! What can I get you?"
+    },
+    {
+     "options": [
+      {
+       "target": "Zwei Brötchen und ein Brot, bitte.",
+       "en": "Two rolls and a loaf of bread, please.",
+       "correct": true
+      },
+      {
+       "target": "Zwei Brot und ein Bier, bitte.",
+       "en": "Two bread and a beer, please.",
+       "correct": false,
+       "feedback": "Bakeries don't usually sell beer. Rolls are Brötchen."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Sonst noch etwas?",
+     "en": "Anything else?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, einen Kaffee, bitte.",
+       "en": "Yes, a coffee, please.",
+       "correct": true
+      },
+      {
+       "target": "Ja, ein Kaffee trinken.",
+       "en": "Yes, a coffee drink.",
+       "correct": false,
+       "feedback": "Kaffee is masculine and what you want, so it is einen Kaffee."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Fünf Euro zwanzig, bitte.",
+     "en": "Five euros twenty, please."
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Tap water isn't served automatically. Wasser usually means a paid bottle, mit Sprudel (sparkling) or still.",
+  "To tip, round up and say the total while paying. About 5 to 10 percent is normal.",
+  "Ask for the bill when you want it. The server won't bring it on their own."
+ ]
+}

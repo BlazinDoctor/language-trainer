@@ -1,0 +1,655 @@
+{
+ "id": "es-u12",
+ "title": "Talking about the past",
+ "level": "A1",
+ "goals": [
+  "Say what you did yesterday",
+  "Use the simple past"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-preterito",
+   "title": "The simple past",
+   "body": "For finished actions, Spanish changes the ending. For -ar verbs: hablé, hablaste, habló, hablamos, hablaron. For -er and -ir verbs: comí, comiste, comió, comimos, comieron. Mind the accent: hablo is I speak, habló is he spoke. The most common irregular ones are fui, I went or I was, hice, I did, tuve, I had, and estuve, I was somewhere. Fui, fuiste, fue, fuimos, fueron works for both ir and ser.",
+   "examples": [
+    {
+     "target": "Ayer trabajé mucho.",
+     "en": "Yesterday I worked a lot."
+    },
+    {
+     "target": "Comimos tacos.",
+     "en": "We ate tacos."
+    },
+    {
+     "target": "Fui a México.",
+     "en": "I went to Mexico."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-v-0058",
+   "pos": "verb",
+   "target": "olvidar",
+   "present": [
+    "olvido",
+    "olvidas",
+    "olvida",
+    "olvidamos",
+    "olvidan"
+   ],
+   "participle": "olvidado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to forget"
+   ]
+  },
+  {
+   "id": "es-v-0059",
+   "pos": "verb",
+   "target": "perder",
+   "present": [
+    "pierdo",
+    "pierdes",
+    "pierde",
+    "perdemos",
+    "pierden"
+   ],
+   "participle": "perdido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to lose"
+   ]
+  },
+  {
+   "id": "es-v-0060",
+   "pos": "verb",
+   "target": "recibir",
+   "present": [
+    "recibo",
+    "recibes",
+    "recibe",
+    "recibimos",
+    "reciben"
+   ],
+   "participle": "recibido",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to receive",
+    "to get"
+   ]
+  },
+  {
+   "id": "es-v-0061",
+   "pos": "verb",
+   "target": "visitar",
+   "present": [
+    "visito",
+    "visitas",
+    "visita",
+    "visitamos",
+    "visitan"
+   ],
+   "participle": "visitado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to visit"
+   ]
+  },
+  {
+   "id": "es-v-0062",
+   "pos": "verb",
+   "target": "pensar",
+   "present": [
+    "pienso",
+    "piensas",
+    "piensa",
+    "pensamos",
+    "piensan"
+   ],
+   "participle": "pensado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to think"
+   ]
+  },
+  {
+   "id": "es-v-0063",
+   "pos": "verb",
+   "target": "creer",
+   "present": [
+    "creo",
+    "crees",
+    "cree",
+    "creemos",
+    "creen"
+   ],
+   "participle": "creído",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to believe",
+    "to think"
+   ]
+  },
+  {
+   "id": "es-v-0064",
+   "pos": "verb",
+   "target": "dar",
+   "present": [
+    "doy",
+    "das",
+    "da",
+    "damos",
+    "dan"
+   ],
+   "participle": "dado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to give"
+   ]
+  },
+  {
+   "id": "es-v-0065",
+   "pos": "verb",
+   "target": "correr",
+   "present": [
+    "corro",
+    "corres",
+    "corre",
+    "corremos",
+    "corren"
+   ],
+   "participle": "corrido",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to run"
+   ]
+  },
+  {
+   "id": "es-v-0066",
+   "pos": "verb",
+   "target": "nadar",
+   "present": [
+    "nado",
+    "nadas",
+    "nada",
+    "nadamos",
+    "nadan"
+   ],
+   "participle": "nadado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to swim"
+   ]
+  },
+  {
+   "id": "es-v-0067",
+   "pos": "verb",
+   "target": "bailar",
+   "present": [
+    "bailo",
+    "bailas",
+    "baila",
+    "bailamos",
+    "bailan"
+   ],
+   "participle": "bailado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to dance"
+   ]
+  },
+  {
+   "id": "es-v-0068",
+   "pos": "verb",
+   "target": "pasar",
+   "present": [
+    "paso",
+    "pasas",
+    "pasa",
+    "pasamos",
+    "pasan"
+   ],
+   "participle": "pasado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to happen",
+    "to pass",
+    "to spend time"
+   ],
+   "impersonal": true
+  },
+  {
+   "id": "es-n-0170",
+   "pos": "noun",
+   "target": "vacaciones",
+   "gender": "fp",
+   "plural": null,
+   "en": [
+    "vacation"
+   ],
+   "note": "Always plural: las vacaciones."
+  },
+  {
+   "id": "es-n-0171",
+   "pos": "noun",
+   "target": "fiesta",
+   "gender": "f",
+   "plural": "fiestas",
+   "en": [
+    "party"
+   ]
+  },
+  {
+   "id": "es-n-0172",
+   "pos": "noun",
+   "target": "concierto",
+   "gender": "m",
+   "plural": "conciertos",
+   "en": [
+    "concert"
+   ]
+  },
+  {
+   "id": "es-n-0173",
+   "pos": "noun",
+   "target": "juego",
+   "gender": "m",
+   "plural": "juegos",
+   "en": [
+    "game"
+   ]
+  },
+  {
+   "id": "es-n-0174",
+   "pos": "noun",
+   "target": "mes",
+   "gender": "m",
+   "plural": "meses",
+   "en": [
+    "month"
+   ]
+  },
+  {
+   "id": "es-n-0175",
+   "pos": "noun",
+   "target": "mensaje",
+   "gender": "m",
+   "plural": "mensajes",
+   "en": [
+    "message"
+   ]
+  },
+  {
+   "id": "es-n-0176",
+   "pos": "noun",
+   "target": "historia",
+   "gender": "f",
+   "plural": "historias",
+   "en": [
+    "story",
+    "history"
+   ]
+  },
+  {
+   "id": "es-n-0177",
+   "pos": "noun",
+   "target": "viaje",
+   "gender": "m",
+   "plural": "viajes",
+   "en": [
+    "trip",
+    "journey"
+   ]
+  },
+  {
+   "id": "es-n-0178",
+   "pos": "noun",
+   "target": "playa",
+   "gender": "f",
+   "plural": "playas",
+   "en": [
+    "beach"
+   ]
+  },
+  {
+   "id": "es-n-0179",
+   "pos": "noun",
+   "target": "montaña",
+   "gender": "f",
+   "plural": "montañas",
+   "en": [
+    "mountain"
+   ]
+  },
+  {
+   "id": "es-n-0180",
+   "pos": "noun",
+   "target": "lago",
+   "gender": "m",
+   "plural": "lagos",
+   "en": [
+    "lake"
+   ]
+  },
+  {
+   "id": "es-w-0101",
+   "pos": "word",
+   "target": "ya",
+   "en": [
+    "already",
+    "now"
+   ]
+  },
+  {
+   "id": "es-w-0102",
+   "pos": "word",
+   "target": "todavía no",
+   "en": [
+    "not yet"
+   ]
+  },
+  {
+   "id": "es-w-0103",
+   "pos": "word",
+   "target": "anoche",
+   "en": [
+    "last night"
+   ]
+  },
+  {
+   "id": "es-w-0104",
+   "pos": "word",
+   "target": "la semana pasada",
+   "en": [
+    "last week"
+   ]
+  },
+  {
+   "id": "es-w-0105",
+   "pos": "word",
+   "target": "el año pasado",
+   "en": [
+    "last year"
+   ]
+  },
+  {
+   "id": "es-w-0106",
+   "pos": "word",
+   "target": "una vez",
+   "en": [
+    "once"
+   ]
+  },
+  {
+   "id": "es-w-0107",
+   "pos": "word",
+   "target": "otra vez",
+   "en": [
+    "again"
+   ]
+  },
+  {
+   "id": "es-w-0108",
+   "pos": "word",
+   "target": "esta mañana",
+   "en": [
+    "this morning"
+   ]
+  },
+  {
+   "id": "es-w-0109",
+   "pos": "word",
+   "target": "porque",
+   "en": [
+    "because"
+   ]
+  },
+  {
+   "id": "es-w-0110",
+   "pos": "word",
+   "target": "fui",
+   "en": [
+    "I went",
+    "I was"
+   ]
+  },
+  {
+   "id": "es-w-0111",
+   "pos": "word",
+   "target": "hice",
+   "en": [
+    "I did",
+    "I made"
+   ]
+  },
+  {
+   "id": "es-w-0112",
+   "pos": "word",
+   "target": "tuve",
+   "en": [
+    "I had"
+   ]
+  },
+  {
+   "id": "es-a-0038",
+   "pos": "adjective",
+   "target": "enfermo",
+   "en": [
+    "sick",
+    "ill"
+   ]
+  },
+  {
+   "id": "es-a-0039",
+   "pos": "adjective",
+   "target": "aburrido",
+   "en": [
+    "boring",
+    "bored"
+   ]
+  },
+  {
+   "id": "es-a-0040",
+   "pos": "adjective",
+   "target": "interesante",
+   "en": [
+    "interesting"
+   ]
+  },
+  {
+   "id": "es-a-0041",
+   "pos": "adjective",
+   "target": "divertido",
+   "en": [
+    "fun"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0071",
+   "target": "Ayer trabajé mucho.",
+   "en": [
+    "Yesterday I worked a lot."
+   ],
+   "grammar": [
+    "es-g-preterito"
+   ],
+   "uses": [
+    "es-w-0043",
+    "es-w-0046"
+   ]
+  },
+  {
+   "id": "es-s-0072",
+   "target": "¿Qué hiciste el fin de semana?",
+   "en": [
+    "What did you do on the weekend?"
+   ],
+   "grammar": [
+    "es-g-preterito"
+   ],
+   "uses": [
+    "es-w-0053",
+    "es-w-0004",
+    "es-n-0109",
+    "es-n-0112"
+   ]
+  },
+  {
+   "id": "es-s-0073",
+   "target": "Fuimos a la playa.",
+   "en": [
+    "We went to the beach."
+   ],
+   "grammar": [
+    "es-g-preterito"
+   ],
+   "uses": [
+    "es-w-0064",
+    "es-n-0178"
+   ]
+  },
+  {
+   "id": "es-s-0074",
+   "target": "Perdí mis llaves.",
+   "en": [
+    "I lost my keys."
+   ],
+   "grammar": [
+    "es-g-preterito"
+   ],
+   "uses": [
+    "es-w-0055",
+    "es-n-0008"
+   ]
+  },
+  {
+   "id": "es-s-0075",
+   "target": "El concierto fue muy divertido.",
+   "en": [
+    "The concert was a lot of fun."
+   ],
+   "grammar": [
+    "es-g-preterito"
+   ],
+   "uses": [
+    "es-n-0172",
+    "es-w-0045",
+    "es-a-0041"
+   ]
+  },
+  {
+   "id": "es-s-0076",
+   "target": "Anoche comimos pizza.",
+   "en": [
+    "Last night we ate pizza."
+   ],
+   "grammar": [
+    "es-g-preterito"
+   ],
+   "uses": [
+    "es-w-0103"
+   ]
+  },
+  {
+   "id": "es-s-0077",
+   "target": "¿Qué pasó?",
+   "en": [
+    "What happened?"
+   ],
+   "grammar": [
+    "es-g-preterito"
+   ],
+   "uses": [
+    "es-w-0053"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "After the weekend",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "¡Buenos días! ¿Cómo estuvo tu fin de semana?",
+     "en": "Good morning! How was your weekend?"
+    },
+    {
+     "options": [
+      {
+       "target": "Muy bien, gracias. Fui a la playa.",
+       "en": "Very good, thanks. I went to the beach.",
+       "correct": true
+      },
+      {
+       "target": "Muy bien, gracias. Voy a la playa.",
+       "en": "Very good, thanks. I am going to the beach.",
+       "correct": false,
+       "feedback": "Voy is the present. I went is fui."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¡Qué bonito! ¿Con quién fuiste?",
+     "en": "How nice! Who did you go with?"
+    },
+    {
+     "options": [
+      {
+       "target": "Fui con mi familia.",
+       "en": "I went with my family.",
+       "correct": true
+      },
+      {
+       "target": "Fue con mi familia.",
+       "en": "He went with my family.",
+       "correct": false,
+       "feedback": "Fue means he or she went. I went is fui."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Y qué comieron?",
+     "en": "And what did you all eat?"
+    },
+    {
+     "options": [
+      {
+       "target": "Comimos pescado.",
+       "en": "We ate fish.",
+       "correct": true
+      },
+      {
+       "target": "Comieron pescado.",
+       "en": "They ate fish.",
+       "correct": false,
+       "feedback": "For we, the ending is -mos: comimos."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "In Spain you will often hear he comido for I ate. In Latin America the simple past, comí, is the usual choice."
+ ]
+}

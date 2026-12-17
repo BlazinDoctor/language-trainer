@@ -1,0 +1,481 @@
+{
+ "id": "es-u02",
+ "title": "Numbers, days and time",
+ "level": "A1",
+ "goals": [
+  "Count to one hundred",
+  "Tell the time and the day"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-hora",
+   "title": "Telling the time",
+   "body": "For the time, use es la with one o'clock and son las with every other hour: Es la una. Son las tres. Half past is y media: Son las tres y media. Quarter past is y cuarto. To say at a time, use a la or a las: a las ocho. Days start with a small letter. On Monday is el lunes, and on Mondays is los lunes.",
+   "examples": [
+    {
+     "target": "Son las tres.",
+     "en": "It is three o'clock."
+    },
+    {
+     "target": "Es la una y media.",
+     "en": "It is one thirty."
+    },
+    {
+     "target": "El lunes trabajo.",
+     "en": "On Monday I work."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-w-0006",
+   "pos": "word",
+   "target": "cero",
+   "en": [
+    "zero"
+   ]
+  },
+  {
+   "id": "es-w-0007",
+   "pos": "word",
+   "target": "uno",
+   "en": [
+    "one"
+   ]
+  },
+  {
+   "id": "es-w-0008",
+   "pos": "word",
+   "target": "dos",
+   "en": [
+    "two"
+   ]
+  },
+  {
+   "id": "es-w-0009",
+   "pos": "word",
+   "target": "tres",
+   "en": [
+    "three"
+   ]
+  },
+  {
+   "id": "es-w-0010",
+   "pos": "word",
+   "target": "cuatro",
+   "en": [
+    "four"
+   ]
+  },
+  {
+   "id": "es-w-0011",
+   "pos": "word",
+   "target": "cinco",
+   "en": [
+    "five"
+   ]
+  },
+  {
+   "id": "es-w-0012",
+   "pos": "word",
+   "target": "seis",
+   "en": [
+    "six"
+   ]
+  },
+  {
+   "id": "es-w-0013",
+   "pos": "word",
+   "target": "siete",
+   "en": [
+    "seven"
+   ]
+  },
+  {
+   "id": "es-w-0014",
+   "pos": "word",
+   "target": "ocho",
+   "en": [
+    "eight"
+   ]
+  },
+  {
+   "id": "es-w-0015",
+   "pos": "word",
+   "target": "nueve",
+   "en": [
+    "nine"
+   ]
+  },
+  {
+   "id": "es-w-0016",
+   "pos": "word",
+   "target": "diez",
+   "en": [
+    "ten"
+   ]
+  },
+  {
+   "id": "es-w-0017",
+   "pos": "word",
+   "target": "once",
+   "en": [
+    "eleven"
+   ]
+  },
+  {
+   "id": "es-w-0018",
+   "pos": "word",
+   "target": "doce",
+   "en": [
+    "twelve"
+   ]
+  },
+  {
+   "id": "es-w-0019",
+   "pos": "word",
+   "target": "trece",
+   "en": [
+    "thirteen"
+   ]
+  },
+  {
+   "id": "es-w-0020",
+   "pos": "word",
+   "target": "catorce",
+   "en": [
+    "fourteen"
+   ]
+  },
+  {
+   "id": "es-w-0021",
+   "pos": "word",
+   "target": "quince",
+   "en": [
+    "fifteen"
+   ]
+  },
+  {
+   "id": "es-w-0022",
+   "pos": "word",
+   "target": "dieciséis",
+   "en": [
+    "sixteen"
+   ]
+  },
+  {
+   "id": "es-w-0023",
+   "pos": "word",
+   "target": "veinte",
+   "en": [
+    "twenty"
+   ]
+  },
+  {
+   "id": "es-w-0024",
+   "pos": "word",
+   "target": "veintiuno",
+   "en": [
+    "twenty-one"
+   ]
+  },
+  {
+   "id": "es-w-0025",
+   "pos": "word",
+   "target": "treinta",
+   "en": [
+    "thirty"
+   ]
+  },
+  {
+   "id": "es-w-0026",
+   "pos": "word",
+   "target": "treinta y uno",
+   "en": [
+    "thirty-one"
+   ],
+   "note": "From 31 on, the numbers are three words."
+  },
+  {
+   "id": "es-w-0027",
+   "pos": "word",
+   "target": "cuarenta",
+   "en": [
+    "forty"
+   ]
+  },
+  {
+   "id": "es-w-0028",
+   "pos": "word",
+   "target": "cincuenta",
+   "en": [
+    "fifty"
+   ]
+  },
+  {
+   "id": "es-w-0029",
+   "pos": "word",
+   "target": "sesenta",
+   "en": [
+    "sixty"
+   ]
+  },
+  {
+   "id": "es-w-0030",
+   "pos": "word",
+   "target": "setenta",
+   "en": [
+    "seventy"
+   ]
+  },
+  {
+   "id": "es-w-0031",
+   "pos": "word",
+   "target": "ochenta",
+   "en": [
+    "eighty"
+   ]
+  },
+  {
+   "id": "es-w-0032",
+   "pos": "word",
+   "target": "noventa",
+   "en": [
+    "ninety"
+   ]
+  },
+  {
+   "id": "es-w-0033",
+   "pos": "word",
+   "target": "cien",
+   "en": [
+    "one hundred"
+   ]
+  },
+  {
+   "id": "es-w-0034",
+   "pos": "word",
+   "target": "lunes",
+   "en": [
+    "Monday"
+   ]
+  },
+  {
+   "id": "es-w-0035",
+   "pos": "word",
+   "target": "martes",
+   "en": [
+    "Tuesday"
+   ]
+  },
+  {
+   "id": "es-w-0036",
+   "pos": "word",
+   "target": "miércoles",
+   "en": [
+    "Wednesday"
+   ]
+  },
+  {
+   "id": "es-w-0037",
+   "pos": "word",
+   "target": "jueves",
+   "en": [
+    "Thursday"
+   ]
+  },
+  {
+   "id": "es-w-0038",
+   "pos": "word",
+   "target": "viernes",
+   "en": [
+    "Friday"
+   ]
+  },
+  {
+   "id": "es-w-0039",
+   "pos": "word",
+   "target": "sábado",
+   "en": [
+    "Saturday"
+   ]
+  },
+  {
+   "id": "es-w-0040",
+   "pos": "word",
+   "target": "domingo",
+   "en": [
+    "Sunday"
+   ]
+  },
+  {
+   "id": "es-w-0041",
+   "pos": "word",
+   "target": "hoy",
+   "en": [
+    "today"
+   ]
+  },
+  {
+   "id": "es-w-0042",
+   "pos": "word",
+   "target": "mañana",
+   "en": [
+    "tomorrow",
+    "morning"
+   ],
+   "note": "La mañana is the morning."
+  },
+  {
+   "id": "es-w-0043",
+   "pos": "word",
+   "target": "ayer",
+   "en": [
+    "yesterday"
+   ]
+  },
+  {
+   "id": "es-p-0022",
+   "pos": "phrase",
+   "target": "¿Qué hora es?",
+   "en": [
+    "What time is it?"
+   ]
+  },
+  {
+   "id": "es-p-0023",
+   "pos": "phrase",
+   "target": "¿Cuánto cuesta?",
+   "en": [
+    "How much does it cost?"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0006",
+   "target": "Son las ocho.",
+   "en": [
+    "It is eight o'clock."
+   ],
+   "grammar": [
+    "es-g-hora"
+   ],
+   "uses": [
+    "es-v-0001",
+    "es-w-0014"
+   ]
+  },
+  {
+   "id": "es-s-0007",
+   "target": "Hoy es lunes.",
+   "en": [
+    "Today is Monday."
+   ],
+   "grammar": [
+    "es-g-hora"
+   ],
+   "uses": [
+    "es-w-0041",
+    "es-w-0034"
+   ]
+  },
+  {
+   "id": "es-s-0008",
+   "target": "Mañana es martes.",
+   "en": [
+    "Tomorrow is Tuesday."
+   ],
+   "grammar": [
+    "es-g-hora"
+   ],
+   "uses": [
+    "es-w-0042",
+    "es-w-0035"
+   ]
+  },
+  {
+   "id": "es-s-0009",
+   "target": "Es la una.",
+   "en": [
+    "It is one o'clock."
+   ],
+   "grammar": [
+    "es-g-hora"
+   ],
+   "uses": [
+    "es-w-0007"
+   ]
+  },
+  {
+   "id": "es-s-0010",
+   "target": "Cuesta diez pesos.",
+   "en": [
+    "It costs ten pesos."
+   ],
+   "grammar": [
+    "es-g-hora"
+   ],
+   "uses": [
+    "es-w-0016"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "What time is it?",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Perdón, ¿qué hora es?",
+     "en": "Excuse me, what time is it?"
+    },
+    {
+     "options": [
+      {
+       "target": "Son las cuatro.",
+       "en": "It is four o'clock.",
+       "correct": true
+      },
+      {
+       "target": "Es las cuatro.",
+       "en": "It is four o'clock.",
+       "correct": false,
+       "feedback": "Only one o'clock uses es. Every other hour uses son las."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Gracias. ¿Y qué día es hoy?",
+     "en": "Thanks. And what day is it today?"
+    },
+    {
+     "options": [
+      {
+       "target": "Hoy es jueves.",
+       "en": "Today is Thursday.",
+       "correct": true
+      },
+      {
+       "target": "Ayer es jueves.",
+       "en": "Yesterday is Thursday.",
+       "correct": false,
+       "feedback": "Ayer means yesterday. Today is hoy."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¡Muchas gracias!",
+     "en": "Thank you very much!"
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Many countries call their money pesos, but a Mexican peso, a Colombian peso and a Chilean peso are all worth different amounts.",
+  "Social plans are often loose about time, while work, doctors and buses are not. If in doubt, be on time."
+ ]
+}

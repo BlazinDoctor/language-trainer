@@ -1,0 +1,465 @@
+{
+ "id": "es-u01",
+ "title": "Greetings and introductions",
+ "level": "A1",
+ "goals": [
+  "Greet people and say goodbye",
+  "Say your name and where you are from"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-ser",
+   "title": "ser (to be)",
+   "body": "Spanish has two verbs for to be. The first is ser, for who and what someone is, and where they are from: yo soy, tú eres, él/ella/usted es, nosotros somos, ellos/ustedes son. The little words yo and tú are usually left out, because the verb already tells you: Soy Ana. Use tú with friends, family and children. Use usted with strangers and older people. Ustedes is you for more than one person.",
+   "examples": [
+    {
+     "target": "Soy Ana.",
+     "en": "I am Ana."
+    },
+    {
+     "target": "Eres mi amigo.",
+     "en": "You are my friend."
+    },
+    {
+     "target": "Somos de México.",
+     "en": "We are from Mexico."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-p-0001",
+   "pos": "phrase",
+   "target": "hola",
+   "en": [
+    "hello",
+    "hi"
+   ]
+  },
+  {
+   "id": "es-p-0002",
+   "pos": "phrase",
+   "target": "buenos días",
+   "en": [
+    "good morning"
+   ]
+  },
+  {
+   "id": "es-p-0003",
+   "pos": "phrase",
+   "target": "buenas tardes",
+   "en": [
+    "good afternoon"
+   ]
+  },
+  {
+   "id": "es-p-0004",
+   "pos": "phrase",
+   "target": "buenas noches",
+   "en": [
+    "good evening",
+    "good night"
+   ],
+   "note": "Works both as a hello and as a goodnight."
+  },
+  {
+   "id": "es-p-0005",
+   "pos": "phrase",
+   "target": "adiós",
+   "en": [
+    "goodbye"
+   ]
+  },
+  {
+   "id": "es-p-0006",
+   "pos": "phrase",
+   "target": "hasta luego",
+   "en": [
+    "see you later"
+   ]
+  },
+  {
+   "id": "es-p-0007",
+   "pos": "phrase",
+   "target": "hasta mañana",
+   "en": [
+    "see you tomorrow"
+   ]
+  },
+  {
+   "id": "es-p-0008",
+   "pos": "phrase",
+   "target": "por favor",
+   "en": [
+    "please"
+   ]
+  },
+  {
+   "id": "es-p-0009",
+   "pos": "phrase",
+   "target": "gracias",
+   "en": [
+    "thank you",
+    "thanks"
+   ]
+  },
+  {
+   "id": "es-p-0010",
+   "pos": "phrase",
+   "target": "muchas gracias",
+   "en": [
+    "thank you very much"
+   ]
+  },
+  {
+   "id": "es-p-0011",
+   "pos": "phrase",
+   "target": "de nada",
+   "en": [
+    "you're welcome"
+   ]
+  },
+  {
+   "id": "es-p-0012",
+   "pos": "phrase",
+   "target": "perdón",
+   "en": [
+    "excuse me",
+    "sorry"
+   ]
+  },
+  {
+   "id": "es-p-0013",
+   "pos": "phrase",
+   "target": "lo siento",
+   "en": [
+    "I'm sorry"
+   ]
+  },
+  {
+   "id": "es-p-0014",
+   "pos": "phrase",
+   "target": "mucho gusto",
+   "en": [
+    "nice to meet you"
+   ]
+  },
+  {
+   "id": "es-p-0015",
+   "pos": "phrase",
+   "target": "¿Cómo estás?",
+   "en": [
+    "How are you?"
+   ],
+   "note": "To a friend. To a stranger: ¿Cómo está?"
+  },
+  {
+   "id": "es-p-0016",
+   "pos": "phrase",
+   "target": "muy bien",
+   "en": [
+    "very well"
+   ]
+  },
+  {
+   "id": "es-p-0017",
+   "pos": "phrase",
+   "target": "¿Cómo te llamas?",
+   "en": [
+    "What is your name?"
+   ]
+  },
+  {
+   "id": "es-p-0018",
+   "pos": "phrase",
+   "target": "no sé",
+   "en": [
+    "I don't know"
+   ]
+  },
+  {
+   "id": "es-p-0019",
+   "pos": "phrase",
+   "target": "no entiendo",
+   "en": [
+    "I don't understand"
+   ]
+  },
+  {
+   "id": "es-p-0020",
+   "pos": "phrase",
+   "target": "¿Habla inglés?",
+   "en": [
+    "Do you speak English?"
+   ]
+  },
+  {
+   "id": "es-p-0021",
+   "pos": "phrase",
+   "target": "más despacio, por favor",
+   "en": [
+    "slower, please"
+   ]
+  },
+  {
+   "id": "es-w-0001",
+   "pos": "word",
+   "target": "sí",
+   "en": [
+    "yes"
+   ]
+  },
+  {
+   "id": "es-w-0002",
+   "pos": "word",
+   "target": "no",
+   "en": [
+    "no",
+    "not"
+   ]
+  },
+  {
+   "id": "es-w-0003",
+   "pos": "word",
+   "target": "y",
+   "en": [
+    "and"
+   ]
+  },
+  {
+   "id": "es-w-0004",
+   "pos": "word",
+   "target": "de",
+   "en": [
+    "of",
+    "from"
+   ]
+  },
+  {
+   "id": "es-w-0005",
+   "pos": "word",
+   "target": "aquí",
+   "en": [
+    "here"
+   ]
+  },
+  {
+   "id": "es-v-0001",
+   "pos": "verb",
+   "target": "ser",
+   "present": [
+    "soy",
+    "eres",
+    "es",
+    "somos",
+    "son"
+   ],
+   "participle": "sido",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to be, permanently",
+    "to be"
+   ]
+  },
+  {
+   "id": "es-v-0002",
+   "pos": "verb",
+   "target": "llamarse",
+   "present": [
+    "me llamo",
+    "te llamas",
+    "se llama",
+    "nos llamamos",
+    "se llaman"
+   ],
+   "participle": "llamado",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to be called"
+   ]
+  },
+  {
+   "id": "es-w-0113",
+   "pos": "word",
+   "target": "yo",
+   "en": [
+    "I"
+   ]
+  },
+  {
+   "id": "es-w-0114",
+   "pos": "word",
+   "target": "tú",
+   "en": [
+    "you, to a friend",
+    "you"
+   ]
+  },
+  {
+   "id": "es-w-0115",
+   "pos": "word",
+   "target": "usted",
+   "en": [
+    "you, to a stranger",
+    "you"
+   ]
+  },
+  {
+   "id": "es-p-0042",
+   "pos": "phrase",
+   "target": "un poco",
+   "en": [
+    "a little",
+    "a bit"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0001",
+   "target": "Me llamo Ana.",
+   "en": [
+    "My name is Ana."
+   ],
+   "grammar": [
+    "es-g-ser"
+   ],
+   "uses": [
+    "es-v-0002"
+   ]
+  },
+  {
+   "id": "es-s-0002",
+   "target": "Soy de los Estados Unidos.",
+   "en": [
+    "I am from the United States."
+   ],
+   "grammar": [
+    "es-g-ser"
+   ],
+   "uses": [
+    "es-v-0001",
+    "es-w-0004"
+   ]
+  },
+  {
+   "id": "es-s-0003",
+   "target": "¿De dónde eres?",
+   "en": [
+    "Where are you from?"
+   ],
+   "grammar": [
+    "es-g-ser"
+   ],
+   "uses": [
+    "es-w-0004",
+    "es-v-0001"
+   ]
+  },
+  {
+   "id": "es-s-0004",
+   "target": "No entiendo. Más despacio, por favor.",
+   "en": [
+    "I don't understand. Slower, please."
+   ],
+   "grammar": [
+    "es-g-ser"
+   ],
+   "uses": [
+    "es-w-0002",
+    "es-p-0008",
+    "es-p-0019",
+    "es-p-0021"
+   ]
+  },
+  {
+   "id": "es-s-0005",
+   "target": "Somos amigos.",
+   "en": [
+    "We are friends."
+   ],
+   "grammar": [
+    "es-g-ser"
+   ],
+   "uses": [
+    "es-v-0001"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "A first meeting",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "¡Hola! Me llamo Luis. ¿Cómo te llamas?",
+     "en": "Hi! My name is Luis. What is your name?"
+    },
+    {
+     "options": [
+      {
+       "target": "Me llamo Alex. Mucho gusto.",
+       "en": "My name is Alex. Nice to meet you.",
+       "correct": true
+      },
+      {
+       "target": "Te llamas Alex. Mucho gusto.",
+       "en": "Your name is Alex. Nice to meet you.",
+       "correct": false,
+       "feedback": "Te llamas means your name is. For yourself, say me llamo."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¡Igualmente! ¿De dónde eres?",
+     "en": "Likewise! Where are you from?"
+    },
+    {
+     "options": [
+      {
+       "target": "Soy de los Estados Unidos.",
+       "en": "I am from the United States.",
+       "correct": true
+      },
+      {
+       "target": "Eres de los Estados Unidos.",
+       "en": "You are from the United States.",
+       "correct": false,
+       "feedback": "Eres means you are. I am is soy."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¡Qué bien! ¿Hablas español?",
+     "en": "How nice! Do you speak Spanish?"
+    },
+    {
+     "options": [
+      {
+       "target": "Sí, un poco.",
+       "en": "Yes, a little.",
+       "correct": true
+      },
+      {
+       "target": "Sí, adiós.",
+       "en": "Yes, goodbye.",
+       "correct": false,
+       "feedback": "That ends the conversation."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "A light kiss on the cheek or a short hug is a common hello between friends in much of Latin America. Follow the other person's lead.",
+  "Greeting everyone when you enter a small shop or waiting room is normal. Buenos días is enough."
+ ]
+}

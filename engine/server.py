@@ -156,7 +156,8 @@ class Handler(SimpleHTTPRequestHandler):
             page = (DIST / "index.html").read_text("utf-8")
         elif path == "/tests":
             page = (ENGINE / "tests.html").read_text("utf-8")
-            page = page.replace("/*CORE*/", (SRC / "core.js").read_text("utf-8"))
+            for name in ("core", "learn"):
+                page = page.replace(f"/*{name.upper()}*/", (SRC / f"{name}.js").read_text("utf-8"))
         else:
             return super().do_GET()
         self.reply(page.replace("/*STUDIO*/null", json.dumps(TOKEN)).encode(), "text/html")

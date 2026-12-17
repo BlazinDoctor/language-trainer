@@ -1,0 +1,570 @@
+{
+ "id": "es-u13",
+ "title": "Trip: hotel, transport and emergencies",
+ "level": "A1",
+ "goals": [
+  "Check in to a hotel",
+  "Ask for help in an emergency"
+ ],
+ "travel": true,
+ "grammar": [
+  {
+   "id": "es-g-cortesia",
+   "title": "Asking politely",
+   "body": "Quisiera, I would like, works for almost any request: Quisiera un cuarto para dos. For a favor, use ¿Podría...?, could you: ¿Podría ayudarme? To ask if a place has something, use ¿Hay...? or ¿Tiene...?: ¿Hay un baño? ¿Tiene wifi? Use usted forms with people you don't know, and add por favor.",
+   "examples": [
+    {
+     "target": "Quisiera un cuarto, por favor.",
+     "en": "I would like a room, please."
+    },
+    {
+     "target": "¿Podría ayudarme?",
+     "en": "Could you help me?"
+    },
+    {
+     "target": "¿Hay un banco cerca?",
+     "en": "Is there a bank nearby?"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-p-0027",
+   "pos": "phrase",
+   "target": "¡Ayuda!",
+   "en": [
+    "Help!"
+   ]
+  },
+  {
+   "id": "es-p-0028",
+   "pos": "phrase",
+   "target": "Tengo una reservación",
+   "en": [
+    "I have a reservation"
+   ]
+  },
+  {
+   "id": "es-p-0029",
+   "pos": "phrase",
+   "target": "¿Podría ayudarme?",
+   "en": [
+    "Could you help me?"
+   ]
+  },
+  {
+   "id": "es-p-0030",
+   "pos": "phrase",
+   "target": "¡Llame a un médico!",
+   "en": [
+    "Call a doctor!"
+   ]
+  },
+  {
+   "id": "es-p-0031",
+   "pos": "phrase",
+   "target": "Estoy perdido",
+   "en": [
+    "I'm lost"
+   ],
+   "note": "A woman says estoy perdida."
+  },
+  {
+   "id": "es-p-0032",
+   "pos": "phrase",
+   "target": "¿Hay un baño aquí?",
+   "en": [
+    "Is there a restroom here?"
+   ]
+  },
+  {
+   "id": "es-p-0033",
+   "pos": "phrase",
+   "target": "un momento, por favor",
+   "en": [
+    "one moment, please"
+   ]
+  },
+  {
+   "id": "es-p-0034",
+   "pos": "phrase",
+   "target": "¡Buen viaje!",
+   "en": [
+    "Have a good trip!"
+   ]
+  },
+  {
+   "id": "es-p-0035",
+   "pos": "phrase",
+   "target": "para llevar",
+   "en": [
+    "to go",
+    "for takeout"
+   ]
+  },
+  {
+   "id": "es-p-0036",
+   "pos": "phrase",
+   "target": "¡Buen provecho!",
+   "en": [
+    "Enjoy your meal!"
+   ]
+  },
+  {
+   "id": "es-p-0037",
+   "pos": "phrase",
+   "target": "¡Salud!",
+   "en": [
+    "Cheers!"
+   ],
+   "note": "Also said after a sneeze."
+  },
+  {
+   "id": "es-p-0038",
+   "pos": "phrase",
+   "target": "eso es todo",
+   "en": [
+    "that's all"
+   ]
+  },
+  {
+   "id": "es-p-0039",
+   "pos": "phrase",
+   "target": "¿Cómo se escribe?",
+   "en": [
+    "How do you spell it?"
+   ]
+  },
+  {
+   "id": "es-p-0040",
+   "pos": "phrase",
+   "target": "Soy alérgico a las nueces",
+   "en": [
+    "I'm allergic to nuts"
+   ],
+   "note": "A woman says soy alérgica."
+  },
+  {
+   "id": "es-p-0041",
+   "pos": "phrase",
+   "target": "Me duele la cabeza",
+   "en": [
+    "My head hurts",
+    "I have a headache"
+   ]
+  },
+  {
+   "id": "es-n-0181",
+   "pos": "noun",
+   "target": "habitación",
+   "gender": "f",
+   "plural": "habitaciones",
+   "en": [
+    "hotel room",
+    "room"
+   ]
+  },
+  {
+   "id": "es-n-0182",
+   "pos": "noun",
+   "target": "pasaporte",
+   "gender": "m",
+   "plural": "pasaportes",
+   "en": [
+    "passport"
+   ]
+  },
+  {
+   "id": "es-n-0183",
+   "pos": "noun",
+   "target": "equipaje",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "luggage",
+    "baggage"
+   ]
+  },
+  {
+   "id": "es-n-0184",
+   "pos": "noun",
+   "target": "elevador",
+   "gender": "m",
+   "plural": "elevadores",
+   "en": [
+    "elevator"
+   ],
+   "note": "Also ascensor."
+  },
+  {
+   "id": "es-n-0185",
+   "pos": "noun",
+   "target": "llave del cuarto",
+   "gender": "f",
+   "plural": "llaves del cuarto",
+   "en": [
+    "room key"
+   ]
+  },
+  {
+   "id": "es-n-0186",
+   "pos": "noun",
+   "target": "toalla",
+   "gender": "f",
+   "plural": "toallas",
+   "en": [
+    "towel"
+   ]
+  },
+  {
+   "id": "es-n-0187",
+   "pos": "noun",
+   "target": "policía",
+   "gender": "f",
+   "plural": null,
+   "en": [
+    "police"
+   ]
+  },
+  {
+   "id": "es-n-0188",
+   "pos": "noun",
+   "target": "ambulancia",
+   "gender": "f",
+   "plural": "ambulancias",
+   "en": [
+    "ambulance"
+   ]
+  },
+  {
+   "id": "es-n-0189",
+   "pos": "noun",
+   "target": "emergencia",
+   "gender": "f",
+   "plural": "emergencias",
+   "en": [
+    "emergency"
+   ]
+  },
+  {
+   "id": "es-n-0190",
+   "pos": "noun",
+   "target": "dolor",
+   "gender": "m",
+   "plural": "dolores",
+   "en": [
+    "pain"
+   ]
+  },
+  {
+   "id": "es-n-0191",
+   "pos": "noun",
+   "target": "cabeza",
+   "gender": "f",
+   "plural": "cabezas",
+   "en": [
+    "head"
+   ]
+  },
+  {
+   "id": "es-n-0192",
+   "pos": "noun",
+   "target": "estómago",
+   "gender": "m",
+   "plural": "estómagos",
+   "en": [
+    "stomach"
+   ]
+  },
+  {
+   "id": "es-n-0193",
+   "pos": "noun",
+   "target": "pastilla",
+   "gender": "f",
+   "plural": "pastillas",
+   "en": [
+    "pill",
+    "tablet"
+   ]
+  },
+  {
+   "id": "es-n-0194",
+   "pos": "noun",
+   "target": "parada",
+   "gender": "f",
+   "plural": "paradas",
+   "en": [
+    "stop",
+    "bus stop"
+   ]
+  },
+  {
+   "id": "es-n-0195",
+   "pos": "noun",
+   "target": "cajero",
+   "gender": "m",
+   "plural": "cajeros",
+   "en": [
+    "ATM",
+    "cashier"
+   ]
+  },
+  {
+   "id": "es-n-0196",
+   "pos": "noun",
+   "target": "propina",
+   "gender": "f",
+   "plural": "propinas",
+   "en": [
+    "tip"
+   ]
+  },
+  {
+   "id": "es-a-0042",
+   "pos": "adjective",
+   "target": "libre",
+   "en": [
+    "free",
+    "available"
+   ]
+  },
+  {
+   "id": "es-a-0043",
+   "pos": "adjective",
+   "target": "ocupado",
+   "en": [
+    "busy",
+    "occupied"
+   ]
+  },
+  {
+   "id": "es-a-0044",
+   "pos": "adjective",
+   "target": "abierto",
+   "en": [
+    "open"
+   ]
+  },
+  {
+   "id": "es-a-0045",
+   "pos": "adjective",
+   "target": "cerrado",
+   "en": [
+    "closed"
+   ]
+  },
+  {
+   "id": "es-a-0046",
+   "pos": "adjective",
+   "target": "peligroso",
+   "en": [
+    "dangerous"
+   ]
+  },
+  {
+   "id": "es-v-0069",
+   "pos": "verb",
+   "target": "reservar",
+   "present": [
+    "reservo",
+    "reservas",
+    "reserva",
+    "reservamos",
+    "reservan"
+   ],
+   "participle": "reservado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to reserve",
+    "to book"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0078",
+   "target": "Quisiera una habitación para dos.",
+   "en": [
+    "I would like a room for two."
+   ],
+   "grammar": [
+    "es-g-cortesia"
+   ],
+   "uses": [
+    "es-w-0067",
+    "es-w-0007",
+    "es-n-0181",
+    "es-w-0082",
+    "es-w-0008"
+   ]
+  },
+  {
+   "id": "es-s-0079",
+   "target": "¿Hay wifi?",
+   "en": [
+    "Is there Wi-Fi?"
+   ],
+   "grammar": [
+    "es-g-cortesia"
+   ],
+   "uses": [
+    "es-w-0068"
+   ]
+  },
+  {
+   "id": "es-s-0080",
+   "target": "¿Dónde está la parada del autobús?",
+   "en": [
+    "Where is the bus stop?"
+   ],
+   "grammar": [
+    "es-g-cortesia"
+   ],
+   "uses": [
+    "es-w-0044",
+    "es-v-0026",
+    "es-n-0194",
+    "es-n-0114"
+   ]
+  },
+  {
+   "id": "es-s-0081",
+   "target": "Perdí mi pasaporte.",
+   "en": [
+    "I lost my passport."
+   ],
+   "grammar": [
+    "es-g-cortesia"
+   ],
+   "uses": [
+    "es-w-0055",
+    "es-n-0182"
+   ]
+  },
+  {
+   "id": "es-s-0082",
+   "target": "Necesito un médico.",
+   "en": [
+    "I need a doctor."
+   ],
+   "grammar": [
+    "es-g-cortesia"
+   ],
+   "uses": [
+    "es-v-0010",
+    "es-n-0033"
+   ]
+  },
+  {
+   "id": "es-s-0083",
+   "target": "¿A qué hora es el desayuno?",
+   "en": [
+    "What time is breakfast?"
+   ],
+   "grammar": [
+    "es-g-cortesia"
+   ],
+   "uses": [
+    "es-w-0064",
+    "es-w-0053",
+    "es-n-0107",
+    "es-n-0081",
+    "es-p-0022"
+   ]
+  },
+  {
+   "id": "es-s-0084",
+   "target": "El museo está cerrado hoy.",
+   "en": [
+    "The museum is closed today."
+   ],
+   "grammar": [
+    "es-g-cortesia"
+   ],
+   "uses": [
+    "es-n-0140",
+    "es-v-0026",
+    "es-v-0042",
+    "es-w-0041"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "Checking in to a hotel",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Buenas noches. ¿Tiene una reservación?",
+     "en": "Good evening. Do you have a reservation?"
+    },
+    {
+     "options": [
+      {
+       "target": "Sí, tengo una reservación. Me llamo Alex Miller.",
+       "en": "Yes, I have a reservation. My name is Alex Miller.",
+       "correct": true
+      },
+      {
+       "target": "Sí, soy una reservación.",
+       "en": "Yes, I am a reservation.",
+       "correct": false,
+       "feedback": "To have is tener: tengo una reservación."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Gracias. Su pasaporte, por favor.",
+     "en": "Thank you. Your passport, please."
+    },
+    {
+     "options": [
+      {
+       "target": "Aquí está. ¿A qué hora es el desayuno?",
+       "en": "Here it is. What time is breakfast?",
+       "correct": true
+      },
+      {
+       "target": "Aquí está. ¿A qué hora es la ambulancia?",
+       "en": "Here it is. What time is the ambulance?",
+       "correct": false,
+       "feedback": "Breakfast is el desayuno."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "De siete a diez. Es el cuarto treinta y dos.",
+     "en": "From seven to ten. It's room thirty-two."
+    },
+    {
+     "options": [
+      {
+       "target": "Gracias. ¿Hay un elevador?",
+       "en": "Thank you. Is there an elevator?",
+       "correct": true
+      },
+      {
+       "target": "Gracias. ¿Soy un elevador?",
+       "en": "Thank you. Am I an elevator?",
+       "correct": false,
+       "feedback": "Is there is hay."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Sí, a la derecha. ¡Buenas noches!",
+     "en": "Yes, on the right. Good night!"
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "In Mexico, 911 is the emergency number for police, ambulance and fire.",
+  "Stick to bottled or filtered water where locals do. Hotels usually provide it."
+ ]
+}

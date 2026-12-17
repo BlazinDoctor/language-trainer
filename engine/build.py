@@ -17,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from deckfiles import ID_RE, assign_ids, pack_to_deck, parse_deck
+from deckfiles import ID_RE, assign_ids, extra_lines, number_drills, pack_to_deck, parse_deck, read_pack
 
 ENGINE = Path(__file__).resolve().parent
 ROOT = ENGINE.parent
@@ -25,6 +25,7 @@ SRC, DIST = ENGINE / "src", ROOT / "dist"
 DECKS, PACKS = ROOT / "decks", ROOT / "packs"
 AUDIO = DIST / "audio"
 VOICE_LIB = ENGINE / "voice-maker"
+STANDALONE_BYTES = 15_000_000
 
 # Language code -> (prompt voice, answer voice). A deck can also name a voice
 # outright, like "# Answer voice: en-US-AriaNeural".
@@ -71,8 +72,9 @@ def load_all():
             write_json(ids_path, ids)
         found.append(entry)
     for path in sorted(PACKS.glob("*/pack.json")):
-        deck, issues = pack_to_deck(path.parent)
-        found.append({"deck": deck, "issues": issues})
+        pack, issues = read_pack(path.parent)
+        deck, issues = pack_to_deck(pack, issues)
+        found.append({"deck": deck, "issues": issues, "pack": pack})
 
     for entry in found:
         deck, clips = entry["deck"], {}
@@ -87,10 +89,15 @@ def load_all():
             spoken = item["say"] or item["answer"]
             item["clips"] = {"prompt": want(describe_clip(ask, 0, item["promptSay"] or item["prompt"])),
                              "answer": want(describe_clip(reply, 1, spoken))}
-            if deck.get("pack"):
+            if deck.get("pack") and "-s-" not in item["id"]:
                 item["clips"]["slow"] = want(describe_clip(reply, 1, spoken, "-25%"))
         groups = dict.fromkeys(i["group"] for i in deck["items"] if i["group"])
         deck["groupClips"] = {g: want(describe_clip(ask, 0, f"Section: {g}")) for g in groups}
+        if "pack" in entry:
+            pack = entry["pack"]
+            pack["drills"] = number_drills(pack)
+            lines = [*extra_lines(pack), *(d["say"] for d in pack["drills"])]
+            pack["sounds"] = {text: want(describe_clip(reply, 1, text)) for text in lines}
         entry["clips"] = clips
         entry["missing"] = [c for c in clips.values() if not clip_path(deck["id"], c).exists()]
     return found
@@ -122,7 +129,7 @@ def script_json(value):
 
 def build():
     """Bundle everything into dist/. Decks with errors are left out and reported."""
-    found, decks, sound = load_all(), [], {}
+    found, decks, packs, sound = load_all(), [], [], {}
     for entry in found:
         if has_errors(entry):
             continue
@@ -131,6 +138,9 @@ def build():
         items = [{**i, "clips": {k: v for k, v in i["clips"].items() if v not in missing}} for i in deck["items"]]
         decks.append({**deck, "items": items,
                       "groupClips": {k: v for k, v in deck["groupClips"].items() if v not in missing}})
+        if "pack" in entry:
+            pack = entry["pack"]
+            packs.append({**pack, "sounds": {k: v for k, v in pack["sounds"].items() if v not in missing}})
         write_json(AUDIO / deck["id"] / "index.json",
                    {i["id"]: {k: Path(v).stem for k, v in i["clips"].items()} for i in items})
         for made in entry["clips"].values():
@@ -140,15 +150,21 @@ def build():
 
     page = (SRC / "index.html").read_text("utf-8")
     page = page.replace("/*STYLES*/", (SRC / "styles.css").read_text("utf-8"))
-    for name in ("core", "player", "screens", "app"):
+    for name in ("core", "learn", "player", "screens", "course", "practice", "app"):
         page = page.replace(f"/*{name.upper()}*/", (SRC / f"{name}.js").read_text("utf-8"))
     worker = (SRC / "sw.js").read_text("utf-8")
-    version = hashlib.sha1((page + worker + script_json(decks)).encode()).hexdigest()[:10]
-    data = {"version": version, "built": time.strftime("%Y-%m-%d"), "decks": decks}
+    version = hashlib.sha1((page + worker + script_json([decks, packs])).encode()).hexdigest()[:10]
+    data = {"version": version, "built": time.strftime("%Y-%m-%d"), "decks": decks, "packs": packs}
 
     write_text(DIST / "index.html", page.replace("/*DATA*/null", script_json(data)))
-    # The same app with every clip inside it: one file that opens anywhere.
-    data["audio"] = {name: base64.b64encode(path.read_bytes()).decode() for name, path in sound.items()}
+    # The same app as one file that opens anywhere, with as many clips inside as
+    # fit. Anything left out is spoken by the browser's own voice.
+    data["audio"], room = {}, STANDALONE_BYTES
+    for name, path in sound.items():
+        room -= path.stat().st_size
+        if room < 0:
+            break
+        data["audio"][name] = base64.b64encode(path.read_bytes()).decode()
     write_text(DIST / "language-trainer.html", page.replace("/*DATA*/null", script_json(data)))
     write_text(DIST / "sw.js", worker.replace("VERSION", version))
     write_text(DIST / "manifest.webmanifest", (SRC / "manifest.webmanifest").read_text("utf-8"))

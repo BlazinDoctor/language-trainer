@@ -1,0 +1,838 @@
+{
+ "id": "de-u04",
+ "title": "Work and daily actions",
+ "level": "A1",
+ "goals": [
+  "Say what you do",
+  "Use regular verbs with every pronoun"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-present",
+   "title": "Regular verbs",
+   "body": "Take the -en off the verb and add an ending for who is doing it: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en. So wohnen gives ich wohne, du wohnst, er wohnt. If the stem ends in t or d, an extra e makes it easier to say: du arbeitest, er arbeitet. A few common verbs also change their vowel with du and er: fahren, du fährst, er fährt. German has only one present tense, so ich arbeite means both I work and I am working.",
+   "examples": [
+    {
+     "target": "Ich wohne in Hamburg.",
+     "en": "I live in Hamburg."
+    },
+    {
+     "target": "Er arbeitet heute.",
+     "en": "He is working today."
+    },
+    {
+     "target": "Du fährst gut.",
+     "en": "You drive well."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-v-0005",
+   "pos": "verb",
+   "target": "arbeiten",
+   "present": [
+    "arbeite",
+    "arbeitest",
+    "arbeitet",
+    "arbeiten",
+    "arbeitet",
+    "arbeiten"
+   ],
+   "participle": "gearbeitet",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to work"
+   ]
+  },
+  {
+   "id": "de-v-0006",
+   "pos": "verb",
+   "target": "wohnen",
+   "present": [
+    "wohne",
+    "wohnst",
+    "wohnt",
+    "wohnen",
+    "wohnt",
+    "wohnen"
+   ],
+   "participle": "gewohnt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to live",
+    "to reside"
+   ]
+  },
+  {
+   "id": "de-v-0007",
+   "pos": "verb",
+   "target": "machen",
+   "present": [
+    "mache",
+    "machst",
+    "macht",
+    "machen",
+    "macht",
+    "machen"
+   ],
+   "participle": "gemacht",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to do",
+    "to make"
+   ]
+  },
+  {
+   "id": "de-v-0008",
+   "pos": "verb",
+   "target": "lernen",
+   "present": [
+    "lerne",
+    "lernst",
+    "lernt",
+    "lernen",
+    "lernt",
+    "lernen"
+   ],
+   "participle": "gelernt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to learn",
+    "to study"
+   ]
+  },
+  {
+   "id": "de-v-0009",
+   "pos": "verb",
+   "target": "spielen",
+   "present": [
+    "spiele",
+    "spielst",
+    "spielt",
+    "spielen",
+    "spielt",
+    "spielen"
+   ],
+   "participle": "gespielt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to play"
+   ]
+  },
+  {
+   "id": "de-v-0010",
+   "pos": "verb",
+   "target": "hören",
+   "present": [
+    "höre",
+    "hörst",
+    "hört",
+    "hören",
+    "hört",
+    "hören"
+   ],
+   "participle": "gehört",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to hear",
+    "to listen"
+   ]
+  },
+  {
+   "id": "de-v-0011",
+   "pos": "verb",
+   "target": "sagen",
+   "present": [
+    "sage",
+    "sagst",
+    "sagt",
+    "sagen",
+    "sagt",
+    "sagen"
+   ],
+   "participle": "gesagt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to say"
+   ]
+  },
+  {
+   "id": "de-v-0012",
+   "pos": "verb",
+   "target": "fragen",
+   "present": [
+    "frage",
+    "fragst",
+    "fragt",
+    "fragen",
+    "fragt",
+    "fragen"
+   ],
+   "participle": "gefragt",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to ask"
+   ]
+  },
+  {
+   "id": "de-v-0013",
+   "pos": "verb",
+   "target": "brauchen",
+   "present": [
+    "brauche",
+    "brauchst",
+    "braucht",
+    "brauchen",
+    "braucht",
+    "brauchen"
+   ],
+   "participle": "gebraucht",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to need"
+   ]
+  },
+  {
+   "id": "de-v-0014",
+   "pos": "verb",
+   "target": "kaufen",
+   "present": [
+    "kaufe",
+    "kaufst",
+    "kauft",
+    "kaufen",
+    "kauft",
+    "kaufen"
+   ],
+   "participle": "gekauft",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to buy"
+   ]
+  },
+  {
+   "id": "de-v-0015",
+   "pos": "verb",
+   "target": "suchen",
+   "present": [
+    "suche",
+    "suchst",
+    "sucht",
+    "suchen",
+    "sucht",
+    "suchen"
+   ],
+   "participle": "gesucht",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to look for",
+    "to search"
+   ]
+  },
+  {
+   "id": "de-v-0016",
+   "pos": "verb",
+   "target": "warten",
+   "present": [
+    "warte",
+    "wartest",
+    "wartet",
+    "warten",
+    "wartet",
+    "warten"
+   ],
+   "participle": "gewartet",
+   "aux": "haben",
+   "separable": false,
+   "en": [
+    "to wait"
+   ]
+  },
+  {
+   "id": "de-v-0017",
+   "pos": "verb",
+   "target": "fahren",
+   "present": [
+    "fahre",
+    "fährst",
+    "fährt",
+    "fahren",
+    "fahrt",
+    "fahren"
+   ],
+   "participle": "gefahren",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to drive",
+    "to go by vehicle"
+   ]
+  },
+  {
+   "id": "de-v-0018",
+   "pos": "verb",
+   "target": "sprechen",
+   "present": [
+    "spreche",
+    "sprichst",
+    "spricht",
+    "sprechen",
+    "sprecht",
+    "sprechen"
+   ],
+   "participle": "gesprochen",
+   "aux": "haben",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to speak",
+    "to talk"
+   ]
+  },
+  {
+   "id": "de-n-0033",
+   "pos": "noun",
+   "target": "Arbeit",
+   "gender": "f",
+   "plural": "Arbeiten",
+   "en": [
+    "work"
+   ]
+  },
+  {
+   "id": "de-n-0034",
+   "pos": "noun",
+   "target": "Beruf",
+   "gender": "m",
+   "plural": "Berufe",
+   "en": [
+    "profession",
+    "occupation"
+   ]
+  },
+  {
+   "id": "de-n-0035",
+   "pos": "noun",
+   "target": "Firma",
+   "gender": "f",
+   "plural": "Firmen",
+   "en": [
+    "company"
+   ]
+  },
+  {
+   "id": "de-n-0036",
+   "pos": "noun",
+   "target": "Chef",
+   "gender": "m",
+   "plural": "Chefs",
+   "en": [
+    "boss"
+   ],
+   "note": "A woman is die Chefin."
+  },
+  {
+   "id": "de-n-0037",
+   "pos": "noun",
+   "target": "Kollege",
+   "gender": "m",
+   "plural": "Kollegen",
+   "en": [
+    "coworker",
+    "colleague"
+   ],
+   "note": "A woman is die Kollegin."
+  },
+  {
+   "id": "de-n-0038",
+   "pos": "noun",
+   "target": "Fahrer",
+   "gender": "m",
+   "plural": "Fahrer",
+   "en": [
+    "driver"
+   ],
+   "note": "A woman is die Fahrerin."
+  },
+  {
+   "id": "de-n-0039",
+   "pos": "noun",
+   "target": "Lehrer",
+   "gender": "m",
+   "plural": "Lehrer",
+   "en": [
+    "teacher"
+   ],
+   "note": "A woman is die Lehrerin."
+  },
+  {
+   "id": "de-n-0040",
+   "pos": "noun",
+   "target": "Arzt",
+   "gender": "m",
+   "plural": "Ärzte",
+   "en": [
+    "doctor"
+   ],
+   "note": "A woman is die Ärztin."
+  },
+  {
+   "id": "de-n-0041",
+   "pos": "noun",
+   "target": "Kunde",
+   "gender": "m",
+   "plural": "Kunden",
+   "en": [
+    "customer"
+   ]
+  },
+  {
+   "id": "de-n-0042",
+   "pos": "noun",
+   "target": "Pause",
+   "gender": "f",
+   "plural": "Pausen",
+   "en": [
+    "break"
+   ]
+  },
+  {
+   "id": "de-n-0043",
+   "pos": "noun",
+   "target": "Büro",
+   "gender": "n",
+   "plural": "Büros",
+   "en": [
+    "office"
+   ]
+  },
+  {
+   "id": "de-n-0044",
+   "pos": "noun",
+   "target": "Geld",
+   "gender": "n",
+   "plural": null,
+   "en": [
+    "money"
+   ]
+  },
+  {
+   "id": "de-w-0050",
+   "pos": "word",
+   "target": "viel",
+   "en": [
+    "a lot",
+    "much"
+   ]
+  },
+  {
+   "id": "de-w-0051",
+   "pos": "word",
+   "target": "wenig",
+   "en": [
+    "little",
+    "not much"
+   ]
+  },
+  {
+   "id": "de-w-0052",
+   "pos": "word",
+   "target": "immer",
+   "en": [
+    "always"
+   ]
+  },
+  {
+   "id": "de-w-0053",
+   "pos": "word",
+   "target": "oft",
+   "en": [
+    "often"
+   ]
+  },
+  {
+   "id": "de-w-0054",
+   "pos": "word",
+   "target": "manchmal",
+   "en": [
+    "sometimes"
+   ]
+  },
+  {
+   "id": "de-w-0055",
+   "pos": "word",
+   "target": "jetzt",
+   "en": [
+    "now"
+   ]
+  },
+  {
+   "id": "de-w-0056",
+   "pos": "word",
+   "target": "auch",
+   "en": [
+    "also",
+    "too"
+   ]
+  },
+  {
+   "id": "de-w-0057",
+   "pos": "word",
+   "target": "und",
+   "en": [
+    "and"
+   ]
+  },
+  {
+   "id": "de-w-0058",
+   "pos": "word",
+   "target": "aber",
+   "en": [
+    "but"
+   ]
+  },
+  {
+   "id": "de-w-0059",
+   "pos": "word",
+   "target": "was",
+   "en": [
+    "what"
+   ]
+  },
+  {
+   "id": "de-w-0060",
+   "pos": "word",
+   "target": "in",
+   "en": [
+    "in"
+   ]
+  },
+  {
+   "id": "de-w-0061",
+   "pos": "word",
+   "target": "nicht",
+   "en": [
+    "not"
+   ]
+  },
+  {
+   "id": "de-a-0008",
+   "pos": "adjective",
+   "target": "fertig",
+   "en": [
+    "finished",
+    "done",
+    "ready"
+   ]
+  },
+  {
+   "id": "de-a-0009",
+   "pos": "adjective",
+   "target": "langsam",
+   "en": [
+    "slow"
+   ]
+  },
+  {
+   "id": "de-a-0010",
+   "pos": "adjective",
+   "target": "schnell",
+   "en": [
+    "fast",
+    "quick"
+   ]
+  },
+  {
+   "id": "de-w-0134",
+   "pos": "word",
+   "target": "er",
+   "en": [
+    "he"
+   ]
+  },
+  {
+   "id": "de-w-0135",
+   "pos": "word",
+   "target": "sie",
+   "en": [
+    "she",
+    "they"
+   ],
+   "note": "Also means they, with a different verb ending: sie wohnen."
+  },
+  {
+   "id": "de-w-0136",
+   "pos": "word",
+   "target": "es",
+   "en": [
+    "it"
+   ]
+  },
+  {
+   "id": "de-w-0137",
+   "pos": "word",
+   "target": "wir",
+   "en": [
+    "we"
+   ]
+  },
+  {
+   "id": "de-w-0138",
+   "pos": "word",
+   "target": "ihr",
+   "en": [
+    "you all",
+    "you"
+   ],
+   "note": "More than one friend. Ihr can also mean her."
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0024",
+   "target": "Ich arbeite heute.",
+   "en": [
+    "I am working today.",
+    "I work today."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0005",
+    "de-w-0046"
+   ]
+  },
+  {
+   "id": "de-s-0025",
+   "target": "Was machst du jetzt?",
+   "en": [
+    "What are you doing now?"
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-w-0059",
+    "de-v-0007",
+    "de-w-0130",
+    "de-w-0055"
+   ]
+  },
+  {
+   "id": "de-s-0026",
+   "target": "Er wohnt in Berlin.",
+   "en": [
+    "He lives in Berlin."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-w-0134",
+    "de-v-0006",
+    "de-w-0060"
+   ]
+  },
+  {
+   "id": "de-s-0027",
+   "target": "Der Fahrer wartet.",
+   "en": [
+    "The driver is waiting."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-n-0038",
+    "de-v-0016"
+   ]
+  },
+  {
+   "id": "de-s-0028",
+   "target": "Wir lernen viel.",
+   "en": [
+    "We learn a lot."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-w-0137",
+    "de-v-0008",
+    "de-w-0050"
+   ]
+  },
+  {
+   "id": "de-s-0029",
+   "target": "Ich arbeite viel, aber nicht immer.",
+   "en": [
+    "I work a lot, but not always."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-w-0129",
+    "de-v-0005",
+    "de-w-0050",
+    "de-w-0058",
+    "de-w-0061",
+    "de-w-0052"
+   ]
+  },
+  {
+   "id": "de-s-0030",
+   "target": "Der Lastwagen fährt langsam.",
+   "en": [
+    "The truck drives slowly."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-n-0007",
+    "de-v-0017",
+    "de-a-0009"
+   ]
+  },
+  {
+   "id": "de-s-0031",
+   "target": "Sprichst du oft Englisch?",
+   "en": [
+    "Do you often speak English?"
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-v-0018",
+    "de-w-0130",
+    "de-w-0053"
+   ]
+  },
+  {
+   "id": "de-s-0032",
+   "target": "Die Arbeit ist fertig.",
+   "en": [
+    "The work is finished."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-n-0033",
+    "de-v-0001",
+    "de-a-0008"
+   ]
+  },
+  {
+   "id": "de-s-0033",
+   "target": "Der Chef ist nicht hier.",
+   "en": [
+    "The boss is not here."
+   ],
+   "grammar": [
+    "de-g-present"
+   ],
+   "uses": [
+    "de-n-0036",
+    "de-v-0001",
+    "de-w-0061",
+    "de-w-0008"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "New at work",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "Hallo! Arbeitest du hier?",
+     "en": "Hi! Do you work here?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ja, ich arbeite hier.",
+       "en": "Yes, I work here.",
+       "correct": true
+      },
+      {
+       "target": "Ja, du arbeitest hier.",
+       "en": "Yes, you work here.",
+       "correct": false,
+       "feedback": "You are talking about yourself, so say ich arbeite."
+      },
+      {
+       "target": "Ja, ich wohne hier.",
+       "en": "Yes, I live here.",
+       "correct": false,
+       "feedback": "Wohnen is to live somewhere. Arbeiten is to work."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Was machst du?",
+     "en": "What do you do?"
+    },
+    {
+     "options": [
+      {
+       "target": "Ich bin Fahrer.",
+       "en": "I am a driver.",
+       "correct": true
+      },
+      {
+       "target": "Ich fahre Fahrer.",
+       "en": "I drive driver.",
+       "correct": false,
+       "feedback": "For a job, say ich bin and then the job, with no word for a."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "Schön! Wo ist der Chef?",
+     "en": "Nice! Where is the boss?"
+    },
+    {
+     "options": [
+      {
+       "target": "Der Chef ist im Büro.",
+       "en": "The boss is in the office.",
+       "correct": true
+      },
+      {
+       "target": "Das Büro ist der Chef.",
+       "en": "The office is the boss.",
+       "correct": false,
+       "feedback": "The words are mixed up. The boss is in the office."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Small talk often includes \"Was machst du beruflich?\", what do you do for work.",
+  "Feierabend is the moment work ends for the day. People wish each other \"Schönen Feierabend!\""
+ ]
+}

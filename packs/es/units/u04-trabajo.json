@@ -1,0 +1,706 @@
+{
+ "id": "es-u04",
+ "title": "Work and daily actions",
+ "level": "A1",
+ "goals": [
+  "Say what you do",
+  "Use regular verbs"
+ ],
+ "grammar": [
+  {
+   "id": "es-g-presente",
+   "title": "Regular verbs",
+   "body": "Spanish verbs end in -ar, -er or -ir. Take the ending off and add a new one for who is doing it. For -ar verbs like hablar: hablo, hablas, habla, hablamos, hablan. For -er verbs like comer: como, comes, come, comemos, comen. For -ir verbs like vivir: vivo, vives, vive, vivimos, viven. The present tense covers both I work and I am working. To make it negative, put no before the verb: No trabajo hoy.",
+   "examples": [
+    {
+     "target": "Trabajo mucho.",
+     "en": "I work a lot."
+    },
+    {
+     "target": "¿Vives aquí?",
+     "en": "Do you live here?"
+    },
+    {
+     "target": "No hablo alemán.",
+     "en": "I don't speak German."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "es-v-0003",
+   "pos": "verb",
+   "target": "trabajar",
+   "present": [
+    "trabajo",
+    "trabajas",
+    "trabaja",
+    "trabajamos",
+    "trabajan"
+   ],
+   "participle": "trabajado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to work"
+   ]
+  },
+  {
+   "id": "es-v-0004",
+   "pos": "verb",
+   "target": "hablar",
+   "present": [
+    "hablo",
+    "hablas",
+    "habla",
+    "hablamos",
+    "hablan"
+   ],
+   "participle": "hablado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to speak",
+    "to talk"
+   ]
+  },
+  {
+   "id": "es-v-0005",
+   "pos": "verb",
+   "target": "vivir",
+   "present": [
+    "vivo",
+    "vives",
+    "vive",
+    "vivimos",
+    "viven"
+   ],
+   "participle": "vivido",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to live"
+   ]
+  },
+  {
+   "id": "es-v-0006",
+   "pos": "verb",
+   "target": "aprender",
+   "present": [
+    "aprendo",
+    "aprendes",
+    "aprende",
+    "aprendemos",
+    "aprenden"
+   ],
+   "participle": "aprendido",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to learn"
+   ]
+  },
+  {
+   "id": "es-v-0007",
+   "pos": "verb",
+   "target": "estudiar",
+   "present": [
+    "estudio",
+    "estudias",
+    "estudia",
+    "estudiamos",
+    "estudian"
+   ],
+   "participle": "estudiado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to study"
+   ]
+  },
+  {
+   "id": "es-v-0008",
+   "pos": "verb",
+   "target": "escuchar",
+   "present": [
+    "escucho",
+    "escuchas",
+    "escucha",
+    "escuchamos",
+    "escuchan"
+   ],
+   "participle": "escuchado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to listen"
+   ]
+  },
+  {
+   "id": "es-v-0009",
+   "pos": "verb",
+   "target": "preguntar",
+   "present": [
+    "pregunto",
+    "preguntas",
+    "pregunta",
+    "preguntamos",
+    "preguntan"
+   ],
+   "participle": "preguntado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to ask"
+   ]
+  },
+  {
+   "id": "es-v-0010",
+   "pos": "verb",
+   "target": "necesitar",
+   "present": [
+    "necesito",
+    "necesitas",
+    "necesita",
+    "necesitamos",
+    "necesitan"
+   ],
+   "participle": "necesitado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to need"
+   ]
+  },
+  {
+   "id": "es-v-0011",
+   "pos": "verb",
+   "target": "comprar",
+   "present": [
+    "compro",
+    "compras",
+    "compra",
+    "compramos",
+    "compran"
+   ],
+   "participle": "comprado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to buy"
+   ]
+  },
+  {
+   "id": "es-v-0012",
+   "pos": "verb",
+   "target": "buscar",
+   "present": [
+    "busco",
+    "buscas",
+    "busca",
+    "buscamos",
+    "buscan"
+   ],
+   "participle": "buscado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to look for",
+    "to search"
+   ]
+  },
+  {
+   "id": "es-v-0013",
+   "pos": "verb",
+   "target": "esperar",
+   "present": [
+    "espero",
+    "esperas",
+    "espera",
+    "esperamos",
+    "esperan"
+   ],
+   "participle": "esperado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to wait",
+    "to hope"
+   ]
+  },
+  {
+   "id": "es-v-0014",
+   "pos": "verb",
+   "target": "manejar",
+   "present": [
+    "manejo",
+    "manejas",
+    "maneja",
+    "manejamos",
+    "manejan"
+   ],
+   "participle": "manejado",
+   "aux": "haber",
+   "separable": false,
+   "en": [
+    "to drive"
+   ],
+   "note": "In Spain it is conducir."
+  },
+  {
+   "id": "es-v-0015",
+   "pos": "verb",
+   "target": "hacer",
+   "present": [
+    "hago",
+    "haces",
+    "hace",
+    "hacemos",
+    "hacen"
+   ],
+   "participle": "hecho",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to do",
+    "to make"
+   ]
+  },
+  {
+   "id": "es-v-0016",
+   "pos": "verb",
+   "target": "decir",
+   "present": [
+    "digo",
+    "dices",
+    "dice",
+    "decimos",
+    "dicen"
+   ],
+   "participle": "dicho",
+   "aux": "haber",
+   "separable": false,
+   "irregular": true,
+   "en": [
+    "to say",
+    "to tell"
+   ]
+  },
+  {
+   "id": "es-n-0027",
+   "pos": "noun",
+   "target": "trabajo",
+   "gender": "m",
+   "plural": "trabajos",
+   "en": [
+    "job",
+    "work"
+   ]
+  },
+  {
+   "id": "es-n-0028",
+   "pos": "noun",
+   "target": "oficina",
+   "gender": "f",
+   "plural": "oficinas",
+   "en": [
+    "office"
+   ]
+  },
+  {
+   "id": "es-n-0029",
+   "pos": "noun",
+   "target": "jefe",
+   "gender": "m",
+   "plural": "jefes",
+   "en": [
+    "boss"
+   ],
+   "note": "A woman is la jefa."
+  },
+  {
+   "id": "es-n-0030",
+   "pos": "noun",
+   "target": "compañero",
+   "gender": "m",
+   "plural": "compañeros",
+   "en": [
+    "coworker",
+    "companion"
+   ]
+  },
+  {
+   "id": "es-n-0031",
+   "pos": "noun",
+   "target": "cliente",
+   "gender": "m",
+   "plural": "clientes",
+   "en": [
+    "customer",
+    "client"
+   ]
+  },
+  {
+   "id": "es-n-0032",
+   "pos": "noun",
+   "target": "maestro",
+   "gender": "m",
+   "plural": "maestros",
+   "en": [
+    "teacher"
+   ],
+   "note": "A woman is la maestra."
+  },
+  {
+   "id": "es-n-0033",
+   "pos": "noun",
+   "target": "médico",
+   "gender": "m",
+   "plural": "médicos",
+   "en": [
+    "doctor"
+   ],
+   "note": "A woman is la médica."
+  },
+  {
+   "id": "es-n-0034",
+   "pos": "noun",
+   "target": "descanso",
+   "gender": "m",
+   "plural": "descansos",
+   "en": [
+    "break",
+    "rest"
+   ]
+  },
+  {
+   "id": "es-n-0035",
+   "pos": "noun",
+   "target": "dinero",
+   "gender": "m",
+   "plural": null,
+   "en": [
+    "money"
+   ]
+  },
+  {
+   "id": "es-n-0036",
+   "pos": "noun",
+   "target": "empresa",
+   "gender": "f",
+   "plural": "empresas",
+   "en": [
+    "company"
+   ]
+  },
+  {
+   "id": "es-w-0046",
+   "pos": "word",
+   "target": "mucho",
+   "en": [
+    "a lot",
+    "much"
+   ]
+  },
+  {
+   "id": "es-w-0047",
+   "pos": "word",
+   "target": "poco",
+   "en": [
+    "little",
+    "not much"
+   ]
+  },
+  {
+   "id": "es-w-0048",
+   "pos": "word",
+   "target": "siempre",
+   "en": [
+    "always"
+   ]
+  },
+  {
+   "id": "es-w-0049",
+   "pos": "word",
+   "target": "a veces",
+   "en": [
+    "sometimes"
+   ]
+  },
+  {
+   "id": "es-w-0050",
+   "pos": "word",
+   "target": "ahora",
+   "en": [
+    "now"
+   ]
+  },
+  {
+   "id": "es-w-0051",
+   "pos": "word",
+   "target": "también",
+   "en": [
+    "also",
+    "too"
+   ]
+  },
+  {
+   "id": "es-w-0052",
+   "pos": "word",
+   "target": "pero",
+   "en": [
+    "but"
+   ]
+  },
+  {
+   "id": "es-w-0053",
+   "pos": "word",
+   "target": "qué",
+   "en": [
+    "what"
+   ]
+  },
+  {
+   "id": "es-w-0054",
+   "pos": "word",
+   "target": "en",
+   "en": [
+    "in",
+    "on",
+    "at"
+   ]
+  },
+  {
+   "id": "es-a-0007",
+   "pos": "adjective",
+   "target": "listo",
+   "en": [
+    "ready"
+   ]
+  },
+  {
+   "id": "es-a-0008",
+   "pos": "adjective",
+   "target": "rápido",
+   "en": [
+    "fast",
+    "quick"
+   ]
+  },
+  {
+   "id": "es-a-0009",
+   "pos": "adjective",
+   "target": "lento",
+   "en": [
+    "slow"
+   ]
+  },
+  {
+   "id": "es-w-0116",
+   "pos": "word",
+   "target": "él",
+   "en": [
+    "he"
+   ]
+  },
+  {
+   "id": "es-w-0117",
+   "pos": "word",
+   "target": "ella",
+   "en": [
+    "she"
+   ]
+  },
+  {
+   "id": "es-w-0118",
+   "pos": "word",
+   "target": "nosotros",
+   "en": [
+    "we"
+   ],
+   "note": "A group of only women says nosotras."
+  },
+  {
+   "id": "es-w-0119",
+   "pos": "word",
+   "target": "ellos",
+   "en": [
+    "they"
+   ],
+   "note": "A group of only women is ellas."
+  },
+  {
+   "id": "es-w-0120",
+   "pos": "word",
+   "target": "ustedes",
+   "en": [
+    "you all",
+    "you"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "es-s-0016",
+   "target": "Trabajo en una oficina.",
+   "en": [
+    "I work in an office."
+   ],
+   "grammar": [
+    "es-g-presente"
+   ],
+   "uses": [
+    "es-v-0003",
+    "es-w-0054",
+    "es-w-0007",
+    "es-n-0028"
+   ]
+  },
+  {
+   "id": "es-s-0017",
+   "target": "¿Qué haces ahora?",
+   "en": [
+    "What are you doing now?"
+   ],
+   "grammar": [
+    "es-g-presente"
+   ],
+   "uses": [
+    "es-w-0053",
+    "es-v-0015",
+    "es-w-0050"
+   ]
+  },
+  {
+   "id": "es-s-0018",
+   "target": "Mi jefe habla español.",
+   "en": [
+    "My boss speaks Spanish."
+   ],
+   "grammar": [
+    "es-g-presente"
+   ],
+   "uses": [
+    "es-n-0029",
+    "es-v-0004"
+   ]
+  },
+  {
+   "id": "es-s-0019",
+   "target": "Vivimos en la ciudad.",
+   "en": [
+    "We live in the city."
+   ],
+   "grammar": [
+    "es-g-presente"
+   ],
+   "uses": [
+    "es-v-0005",
+    "es-w-0054",
+    "es-n-0021"
+   ]
+  },
+  {
+   "id": "es-s-0020",
+   "target": "No trabajo el domingo.",
+   "en": [
+    "I don't work on Sunday."
+   ],
+   "grammar": [
+    "es-g-presente"
+   ],
+   "uses": [
+    "es-w-0002",
+    "es-v-0003",
+    "es-w-0040"
+   ]
+  },
+  {
+   "id": "es-s-0021",
+   "target": "El camión es muy lento.",
+   "en": [
+    "The truck is very slow."
+   ],
+   "grammar": [
+    "es-g-presente"
+   ],
+   "uses": [
+    "es-n-0007",
+    "es-w-0045",
+    "es-a-0009"
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "title": "New at work",
+   "lines": [
+    {
+     "speaker": "them",
+     "target": "¡Hola! ¿Trabajas aquí?",
+     "en": "Hi! Do you work here?"
+    },
+    {
+     "options": [
+      {
+       "target": "Sí, trabajo aquí.",
+       "en": "Yes, I work here.",
+       "correct": true
+      },
+      {
+       "target": "Sí, trabajas aquí.",
+       "en": "Yes, you work here.",
+       "correct": false,
+       "feedback": "For yourself the ending is -o: trabajo."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¿Qué haces?",
+     "en": "What do you do?"
+    },
+    {
+     "options": [
+      {
+       "target": "Manejo un camión.",
+       "en": "I drive a truck.",
+       "correct": true
+      },
+      {
+       "target": "Soy un camión.",
+       "en": "I am a truck.",
+       "correct": false,
+       "feedback": "Soy means I am. To drive is manejar."
+      }
+     ]
+    },
+    {
+     "speaker": "them",
+     "target": "¡Muy bien! ¿Dónde está el jefe?",
+     "en": "Great! Where is the boss?"
+    },
+    {
+     "options": [
+      {
+       "target": "El jefe está en la oficina.",
+       "en": "The boss is in the office.",
+       "correct": true
+      },
+      {
+       "target": "La oficina está en el jefe.",
+       "en": "The office is in the boss.",
+       "correct": false,
+       "feedback": "The words are the wrong way around."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "culture": [
+  "Lunch is the big meal of the day in much of Latin America, often between 1 and 3 in the afternoon."
+ ]
+}

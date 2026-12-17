@@ -19,7 +19,8 @@
     play: 'M7 4.5v15l12-7.5z', pause: 'M8 5v14M16 5v14', next: 'M5 5v14l10-7zM19 5v14', replay: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5',
     stop: 'M6 6h12v12H6z', back: 'M15 5l-7 7 7 7', go: 'M9 5l7 7-7 7', decks: 'M4 8h16v12H4zM6.5 4h11', add: 'M12 5v14M5 12h14',
     settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', computer: 'M3 5h18v11H3zM8 20h8', sound: 'M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
-    flag: 'M6 21V4h11l-2.5 4L17 12H6',
+    flag: 'M6 21V4h11l-2.5 4L17 12H6', learn: 'M2.5 9L12 4.5 21.5 9 12 13.5zM6.5 11v5c3 2.4 8 2.4 11 0v-5', browse: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20.5 20.5',
+    stats: 'M5 20v-7M12 20V5M19 20v-10', listen: 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3z',
   };
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -52,6 +53,18 @@
           h('div', { class: 'row' }, h('button', { value: 'yes', class: danger ? 'danger' : 'primary' }, yes), h('button', { value: 'no', autofocus: true }, 'Cancel'))));
       document.body.append(box);
       box.showModal();
+    });
+  }
+  // Like ask, with a box to type in. Gives back the text, or nothing if cancelled.
+  function askText(question, detail, yes, short) {
+    const field = h(short ? 'input' : 'textarea', { type: short ? 'text' : null, maxlength: short ? '30' : '500', 'aria-label': question, style: short ? null : 'min-height:6rem;font:inherit' });
+    return new Promise(done => {
+      const box = h('dialog', { onclose: () => { box.remove(); done(box.returnValue === 'yes' ? field.value.trim() : ''); } },
+        h('form', { class: 'stack', onsubmit: e => { e.preventDefault(); if (field.value.trim()) box.close('yes'); else field.focus(); } }, h('h2', { style: 'margin-top:0' }, question), h('p', { class: 'quiet' }, detail), field,
+          h('div', { class: 'row' }, h('button', { class: 'primary' }, yes), h('button', { type: 'button', onclick: () => box.close('') }, 'Cancel'))));
+      document.body.append(box);
+      box.showModal();
+      field.focus();
     });
   }
   async function copy(text, message) {
@@ -107,6 +120,14 @@
   }
   const tallyLine = t => [`${t.heard} of ${t.total} heard`, t.hard ? h('span', { class: 'hard-text' }, ` · ${t.hard} hard`) : ''];
 
+  // Browsers can clear a site's storage, so nudge after a week without a backup.
+  function backupLine() {
+    const { data } = store, starts = [...Object.values(data.progress).flatMap(p => p.sessions.map(s => s.at)), ...LT.course.all.map(p => store.course(p.id).started).filter(Boolean)];
+    if (!starts.length || Date.now() - (data.lastExport || Math.min(...starts)) < 7 * 86400000) return null;
+    return h('p', { class: 'small', style: 'margin-top:1rem' },
+      h('span', { class: 'quiet' }, data.lastExport ? 'Your last backup is over a week old. ' : 'Your progress has never been backed up. '), h('a', { href: '#/settings' }, 'Back up'));
+  }
+
   function startLesson(deck, choice) {
     const groups = choice.groups && choice.groups.filter(g => deck.items.some(i => groupName(i.group) === g));
     const items = groups && groups.length ? deck.items.filter(i => groups.includes(groupName(i.group))) : deck.items;
@@ -126,7 +147,7 @@
       h('h1', {}, 'Language Trainer'),
       h('p', {}, 'Pick a size that is comfortable to read. You can change it later in Settings.'),
       sizePicker(),
-      h('div', { class: 'note' }, h('p', { style: 'font-size:1.3rem' }, 'How do you say: the table?'), h('p', { class: 'quiet' }, 'It asks, you answer out loud, then you hear the answer. No taps needed once it starts.')),
+      h('div', { class: 'note' }, h('p', { style: 'font-size:1.3rem' }, 'How do you say: the table?'), h('p', { class: 'quiet' }, 'This is how big questions will look.')),
       h('button', { class: 'primary wide', onclick: () => { store.data.welcomed = true; store.save(); done(); } }, 'Continue'));
   }
 
@@ -136,8 +157,6 @@
 
   function decks({ decks: all }) {
     const last = all.find(d => d.id === store.data.lastDeck), choice = last && store.progress(last.id).last;
-    const sessions = Object.values(store.data.progress).flatMap(p => p.sessions);
-    const since = store.data.lastExport || Math.min(...sessions.map(s => s.at));
     const row = deck => h('a', { class: 'item', href: `#/deck/${deck.id}` },
       h('span', { class: 'grow' }, h('b', {}, deck.title),
         h('span', { class: 'small quiet' }, tallyLine(tally(deck))),
@@ -145,20 +164,20 @@
       icon('go'));
     const section = (title, list) => list.length ? [h('h2', {}, title), h('div', { class: 'list' }, list.map(row))] : null;
     return h('div', {},
-      h('h1', {}, 'Decks'),
+      h('div', { class: 'row' }, h('h1', { class: 'grow' }, 'Listen'), h('a', { class: 'button', href: '#/edit/new' }, icon('add'), 'Add a deck')),
+      h('p', { class: 'quiet' }, 'Hands-free lessons. It asks, you answer out loud, then you hear the answer.'),
       choice && h('div', { class: 'resume' },
         h('p', {}, h('b', {}, last.title), h('br'), h('span', { class: 'quiet' }, `${MODES[choice.mode][0]}, ${lengthText(choice.minutes)}${choice.groups ? `, ${choice.groups.length === 1 ? choice.groups[0] : plural(choice.groups.length, 'group')}` : ''}`)),
         h('button', { class: 'primary wide', onclick: () => startLesson(last, choice) }, icon('play'), 'Start again')),
-      section('Topics', all.filter(d => !d.pack)),
       section('Languages', all.filter(d => d.pack)),
+      section('Topics', all.filter(d => !d.pack)),
       h('p', { id: 'offline-line', class: 'small quiet', style: 'margin-top:1rem' }, offlineLine()),
-      sessions.length > 0 && Date.now() - since > 7 * 86400000 && h('p', { class: 'small', style: 'margin-top:1rem' },
-        h('span', { class: 'quiet' }, store.data.lastExport ? 'Your last backup is over a week old. ' : 'Your progress has never been backed up. '), h('a', { href: '#/settings' }, 'Back up')));
+      backupLine());
   }
 
   function deckScreen({ decks: all, refresh, reloadDecks }, id) {
     const deck = all.find(d => d.id === id);
-    if (!deck) return h('div', {}, backLink('#/', 'Decks'), h('h1', {}, 'Deck not found'), h('p', { class: 'quiet' }, 'It may have been removed.'));
+    if (!deck) return h('div', {}, backLink('#/listen', 'Listen'), h('h1', {}, 'Deck not found'), h('p', { class: 'quiet' }, 'It may have been removed.'));
     const progress = store.progress(deck.id), groups = groupsOf(deck).map(groupName), all_ = tally(deck);
     const choice = { mode: all_.heard ? 'recall' : 'learn', minutes: 10, repeat: !!deck.pack, groups: null, ...(progress.last || {}) };
     let picked = new Set(choice.groups ? choice.groups.filter(g => groups.includes(g)) : groups);
@@ -223,13 +242,13 @@
         if (fromPc) await api('remove', { id: deck.id });
         else { store.data.imported = store.data.imported.filter(d => d.id !== deck.id); delete store.data.progress[deck.id]; store.save(); }
       } catch (error) { return toast(error.message); }
-      location.hash = '#/';
+      location.hash = '#/listen';
       if (fromPc) location.reload(); else reloadDecks();
     };
 
     draw(); drawModes();
     return h('div', {},
-      backLink('#/', 'Decks'),
+      backLink('#/listen', 'Listen'),
       h('h1', {}, deck.title),
       h('p', { class: 'quiet' }, tallyLine(all_)),
       hasClips(deck) ? null : h('div', { class: 'note' }, h('p', { class: 'small' }, studio && deck.source === 'built-in'
@@ -325,7 +344,7 @@
     }
     check();
     return h('div', { class: 'stack' },
-      isNew ? null : backLink(`#/deck/${id}`, deck ? deck.title : 'Deck'),
+      isNew ? backLink('#/listen', 'Listen') : backLink(`#/deck/${id}`, deck ? deck.title : 'Deck'),
       h('h1', {}, isNew ? 'Add a deck' : 'Edit deck'),
       isNew && h('div', { class: 'list' },
         h('div', { class: 'item' }, h('span', { class: 'grow' }, h('b', {}, 'Make one with Claude'), h('span', { class: 'small quiet' }, 'Copies instructions. Paste them into Claude, add your notes, then paste the deck it writes below.')),
@@ -349,7 +368,7 @@
   // ------------------------------------------------------------------ lesson
   function play({ go }) {
     const { lesson } = player;
-    if (!player.active && !player.finished) return h('div', {}, h('h1', {}, 'Nothing is playing'), h('p', { class: 'quiet' }, 'Pick a deck to start a lesson.'), h('a', { class: 'button', href: '#/' }, 'Decks'));
+    if (!player.active && !player.finished) return h('div', {}, h('h1', {}, 'Nothing is playing'), h('p', { class: 'quiet' }, 'Pick a deck to start a lesson.'), h('a', { class: 'button', href: '#/listen' }, 'Listen'));
     if (player.finished) return summary({ go });
     const fill = () => h('i'), bar = fill(), waitBar = fill();
     const time = h('span', { class: 'clock' }), group = h('p', { class: 'quiet small', style: 'margin:0' }), question = h('div', { class: 'ask' });
@@ -416,11 +435,15 @@
   }
 
   // ---------------------------------------------------------------- settings
-  const applySize = () => { document.documentElement.dataset.size = store.data.settings.uiSize; };
+  function applySize() {
+    const { uiSize, calm } = store.data.settings;
+    Object.assign(document.documentElement.dataset, { size: uiSize, calm: String(calm) });
+  }
   const sizePicker = () => choices([['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']], store.data.settings.uiSize,
     v => { store.data.settings.uiSize = v; store.save(); applySize(); }, 'Text and button size');
 
-  function settings({ decks: all, refresh, reloadDecks, install }) {
+  function settings(app) {
+    const { decks: all, refresh, reloadDecks, install } = app;
     const { data } = store, set = key => value => { data.settings[key] = value; store.save(); };
     const languages = [...new Set(all.flatMap(d => [d.voices.prompt, d.voices.answer].map(LT.langKey)))];
     const voiceBox = h('div', { class: 'stack' });
@@ -439,19 +462,21 @@
     const days = data.lastExport ? Math.floor((Date.now() - data.lastExport) / 86400000) : null;
     return h('div', {}, h('h1', {}, 'Settings'),
       h('h2', {}, 'Size'), sizePicker(),
-      h('h2', {}, 'Pauses'), h('p', { class: 'quiet small' }, 'How long you get to answer in Recall.'), choices([[0.75, 'Shorter'], [1, 'Normal'], [1.5, 'Longer'], [2, 'Double']], data.settings.pauseScale, set('pauseScale'), 'Pauses'),
+      LT.course.pack && LT.ui.learnSettings(app),
+      h('h2', {}, 'Pauses in hands-free lessons'), h('p', { class: 'quiet small' }, 'How long you get to answer in Recall.'), choices([[0.75, 'Shorter'], [1, 'Normal'], [1.5, 'Longer'], [2, 'Double']], data.settings.pauseScale, set('pauseScale'), 'Pauses'),
       h('h2', {}, 'Speaking speed'), choices([[0.8, 'Slowest'], [0.9, 'Slower'], [1, 'Normal'], [1.15, 'Faster'], [1.3, 'Fastest']], data.settings.speed, set('speed'), 'Speaking speed'),
-      h('h2', {}, 'New cards every 10 minutes'), h('p', { class: 'quiet small' }, 'The rest of a lesson repeats cards you have already heard.'), choices([[0, 'None'], [3, '3'], [5, '5'], [8, '8'], [12, '12']], data.settings.newPer10, set('newPer10'), 'New cards every 10 minutes'),
+      h('h2', {}, 'New cards every 10 minutes of listening'), h('p', { class: 'quiet small' }, 'The rest of a lesson repeats cards you have already heard.'), choices([[0, 'None'], [3, '3'], [5, '5'], [8, '8'], [12, '12']], data.settings.newPer10, set('newPer10'), 'New cards every 10 minutes'),
       h('h2', {}, 'Backup'),
-      h('p', { class: 'quiet' }, `${days === null ? 'Never backed up.' : days === 0 ? 'Backed up today.' : `Last backup ${plural(days, 'day')} ago.`} A backup holds your history, settings and the decks you added.`),
+      h('p', { class: 'quiet' }, `${days === null ? 'Never backed up.' : days === 0 ? 'Backed up today.' : `Last backup ${plural(days, 'day')} ago.`} A backup holds your progress, settings and the decks you added, for the person using the app now.`),
       h('div', { class: 'row' },
-        h('button', { onclick: () => { const before = data.lastExport; data.lastExport = Date.now(); store.save(); try { download(`language-trainer-backup-${new Date().toLocaleDateString('sv')}.json`, store.export(), 'application/json'); } catch { data.lastExport = before; store.save(); } refresh(); } }, 'Save a backup'),
+        h('button', { onclick: () => { const before = data.lastExport; data.lastExport = Date.now(); store.save(); try { download(`language-trainer-backup-${new Date().toLocaleDateString('sv')}.json`, store.export(LT.course.all.map(p => p.id)), 'application/json'); } catch { data.lastExport = before; store.save(); } refresh(); } }, 'Save a backup'),
         h('button', { onclick: () => pickFile('.json,application/json', async text => {
-          if (!await ask('Replace everything with this backup?', 'Your current history, settings and added decks in this browser will be overwritten.', 'Replace', true)) return;
+          if (!await ask('Replace everything with this backup?', 'Your current progress, settings and added decks in this browser will be overwritten.', 'Replace', true)) return;
           try { player.stop(); store.restore(text); applySize(); reloadDecks(); store.save(); refresh(); toast('Backup restored.'); } catch (error) { toast(error.message); }
         }) }, 'Restore a backup')),
       offline.available && [h('h2', {}, 'Offline'), status,
-        h('button', { onclick: () => offline.sync(all, drawStatus) }, 'Check again')],
+        h('p', { class: 'quiet small' }, 'The units you have open are saved for you. Saving everything takes about 60 MB.'),
+        h('div', { class: 'row' }, h('button', { onclick: () => app.sync(drawStatus, true) }, 'Save everything'), h('button', { onclick: () => app.sync(drawStatus) }, 'Check again'))],
       install && [h('h2', {}, 'Install'), h('p', { class: 'quiet' }, 'Puts the app on your home screen.'), h('button', { onclick: install }, 'Install app')],
       h('h2', {}, 'Built-in voice'), h('p', { class: 'quiet small' }, 'Only used for decks without recorded voices.'), voiceBox,
       h('h2', {}, 'Earbuds and lock screen'), h('p', { class: 'quiet' }, 'Play and pause work as usual. Next skips the card, and previous plays it again.'),
@@ -522,5 +547,5 @@
     return node;
   }
 
-  Object.assign(LT, { h, icon, toast, offlineLine, applySize, studio, screens: { welcome, decks, deck: deckScreen, edit: editor, play, settings, computer } });
+  Object.assign(LT, { h, icon, toast, offlineLine, applySize, studio, ui: { ask, askText, choices, plural, copy, download, backLink, startLesson, minutesText, backupLine }, screens: { welcome, decks, deck: deckScreen, edit: editor, play, settings, computer } });
 })();

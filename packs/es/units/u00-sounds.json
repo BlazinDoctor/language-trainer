@@ -1,0 +1,149 @@
+{
+ "id": "es-u00",
+ "title": "Sounds",
+ "level": "A1",
+ "goals": [
+  "Know how the letters sound"
+ ],
+ "optional": true,
+ "grammar": [
+  {
+   "id": "es-g-sound-1",
+   "title": "The five vowels",
+   "body": "Each vowel has one short, clear sound. A as in father, e as in bet, i as in machine, o as in more, u as in rule.",
+   "examples": [
+    {
+     "target": "la casa",
+     "en": "the house"
+    },
+    {
+     "target": "leche",
+     "en": "milk"
+    },
+    {
+     "target": "mi",
+     "en": "my"
+    },
+    {
+     "target": "dos",
+     "en": "two"
+    },
+    {
+     "target": "uno",
+     "en": "one"
+    }
+   ]
+  },
+  {
+   "id": "es-g-sound-2",
+   "title": "h, j and g",
+   "body": "H is always silent. J is a rough h from the throat. G sounds the same as j before e and i, and like the g in go everywhere else.",
+   "examples": [
+    {
+     "target": "hola",
+     "en": "hello"
+    },
+    {
+     "target": "el hijo",
+     "en": "the son"
+    },
+    {
+     "target": "la gente",
+     "en": "the people"
+    },
+    {
+     "target": "el gato",
+     "en": "the cat"
+    }
+   ]
+  },
+  {
+   "id": "es-g-sound-3",
+   "title": "ñ, ll and y",
+   "body": "Ñ sounds like the ny in canyon. Ll and y both sound like the y in yes.",
+   "examples": [
+    {
+     "target": "el año",
+     "en": "the year"
+    },
+    {
+     "target": "la llave",
+     "en": "the key"
+    },
+    {
+     "target": "yo",
+     "en": "I"
+    }
+   ]
+  },
+  {
+   "id": "es-g-sound-4",
+   "title": "r and rr",
+   "body": "A single r is a quick tap of the tongue, like the tt in butter. Rr, and r at the start of a word, is rolled.",
+   "examples": [
+    {
+     "target": "pero",
+     "en": "but"
+    },
+    {
+     "target": "el perro",
+     "en": "the dog"
+    },
+    {
+     "target": "rojo",
+     "en": "red"
+    }
+   ]
+  },
+  {
+   "id": "es-g-sound-5",
+   "title": "b and v, c and z",
+   "body": "B and v sound the same, close to a soft b. In Latin America, z sounds like s, and so does c before e and i.",
+   "examples": [
+    {
+     "target": "vivir",
+     "en": "to live"
+    },
+    {
+     "target": "bueno",
+     "en": "good"
+    },
+    {
+     "target": "cinco",
+     "en": "five"
+    },
+    {
+     "target": "el zapato",
+     "en": "the shoe"
+    }
+   ]
+  },
+  {
+   "id": "es-g-sound-6",
+   "title": "Accent marks",
+   "body": "An accent shows which part of the word to stress. Without one, words ending in a vowel, n or s stress the second-to-last part, and the rest stress the last part.",
+   "examples": [
+    {
+     "target": "el café",
+     "en": "the coffee"
+    },
+    {
+     "target": "está",
+     "en": "is"
+    },
+    {
+     "target": "esta",
+     "en": "this"
+    },
+    {
+     "target": "hablar",
+     "en": "to speak"
+    }
+   ]
+  }
+ ],
+ "items": [],
+ "sentences": [],
+ "dialogues": [],
+ "culture": []
+}

@@ -6,6 +6,9 @@
 /*CORE*/
 </script>
 <script>
+/*LEARN*/
+</script>
+<script>
 // Open http://localhost:8777/tests while the app is running.
 const STUDIO = /*STUDIO*/null;
 const results = [];
@@ -164,6 +167,153 @@ const BROKEN = `A: orphan\nQ: no answer\nQ:\nA: empty question\nQ: two\nA: one\n
     same([good.settings.speed, good.settings.uiSize, good.progress.d.items.a.hard, good.progress.d.sessions.length, good.imported.length], [1, 'large', true, 1, 1]);
     for (const bad of [null, [], {}, { schemaVersion: 2 }, 'text']) { let refused = false; try { LT.migrate(bad); } catch { refused = true; } ok(refused, `accepted ${JSON.stringify(bad)}`); }
   });
+
+  // ------------------------------------------------------- the language course
+  const L = LT.learn, T0 = new Date(2026, 4, 4, 12).getTime(), days = n => T0 + n * L.DAY;
+  const noun = (id, target, gender, en, plural = null) => ({ id, pos: 'noun', target, gender, plural, en: [en] });
+  const mini = L.readPack({
+    id: 'xx', name: 'Test', ttsLang: 'de-DE', charFallbacks: { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }, specialChars: ['ä'], capitalNouns: true, conjugationAfter: 'g1',
+    genders: { m: { label: 'masculine', article: 'der' }, f: { label: 'feminine', article: 'die' }, n: { label: 'neuter', article: 'das' }, p: { label: 'plural only', article: 'die', fixed: true } }, pronouns: ['ich', 'du', 'er', 'wir', 'ihr', 'sie'],
+    units: [
+      { id: 'u1', title: 'One', grammar: [{ id: 'g1', title: 'g', body: '', examples: [] }], dialogues: [], items: [noun('n1', 'Tisch', 'm', 'table', 'Tische'), noun('n2', 'Tür', 'f', 'door', 'Türen'), noun('n3', 'Fenster', 'n', 'window'), noun('n4', 'Straße', 'f', 'street'), noun('n5', 'Leute', 'p', 'people'),
+        { id: 'v1', pos: 'verb', target: 'gehen', en: ['to go'], present: ['gehe', 'gehst', 'geht', 'gehen', 'geht', 'gehen'], participle: 'gegangen', aux: 'sein' }, { id: 'w1', pos: 'word', target: 'hallo', en: ['hello'] }, { id: 'w2', pos: 'word', target: 'servus', en: ['hello'] }],
+        sentences: [{ id: 's1', target: 'Ich gehe heute nach Hause.', en: ["I'm going home today."], uses: ['v1'], alt: ['Heute gehe ich nach Hause.'] }] },
+      { id: 'u2', title: 'Two', grammar: [], items: Array.from({ length: 12 }, (_, i) => noun(`m${i}`, `Wort${i}`, 'n', `word ${i}`)), sentences: [] },
+      { id: 'u3', title: 'Trip', travel: true, grammar: [], items: [noun('t1', 'Zug', 'm', 'train')], sentences: [] }],
+  });
+  const it = id => mini.itemMap.get(id), steady = () => 0.5;
+  const verdict = (id, typed, options) => { const v = L.checkAnswer(mini, it(id), typed, options); return [v.result, v.tag]; };
+
+  await test('right answers go 1 day, 3 days, then by ease', () => {
+    let card = L.newCard('n1:rec', T0), now = T0; const gaps = [];
+    for (let i = 0; i < 5; i++) { card = L.grade(card, 'good', now, steady); gaps.push(card.intervalDays); now = card.due; }
+    same(gaps, [1, 3, 7.5, 20, 50]);
+  });
+  await test('a miss resets the interval, costs ease and counts as a lapse', () => {
+    const card = L.grade({ ...L.newCard('n1:rec', T0), intervalDays: 40, reps: 5, last: days(-40) }, 'again', T0, steady);
+    same([card.intervalDays, card.ease, card.lapses, card.due], [0, 2.3, 1, T0]);
+    same(L.grade(card, 'good', T0, steady).intervalDays, 1);
+    let low = card; for (let i = 0; i < 20; i++) low = L.grade(low, 'again', T0, steady);
+    same([low.ease, L.isLeech(low)], [1.3, true]);
+  });
+  await test('hard and easy change the ease, and 180 days is the most', () => {
+    const base = { ...L.newCard('n1:rec', T0), intervalDays: 10, reps: 3, last: days(-10) };
+    const [hard, easy] = ['hard', 'easy'].map(r => L.grade(base, r, T0, steady));
+    same([hard.intervalDays, hard.ease, easy.intervalDays, easy.ease], [12, 2.35, 32.5, 2.65]);
+    same(L.grade({ ...base, intervalDays: 170, last: days(-170) }, 'good', T0, steady).intervalDays, 180);
+  });
+  await test('an answer after a long gap gets credit for the whole gap', () => {
+    const late = L.grade({ ...L.newCard('n1:rec', days(-50)), intervalDays: 10, reps: 3, last: days(-60) }, 'good', T0, steady);
+    same(late.intervalDays, 150);
+  });
+  await test('answering early changes nothing unless it was wrong', () => {
+    const card = { ...L.newCard('n1:rec', days(5)), intervalDays: 10, reps: 3, last: days(-5) };
+    same([L.grade(card, 'good', T0, steady), L.grade(card, 'easy', T0, steady), L.grade(card, 'again', T0, steady).lapses], [card, card, 1]);
+  });
+  await test('days turn over at 3 a.m.', () => {
+    same([L.dayKey(new Date(2026, 4, 5, 2, 59)), L.dayKey(new Date(2026, 4, 5, 3, 0))], ['2026-05-04', '2026-05-05']);
+    const card = L.grade(L.newCard('a:rec', 0), 'good', new Date(2026, 4, 5, 1).getTime(), steady);
+    same(card.due, new Date(2026, 4, 5, 3).getTime());
+  });
+  await test('cards unlock in order: understand, gender next day, say it at 3 days', () => {
+    const state = L.newState();
+    L.introduce(mini, state, 'n1', T0); L.introduce(mini, state, 'v1', T0); L.introduce(mini, state, 'n5', T0);
+    same(Object.keys(state.cards).sort(), ['n1:gender', 'n1:rec', 'n5:rec', 'v1:rec']);
+    ok(state.cards['n1:gender'].due > T0, 'gender card due too soon');
+    state.seen.g1 = T0; Object.assign(state.cards['n1:rec'], { intervalDays: 3, reps: 2 }); L.unlockCards(mini, state, T0);
+    ok(state.cards['n1:prod'] && state.cards['v1:conj'] && !state.cards['v1:prod'], 'wrong cards unlocked');
+  });
+  await test('the most overdue for its interval comes first', () => {
+    const c = (cardId, intervalDays, late, ease = 2.5) => ({ ...L.newCard(cardId, days(-late)), intervalDays, ease });
+    same([c('a', 100, 10), c('b', 2, 10), c('c', 10, 10), c('d', 10, 10, 1.5)].sort(L.byRisk(T0)).map(x => x.cardId), ['b', 'd', 'c', 'a']);
+  });
+  await test('no kind of question runs more than 3 in a row', () => {
+    const kinds = L.spread([...'aaaaaaaabbb'], x => x).join('');
+    ok(!/(.)\1\1\1/.test(kinds), kinds); same(L.spread([...'aaaaa'], x => x).length, 5);
+  });
+  await test('checking: right, punctuation and capitals', () => {
+    same([verdict('n1', 'der Tisch'), verdict('n1', '  Der  Tisch. '), verdict('n1', 'der tisch'), verdict('w1', 'Hallo!'), verdict('n1', '')], [['good', null], ['good', null], ['hard', 'case'], ['good', null], ['again', 'unknown']]);
+  });
+  await test('checking: a wrong article is a near miss and flags the gender', () => {
+    same([verdict('n1', 'die Tisch'), verdict('n1', 'Tisch'), verdict('n2', 'der Tuer')], [['hard', 'gender'], ['hard', 'gender'], ['hard', 'gender']]);
+    same([L.checkAnswer(mini, it('n1'), 'die Tisch').genderMiss, !!L.checkAnswer(mini, it('n1'), 'Tisch').genderMiss, !!L.checkAnswer(mini, it('n5'), 'der Leute').genderMiss], [true, false, false]);
+  });
+  await test('checking: special letters, typos and other words', () => {
+    same([verdict('n4', 'die Strasse'), verdict('n2', 'die Tuer'), verdict('n3', 'das Fenstr'), verdict('n3', 'das Wort1'), verdict('w1', 'servus')], [['hard', 'umlaut'], ['hard', 'umlaut'], ['hard', 'typo'], ['again', 'unknown'], ['good', null]]);
+  });
+  await test('checking: sentences, word order and verb forms', () => {
+    same([verdict('s1', 'ich gehe heute nach hause'), verdict('s1', 'Heute gehe ich nach Hause'), verdict('s1', 'Ich heute gehe nach Hause'), verdict('s1', 'Ich geht heute nach Hause')], [['good', null], ['good', null], ['again', 'word-order'], ['again', 'verb-form']]);
+    same([verdict('v1', 'gehst', { accepted: ['geht'] }), verdict('v1', 'geht', { accepted: ['geht'] })], [['again', 'verb-form'], ['good', null]]);
+  });
+  await test('a gender slip sends only the gender card back', () => {
+    const state = L.newState(); L.introduce(mini, state, 'n1', T0);
+    state.cards['n1:prod'] = { ...L.newCard('n1:prod', T0), intervalDays: 10, reps: 3, last: days(-10) };
+    L.record(mini, state, { cardId: 'n1:prod', item: it('n1') }, L.checkAnswer(mini, it('n1'), 'das Tisch'), T0, steady);
+    same([state.cards['n1:prod'].intervalDays, state.cards['n1:gender'].lapses, state.history[L.dayKey(T0)].tags], [12, 1, { gender: 1 }]);
+  });
+  await test('streaks: a freeze per 7 days, covering a missed day', () => {
+    const state = L.newState(); for (let i = 0; i < 7; i++) L.markDay(state, days(i));
+    same([L.currentStreak(state, days(6)), state.streak.freezes], [7, 1]);
+    L.markDay(state, days(8)); same([state.streak.count, state.streak.freezes], [8, 0]);
+    same(L.currentStreak(state, days(11)), 0); L.markDay(state, days(11)); same(state.streak.count, 1);
+  });
+  await test('units open when the last one sticks, and travel opens for a trip', () => {
+    const state = L.newState(); same([...L.openUnits(mini, state)], ['u1']);
+    for (const item of L.unitItems(mini, mini.units[0])) { L.introduce(mini, state, item.id, T0); state.cards[`${item.id}:rec`].intervalDays = 3; }
+    same([[...L.openUnits(mini, state)], L.currentUnit(mini, state).id], [['u1', 'u2'], 'u2']);
+    state.trip = { place: '', date: '2026-06-01' }; same(L.currentUnit(mini, state).id, 'u3');
+  });
+  await test('placement moves items forward and never back', () => {
+    const state = L.newState(); L.introduce(mini, state, 'n1', T0); Object.assign(state.cards['n1:rec'], { intervalDays: 60, reps: 4, due: days(60) });
+    L.applyPlacement(mini, state, [{ unit: 'u1', result: 'pass', right: ['n2'] }, { unit: 'u2', result: 'partial', right: ['m1'] }], T0);
+    same(['n1', 'n2', 'n3', 'm1'].map(i => state.cards[`${i}:rec`].intervalDays), [60, 14, 7, 7]);
+    same([state.start, !!state.introduced.m2, !!state.seen.g1, [7, 6, 5, 4, 3].map(L.placementResult)], ['u2', false, true, ['pass', 'pass', 'partial', 'partial', 'fail']]);
+  });
+  await test('saved progress survives a round trip, and junk is dropped', () => {
+    const state = L.newState(); L.introduce(mini, state, 'n1', T0); L.markDay(state, T0);
+    same(L.cleanState(JSON.parse(JSON.stringify(state))), state);
+    const odd = L.cleanState({ cards: { 'a:rec': { ease: 'x', intervalDays: 999 }, 'b:nope': {}, c: 4 }, history: { bad: {} }, set: 7, trip: { date: 'soon' } });
+    same([odd.cards['a:rec'].ease, odd.cards['a:rec'].intervalDays, Object.keys(odd.cards).length, odd.set, odd.trip], [2.5, 180, 1, null, null]);
+  });
+
+  // The packs in the app right now, every item.
+  const page = await (await fetch('/')).text(), from = page.indexOf('window.LT_DATA = ') + 17;
+  const data = JSON.parse(page.slice(from, page.indexOf('; window.LT_STUDIO', from)));
+  for (const raw of data.packs) {
+    const pack = L.readPack(raw), all = [...pack.itemMap.values()], empty = L.newState();
+    await test(`${raw.name}: every item makes a working question, and its own answer is right`, () => {
+      for (const item of all) {
+        const kinds = item.pos === 'sentence' ? ['choice', 'build'] : ['choice', 'listen', 'type', ...(item.pos === 'noun' ? ['gender'] : []), ...(item.pos === 'verb' ? ['blank'] : [])];
+        for (const as of kinds) {
+          const x = L.makeExercise(pack, empty, { id: `${item.id}:${{ type: 'prod', build: 'prod', gender: 'gender', blank: 'conj' }[as] || 'rec'}`, as });
+          if (as === 'choice' || as === 'listen') ok(x.options.length === 4 && x.options.filter(o => o.right).length === 1 && new Set(x.options.map(o => o.text)).size === 4, `${item.id} choices`);
+          if (as === 'type') same(L.checkAnswer(pack, item, item.full).result, 'good', item.id);
+          if (as === 'blank') { same(L.checkAnswer(pack, item, x.answer, { accepted: [x.answer] }).result, 'good', item.id); ok(x.answer, item.id); }
+          if (as === 'build') {
+            const left = [...x.tiles], used = L.splitWords(item.target).every(w => { const at = left.findIndex(t => t === w); return at >= 0 && left.splice(at, 1); });
+            ok(used && left.length >= 1 && left.length <= 2, `${item.id}: tiles ${x.tiles.join(' | ')}`);
+            same(L.checkAnswer(pack, item, item.target.replace(/[.,!?¿¡]/g, '')).result, 'good', item.id);
+          }
+        }
+      }
+    });
+    await test(`${raw.name}: learning a unit, the unit test and the placement test all work`, () => {
+      const state = L.newState(); let now = T0, rounds = 0;
+      for (const unit of pack.units.filter(u => u.items.length)) {
+        same(L.testQueue(pack, unit).length, 20, unit.id);
+        for (let i = 0; i < 20; i++) { const q = L.placementQuestions(pack, unit); ok(q.length === 7 && q.every(x => x && (x.options || []).length >= 2), `${unit.id} placement`); }
+      }
+      while (Object.keys(state.introduced).length < all.length && rounds++ < 400) {
+        for (const q of L.learnQueue(pack, state, 10, now)) {
+          if (q.type === 'grammar') state.seen[q.id] = now; else if (q.type === 'intro') L.introduce(pack, state, q.id, now);
+          else L.record(pack, state, { cardId: q.id, item: pack.itemMap.get(q.id.split(':')[0]) }, { result: 'good' }, now, steady);
+        }
+        for (const q of L.reviewQueue(pack, state, 500, now)) L.record(pack, state, { cardId: q.id, item: pack.itemMap.get(q.id.split(':')[0]) }, { result: 'good' }, now, steady);
+        now = L.addDays(now, 1);
+      }
+      same(Object.keys(state.introduced).length, all.length);
+    });
+  }
   const failed = results.filter(r => r.problem).length;
   total.textContent = failed ? `${failed} of ${results.length} failed` : `All ${results.length} passed`;
 })();

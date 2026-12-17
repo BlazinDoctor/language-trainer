@@ -1,5 +1,6 @@
 """Reads deck.txt files and language packs, and turns both into the same deck shape."""
 import json
+import random
 import re
 import unicodedata
 
@@ -145,19 +146,70 @@ def slug(title):
     return "-".join(re.findall(r"[a-z0-9]+", plain))[:40].strip("-") or "deck"
 
 
-def pack_to_deck(folder):
+def read_pack(folder):
+    """Load a language pack with its units in order. Returns (pack, issues)."""
+    pack, issues, units = json.loads((folder / "pack.json").read_text("utf-8")), [], {}
+    for path in sorted((folder / "units").glob("*.json")):
+        unit = json.loads(path.read_text("utf-8"))
+        units[unit["id"]] = unit
+    for unit_id in pack["units"]:
+        if unit_id not in units:
+            issues.append({"level": "error", "line": 0, "text": f"{unit_id}: listed in pack.json but has no unit file"})
+    pack["units"] = [units[u] for u in pack["units"] if u in units]
+    for unit in pack["units"]:
+        for note in unit["grammar"]:
+            if len(note["body"].split()) > 200:
+                issues.append({"level": "warning", "line": 0, "text": f"{note['id']}: keep grammar notes under 200 words"})
+        for talk in unit.get("dialogues", []):
+            for line in talk["lines"]:
+                options = line.get("options")
+                if options is not None and sum(o["correct"] for o in options) != 1:
+                    issues.append({"level": "error", "line": 0, "text": f"{unit['id']}, {talk['title']}: each reply needs exactly one right option"})
+    return pack, issues
+
+
+def number_drills(pack):
+    """Numbers, prices, times and phone numbers to listen for. The same list every build."""
+    pick, words, style = random.Random(7), pack["numberWords"], pack["drills"]
+    drills = [{"kind": "number", "say": word, "answer": str(n), "show": f"{n}: {word}"} for n, word in enumerate(words)]
+    for _ in range(40):
+        a, b = pick.randint(1, 60), pick.choice([5, 10, 20, 25, 40, 50, 60, 75, 80, 90, 95, 99])
+        say = style["price"].format(a=a, b=b)
+        drills.append({"kind": "price", "say": say, "answer": f"{a}.{b:02d}", "show": say})
+    for _ in range(40):
+        h = pick.randint(0, 23) if style["clock24"] else pick.randint(1, 12)
+        m = pick.choice([0, 5, 10, 15, 20, 30, 40, 45, 50])
+        drills.append({"kind": "time", "say": style["time"].format(h=h, m=m), "answer": f"{h}:{m:02d}", "show": f"{h}:{m:02d}"})
+    for _ in range(25):
+        digits = [pick.randint(0, 9) for _ in range(6)]
+        drills.append({"kind": "phone", "say": ", ".join(words[d] for d in digits), "answer": "".join(map(str, digits)), "show": " ".join(map(str, digits))})
+    return list({d["kind"] + d["say"]: d for d in drills}.values())
+
+
+def extra_lines(pack):
+    """Everything in the target language that isn't an item: examples and dialogues."""
+    for unit in pack["units"]:
+        for note in unit["grammar"]:
+            yield from (x["target"] for x in note["examples"])
+        for talk in unit.get("dialogues", []):
+            for line in talk["lines"]:
+                yield from (o["target"] for o in line["options"] if o["correct"]) if "options" in line else (line["target"],)
+
+
+def pack_to_deck(pack, issues):
     """Turn a language pack into an ordinary deck, in memory only.
 
     Items keep their pack IDs, so the Language Trainer's own review schedule
     (which uses those IDs) can decide what the audio player brings up.
     """
-    pack = json.loads((folder / "pack.json").read_text("utf-8"))
-    issues, items, known = [], [], set()
+    items, known = [], set()
 
     def issue(where, message, level="error"):
         issues.append({"level": level, "line": 0, "text": f"{where}: {message}"})
 
     def add(source, group, english, target, note):
+        if not re.match(rf"^{pack['id']}-[nvawps]-[0-9]{{4}}$", source["id"]):
+            issue(source["id"], "not a valid ID")
         if source["id"] in known:
             issue(source["id"], "this ID is used twice")
         known.add(source["id"])
@@ -166,16 +218,7 @@ def pack_to_deck(folder):
                           "promptSay": f"How do you say: {english.rstrip('.!?')}?",
                           "say": None, "note": note or None, "pause": None})
 
-    units = {}
-    for path in sorted((folder / "units").glob("*.json")):
-        unit = json.loads(path.read_text("utf-8"))
-        units[unit["id"]] = unit
-
-    for unit_id in pack["units"]:
-        unit = units.get(unit_id)
-        if not unit:
-            issue(unit_id, "listed in pack.json but has no unit file")
-            continue
+    for unit in pack["units"]:
         for item in unit["items"]:
             english, target, notes = item["en"][0], item["target"], []
             if item["pos"] == "noun":
@@ -187,8 +230,8 @@ def pack_to_deck(folder):
                 if item["plural"]:
                     notes.append(f"Plural: {item['plural']}.")
             elif item["pos"] == "verb":
-                if len(item.get("present", [])) != 6 or not item.get("participle") or not item.get("aux"):
-                    issue(item["id"], "a verb needs six present forms, a participle and an auxiliary")
+                if len(item.get("present", [])) != len(pack["pronouns"]) or not item.get("participle") or not item.get("aux"):
+                    issue(item["id"], "a verb needs a present form for every pronoun, a participle and an auxiliary")
                     continue
                 notes.append(", ".join(f"{p} {f}" for p, f in zip(pack["pronouns"], item["present"])) + ".")
             if item.get("note"):
