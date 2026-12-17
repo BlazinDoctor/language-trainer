@@ -1,0 +1,170 @@
+<!doctype html>
+<meta charset="utf-8"><title>Tests</title>
+<style>body{font:16px/1.5 system-ui;background:#121418;color:#e6e8eb;margin:2rem}.bad{color:#e98080}</style>
+<h1>Tests</h1><p id="total">Running…</p><ol id="out"></ol>
+<script>
+/*CORE*/
+</script>
+<script>
+// Open http://localhost:8777/tests while the app is running.
+const STUDIO = /*STUDIO*/null;
+const results = [];
+async function test(name, run) {
+  let problem = '';
+  try { await run(); } catch (error) { problem = error.message; }
+  results.push({ name, problem });
+  const line = document.createElement('li');
+  line.textContent = name + (problem ? `: ${problem}` : '');
+  line.className = problem ? 'bad' : '';
+  out.append(line);
+}
+const same = (a, b, what = '') => { const [x, y] = [a, b].map(v => JSON.stringify(v)); if (x !== y) throw new Error(`${what} got ${x.slice(0, 300)}, expected ${y.slice(0, 300)}`); };
+const ok = (value, what) => { if (!value) throw new Error(what); };
+const post = (path, body) => fetch('/api/' + path, { method: 'POST', headers: { 'X-Studio': STUDIO }, body: JSON.stringify(body || {}) }).then(r => r.json());
+const sorted = v => v && typeof v === 'object' ? Array.isArray(v) ? v.map(sorted) : Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
+const cards = (n, group = 'A') => Array.from({ length: n }, (_, i) => ({ id: `t-${i}`, group, prompt: `q${i}`, answer: `a${i}` }));
+const progressOf = heard => ({ items: heard });
+
+// Runs a picker for a while, each card taking ten seconds, as if every card were heard.
+function simulate(options, rounds, now = 1e12) {
+  const progress = options.progress || progressOf({}), picker = LT.makePicker({ mode: 'recall', minutes: 10, newPer10: 5, ...options, progress }), ids = [];
+  for (let i = 0; i < rounds; i++) {
+    const item = picker.next(now + i * 10000, i * 10000);
+    ids.push(item.id);
+    const s = progress.items[item.id] = progress.items[item.id] || { heardCount: 0, lastHeard: 0 };
+    s.heardCount++; s.lastHeard = now + i * 10000;
+  }
+  return ids;
+}
+const smallestGap = ids => { let gap = Infinity; const last = {}; ids.forEach((id, i) => { if (id in last) gap = Math.min(gap, i - last[id] - 1); last[id] = i; }); return gap; };
+const heardLongAgo = (list, hard = []) => Object.fromEntries(list.map((c, i) => [c.id, { heardCount: 1, lastHeard: 1e12 - 1e9 + i, hard: hard.includes(c.id) }]));
+
+const MESSY = `﻿\`\`\`text
+# Deck: Messy Ünï deck: part 2
+# Prompt voice: en-US
+# answer voice: de-DE
+just a stray line
+## Group: One
+**Q:** Bold question?
+**A:** Bold **answer** here
+Note: first line
+second line of the note
+
+stray after a blank
+- Q: Dash question
+  wraps onto a second line
+Say: spoken question
+A: V = I × R
+Say: V equals I times R
+Pause: 6.5
+# a comment
+## Two
+q: lower case
+a:
+answer on the next line
+Pause: 3
+Q: Bold question?
+A: duplicate prompt, and this answer is well over twenty five words long because it keeps on going and going until the checker finally has something to say about it
+Q: symbols = bad
+A: 3 + 4 = 7
+\`\`\``;
+const BROKEN = `A: orphan\nQ: no answer\nQ:\nA: empty question\nQ: two\nA: one\nA: two\nPause: soon\n# Answer voice: German\nPause: 0\nPause: 61`;
+
+(async () => {
+  await test('reads the format in the spec', () => {
+    const { deck, issues } = LT.parseDeck('# Deck: Premiere Pro shortcuts\n# Prompt voice: en-US\n# Answer voice: en-US\n\n## Group: Editing\nQ: Cut?\nA: Control K.\n\nQ: Ripple?\nA: Closes the gap.\nNote: Shift plus Delete.\n\n## Group: Export\nQ: Export?\nA: Press Control M.\nPause: 6\n');
+    same(issues, []);
+    same(deck.items.map(i => [i.group, i.prompt, i.answer, i.note, i.pause]), [['Editing', 'Cut?', 'Control K.', null, null], ['Editing', 'Ripple?', 'Closes the gap.', 'Shift plus Delete.', null], ['Export', 'Export?', 'Press Control M.', null, 6]]);
+  });
+  await test('copes with messy pasted text', () => {
+    const { deck, issues } = LT.parseDeck(MESSY);
+    same(issues.filter(i => i.level === 'error'), []);
+    same(deck.items.length, 5);
+    same(deck.items[0].note, 'first line second line of the note');
+    same([deck.items[1].prompt, deck.items[1].promptSay, deck.items[1].say, deck.items[1].pause], ['Dash question wraps onto a second line', 'spoken question', 'V equals I times R', 6.5]);
+    same([deck.items[2].group, deck.items[2].answer], ['Two', 'answer on the next line']);
+    same(issues.length, 5);
+  });
+  await test('reports broken decks', () => same(LT.parseDeck(BROKEN).issues.filter(i => i.level === 'error').length, 9));
+  for (const [name, text] of [['messy', MESSY], ['broken', BROKEN], ['empty', ''], ['template', LT.TEMPLATE]]) {
+    await test(`PC and phone read a deck the same way: ${name}`, async () => {
+      const { deck, issues } = LT.parseDeck(text), theirs = await post('parse', { text });
+      const ids = LT.assignIds('test', deck.items, {});
+      same(sorted(deck), sorted(theirs.deck), 'deck');
+      same(sorted(issues), sorted(theirs.issues), 'issues');
+      same(ids, theirs.ids, 'ids');
+      same(LT.slug(deck.title), theirs.slug, 'slug');
+    });
+  }
+  const { decks } = await post('status');
+  for (const { id, pack } of decks) {
+    if (pack) continue;
+    await test(`PC and phone read a deck the same way: ${id}`, async () => {
+      const { text } = await post('text', { id });
+      const { deck } = LT.parseDeck(text);
+      LT.assignIds('test', deck.items, {});
+      same(sorted(deck), sorted((await post('parse', { text })).deck));
+    });
+    await test(`deck to text and back: ${id}`, async () => {
+      const strip = d => ({ ...d, items: d.items.map(({ line, ...i }) => i) }), { deck } = LT.parseDeck((await post('text', { id })).text);
+      same(strip(LT.parseDeck(LT.deckToText(deck)).deck), strip(deck));
+    });
+  }
+  await test('an edited answer keeps its ID; a new question gets a new one', () => {
+    const ids = {}, a = [{ prompt: 'x' }, { prompt: 'y' }], b = [{ prompt: 'z' }, { prompt: 'y' }];
+    LT.assignIds('d', a, ids); LT.assignIds('d', b, ids);
+    same([a, b].map(l => l.map(i => i.id)), [['d-0001', 'd-0002'], ['d-0003', 'd-0002']]);
+  });
+  await test('pauses: 2s plus 1s per 4 words, 2 to 8, own value, scaled', () => {
+    const p = (answer, extra, scale) => LT.recallPause({ answer, ...extra }, scale);
+    same([p('one two three four'), p('a '.repeat(60)), p('x', { pause: 12 }), p('a b c d', {}, 2), p('V = I', { say: 'a b c d e f g h' })], [3, 8, 12, 6, 4]);
+  });
+  await test('rounds have the right parts in each mode', () => {
+    const deck = { voices: { prompt: 'en-US', answer: 'de-DE' } }, item = { prompt: 'q', answer: 'a', group: 'G', note: 'secret' };
+    const parts = options => LT.roundSteps(item, { deck, settings: { pauseScale: 1 }, ...options }).map(s => s.text || s.phase);
+    same(parts({ mode: 'learn' }), ['q', 'prompt', 'a', 'answer', 'a', 'gap']);
+    same(parts({ mode: 'recall' }), ['q', 'pause', 'a', 'answer']);
+    same(parts({ mode: 'recall', repeat: true }), ['q', 'pause', 'a', 'answer', 'a', 'gap']);
+    same(parts({ mode: 'read', announceGroup: true }), ['Section: G', 'group', 'a', 'gap']);
+  });
+  await test('new cards come first, 5 per 10 minutes, then the oldest', () => {
+    const items = cards(40), old = items.slice(0, 20), ids = simulate({ items, progress: progressOf(heardLongAgo(old)) }, 8);
+    same(ids, ['t-20', 't-21', 't-22', 't-23', 't-24', 't-0', 't-1', 't-2']);
+  });
+  await test('Keep going allows 5 more new cards every 10 minutes', () => {
+    const items = cards(60), ids = simulate({ items, minutes: 0, progress: progressOf(heardLongAgo(items.slice(0, 20))) }, 70);
+    const isNew = id => Number(id.slice(2)) >= 20, firsts = ids.filter((id, i) => isNew(id) && ids.indexOf(id) === i);
+    same([firsts.length, ids.slice(5, 60).filter((id, i) => isNew(id) && ids.indexOf(id) === i + 5).length], [10, 0]);
+  });
+  await test('no card repeats within 10 cards', () => {
+    for (const n of [11, 12, 25, 60]) for (const minutes of [0, 30]) ok(smallestGap(simulate({ items: cards(n), minutes }, 300)) >= 10, `${n} cards repeated too soon`);
+    const hard = cards(25); ok(smallestGap(simulate({ items: hard, progress: progressOf(heardLongAgo(hard, ['t-3', 't-4'])) }, 300)) >= 10, 'a hard card repeated too soon');
+  });
+  await test('a small group plays every card before repeating any', () => {
+    same(smallestGap(simulate({ items: cards(6) }, 60)), 5);
+    same(simulate({ items: cards(1) }, 3), ['t-0', 't-0', 't-0']);
+  });
+  await test('hard cards come up about twice as often', () => {
+    const items = cards(40), ids = simulate({ items, progress: progressOf(heardLongAgo(items, ['t-7'])) }, 600);
+    const count = id => ids.filter(i => i === id).length;
+    ok(count('t-7') / count('t-8') > 1.6 && count('t-7') / count('t-8') < 2.4, `${count('t-7')} against ${count('t-8')}`);
+  });
+  await test('Read-through goes in order and carries on where it stopped', () => {
+    same(simulate({ items: cards(4), mode: 'read' }, 5), ['t-0', 't-1', 't-2', 't-3', 't-0']);
+    same(simulate({ items: cards(4), mode: 'read', startAfter: 't-2' }, 3), ['t-3', 't-0', 't-1']);
+  });
+  await test("a language pack follows the Language Trainer's due list", () => {
+    const saved = { cards: { 't-5:rec': { due: 1e12 - 5 }, 't-5:prod': { due: 2e12 }, 't-9:rec': { due: 1e12 - 9 }, 't-2:rec': { due: 2e12 } } };
+    const due = LT.readDueList('de', { getItem: key => key === 'lt.v1.main.de' ? JSON.stringify(saved) : null });
+    same(simulate({ items: cards(30), newPer10: 0, due }, 2), ['t-9', 't-5']);
+    same(LT.readDueList('es', { getItem: () => null }), null);
+  });
+  await test('backups: good ones load, bad ones are refused', () => {
+    const good = LT.migrate({ schemaVersion: 1, settings: { speed: 99, uiSize: 'large' }, progress: { d: { items: { a: { heardCount: 2, lastHeard: 5, hard: true } }, sessions: [{ mode: 'recall', ms: 5 }, { mode: 'nope' }] } }, imported: [{ id: 'x', text: 'y' }, 7] });
+    same([good.settings.speed, good.settings.uiSize, good.progress.d.items.a.hard, good.progress.d.sessions.length, good.imported.length], [1, 'large', true, 1, 1]);
+    for (const bad of [null, [], {}, { schemaVersion: 2 }, 'text']) { let refused = false; try { LT.migrate(bad); } catch { refused = true; } ok(refused, `accepted ${JSON.stringify(bad)}`); }
+  });
+  const failed = results.filter(r => r.problem).length;
+  total.textContent = failed ? `${failed} of ${results.length} failed` : `All ${results.length} passed`;
+})();
+</script>

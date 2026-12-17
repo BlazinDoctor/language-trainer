@@ -1,0 +1,6 @@
+engine/voice-maker/
+__pycache__/
+removed-decks/
+*.tmp
+*Spec.md
+dist/language-trainer.html

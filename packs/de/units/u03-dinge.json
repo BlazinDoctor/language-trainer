@@ -1,0 +1,424 @@
+{
+ "id": "de-u03",
+ "title": "Things and their genders",
+ "level": "A1",
+ "goals": [
+  "Name everyday objects",
+  "Use der, die, das"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-articles",
+   "title": "der, die, das",
+   "body": "Every German noun has a gender, and the word for the changes with it: der for masculine, die for feminine, das for neuter. The gender often has nothing to do with the thing itself, so learn the article as part of the word. In the plural, the is always die. All nouns start with a capital letter.",
+   "examples": [
+    {
+     "target": "der Tisch",
+     "en": "the table"
+    },
+    {
+     "target": "die Tür",
+     "en": "the door"
+    },
+    {
+     "target": "das Haus",
+     "en": "the house"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-n-0001",
+   "pos": "noun",
+   "target": "Tisch",
+   "gender": "m",
+   "plural": "Tische",
+   "en": [
+    "table"
+   ]
+  },
+  {
+   "id": "de-n-0002",
+   "pos": "noun",
+   "target": "Stuhl",
+   "gender": "m",
+   "plural": "Stühle",
+   "en": [
+    "chair"
+   ]
+  },
+  {
+   "id": "de-n-0003",
+   "pos": "noun",
+   "target": "Tür",
+   "gender": "f",
+   "plural": "Türen",
+   "en": [
+    "door"
+   ]
+  },
+  {
+   "id": "de-n-0004",
+   "pos": "noun",
+   "target": "Fenster",
+   "gender": "n",
+   "plural": "Fenster",
+   "en": [
+    "window"
+   ]
+  },
+  {
+   "id": "de-n-0005",
+   "pos": "noun",
+   "target": "Haus",
+   "gender": "n",
+   "plural": "Häuser",
+   "en": [
+    "house"
+   ]
+  },
+  {
+   "id": "de-n-0006",
+   "pos": "noun",
+   "target": "Auto",
+   "gender": "n",
+   "plural": "Autos",
+   "en": [
+    "car"
+   ]
+  },
+  {
+   "id": "de-n-0007",
+   "pos": "noun",
+   "target": "Lastwagen",
+   "gender": "m",
+   "plural": "Lastwagen",
+   "en": [
+    "truck"
+   ],
+   "note": "Often shortened to LKW."
+  },
+  {
+   "id": "de-n-0008",
+   "pos": "noun",
+   "target": "Schlüssel",
+   "gender": "m",
+   "plural": "Schlüssel",
+   "en": [
+    "key"
+   ]
+  },
+  {
+   "id": "de-n-0009",
+   "pos": "noun",
+   "target": "Tasche",
+   "gender": "f",
+   "plural": "Taschen",
+   "en": [
+    "bag"
+   ]
+  },
+  {
+   "id": "de-n-0010",
+   "pos": "noun",
+   "target": "Buch",
+   "gender": "n",
+   "plural": "Bücher",
+   "en": [
+    "book"
+   ]
+  },
+  {
+   "id": "de-n-0011",
+   "pos": "noun",
+   "target": "Handy",
+   "gender": "n",
+   "plural": "Handys",
+   "en": [
+    "cell phone"
+   ]
+  },
+  {
+   "id": "de-n-0012",
+   "pos": "noun",
+   "target": "Uhr",
+   "gender": "f",
+   "plural": "Uhren",
+   "en": [
+    "clock",
+    "watch"
+   ]
+  },
+  {
+   "id": "de-n-0013",
+   "pos": "noun",
+   "target": "Lampe",
+   "gender": "f",
+   "plural": "Lampen",
+   "en": [
+    "lamp"
+   ]
+  },
+  {
+   "id": "de-n-0014",
+   "pos": "noun",
+   "target": "Flasche",
+   "gender": "f",
+   "plural": "Flaschen",
+   "en": [
+    "bottle"
+   ]
+  },
+  {
+   "id": "de-n-0015",
+   "pos": "noun",
+   "target": "Tasse",
+   "gender": "f",
+   "plural": "Tassen",
+   "en": [
+    "cup"
+   ]
+  },
+  {
+   "id": "de-n-0016",
+   "pos": "noun",
+   "target": "Glas",
+   "gender": "n",
+   "plural": "Gläser",
+   "en": [
+    "glass"
+   ]
+  },
+  {
+   "id": "de-n-0017",
+   "pos": "noun",
+   "target": "Zeitung",
+   "gender": "f",
+   "plural": "Zeitungen",
+   "en": [
+    "newspaper"
+   ]
+  },
+  {
+   "id": "de-n-0018",
+   "pos": "noun",
+   "target": "Stift",
+   "gender": "m",
+   "plural": "Stifte",
+   "en": [
+    "pen"
+   ]
+  },
+  {
+   "id": "de-n-0019",
+   "pos": "noun",
+   "target": "Jacke",
+   "gender": "f",
+   "plural": "Jacken",
+   "en": [
+    "jacket"
+   ]
+  },
+  {
+   "id": "de-n-0020",
+   "pos": "noun",
+   "target": "Schuh",
+   "gender": "m",
+   "plural": "Schuhe",
+   "en": [
+    "shoe"
+   ]
+  },
+  {
+   "id": "de-n-0021",
+   "pos": "noun",
+   "target": "Hund",
+   "gender": "m",
+   "plural": "Hunde",
+   "en": [
+    "dog"
+   ]
+  },
+  {
+   "id": "de-n-0022",
+   "pos": "noun",
+   "target": "Katze",
+   "gender": "f",
+   "plural": "Katzen",
+   "en": [
+    "cat"
+   ]
+  },
+  {
+   "id": "de-n-0023",
+   "pos": "noun",
+   "target": "Straße",
+   "gender": "f",
+   "plural": "Straßen",
+   "en": [
+    "street"
+   ]
+  },
+  {
+   "id": "de-n-0024",
+   "pos": "noun",
+   "target": "Stadt",
+   "gender": "f",
+   "plural": "Städte",
+   "en": [
+    "city"
+   ]
+  },
+  {
+   "id": "de-a-0002",
+   "pos": "adjective",
+   "target": "groß",
+   "en": [
+    "big",
+    "tall"
+   ]
+  },
+  {
+   "id": "de-a-0003",
+   "pos": "adjective",
+   "target": "klein",
+   "en": [
+    "small"
+   ]
+  },
+  {
+   "id": "de-a-0004",
+   "pos": "adjective",
+   "target": "neu",
+   "en": [
+    "new"
+   ]
+  },
+  {
+   "id": "de-a-0005",
+   "pos": "adjective",
+   "target": "alt",
+   "en": [
+    "old"
+   ]
+  },
+  {
+   "id": "de-a-0006",
+   "pos": "adjective",
+   "target": "gut",
+   "en": [
+    "good"
+   ]
+  },
+  {
+   "id": "de-a-0007",
+   "pos": "adjective",
+   "target": "schlecht",
+   "en": [
+    "bad"
+   ]
+  },
+  {
+   "id": "de-w-0049",
+   "pos": "word",
+   "target": "wo",
+   "en": [
+    "where"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0012",
+   "target": "Der Tisch ist groß.",
+   "en": [
+    "The table is big."
+   ],
+   "uses": [
+    "de-n-0001",
+    "de-v-0001",
+    "de-a-0002"
+   ],
+   "grammar": [
+    "de-g-articles"
+   ]
+  },
+  {
+   "id": "de-s-0013",
+   "target": "Die Katze ist klein.",
+   "en": [
+    "The cat is small."
+   ],
+   "uses": [
+    "de-n-0022",
+    "de-v-0001",
+    "de-a-0003"
+   ],
+   "grammar": [
+    "de-g-articles"
+   ]
+  },
+  {
+   "id": "de-s-0014",
+   "target": "Das Haus ist alt.",
+   "en": [
+    "The house is old."
+   ],
+   "uses": [
+    "de-n-0005",
+    "de-v-0001",
+    "de-a-0005"
+   ],
+   "grammar": [
+    "de-g-articles"
+   ]
+  },
+  {
+   "id": "de-s-0015",
+   "target": "Das Auto ist neu.",
+   "en": [
+    "The car is new."
+   ],
+   "uses": [
+    "de-n-0006",
+    "de-v-0001",
+    "de-a-0004"
+   ],
+   "grammar": [
+    "de-g-articles"
+   ]
+  },
+  {
+   "id": "de-s-0016",
+   "target": "Wo ist der Schlüssel?",
+   "en": [
+    "Where is the key?"
+   ],
+   "uses": [
+    "de-w-0049",
+    "de-v-0001",
+    "de-n-0008"
+   ],
+   "grammar": [
+    "de-g-articles"
+   ]
+  },
+  {
+   "id": "de-s-0017",
+   "target": "Die Stadt ist nicht groß.",
+   "en": [
+    "The city is not big."
+   ],
+   "uses": [
+    "de-n-0024",
+    "de-v-0001",
+    "de-a-0002"
+   ],
+   "grammar": [
+    "de-g-articles"
+   ],
+   "note": "nicht means not."
+  }
+ ]
+}

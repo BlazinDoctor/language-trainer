@@ -1,0 +1,607 @@
+{
+ "de-w-0001": {
+  "prompt": "07c8b195ba3a1241",
+  "answer": "cc8e449ce639f0fc",
+  "slow": "26cdc9632e7afd8a"
+ },
+ "de-p-0001": {
+  "prompt": "e86fc5cad20107cd",
+  "answer": "3c20ad89bb483c56",
+  "slow": "af8fd4a3427cbdbe"
+ },
+ "de-p-0002": {
+  "prompt": "9fb7cd8f845092d3",
+  "answer": "189fe01925f0b46a",
+  "slow": "da914e9d65a079f8"
+ },
+ "de-p-0003": {
+  "prompt": "3464f2c1167f5368",
+  "answer": "3931d4b7303e9a44",
+  "slow": "7179c710c76ef072"
+ },
+ "de-p-0004": {
+  "prompt": "bf549d0d23a30180",
+  "answer": "c290984544c7fb49",
+  "slow": "e1cd13bd5050c8b8"
+ },
+ "de-p-0005": {
+  "prompt": "2b8ed6b6ab7218c5",
+  "answer": "7858f0d7be93c3ab",
+  "slow": "c1266f6281f729ee"
+ },
+ "de-w-0002": {
+  "prompt": "b82f088583a52846",
+  "answer": "c57259f3c73b002b",
+  "slow": "3ccce0fdc4ffde01"
+ },
+ "de-p-0006": {
+  "prompt": "8a4e82cca928b908",
+  "answer": "89ac0545a88914bf",
+  "slow": "4d4dac28af08ec81"
+ },
+ "de-p-0007": {
+  "prompt": "d040e6aa82795865",
+  "answer": "fcbe6aedc0ec2e81",
+  "slow": "ab8f61ff880efe37"
+ },
+ "de-w-0003": {
+  "prompt": "620cfbe143ac85c1",
+  "answer": "068e2a47ba89ac7f",
+  "slow": "ac224c0cfb6a119f"
+ },
+ "de-w-0004": {
+  "prompt": "ddfbf3aed99dcb40",
+  "answer": "05db78c3b3429e69",
+  "slow": "a59213212981a52e"
+ },
+ "de-w-0005": {
+  "prompt": "d20d48cc342554cf",
+  "answer": "b779112e7582daf0",
+  "slow": "9ce792a5063eb24e"
+ },
+ "de-w-0006": {
+  "prompt": "7857452877bd9757",
+  "answer": "aa5fd99e3427313b",
+  "slow": "ab6f3592b24de05e"
+ },
+ "de-p-0008": {
+  "prompt": "a82a0c2bbe397bc4",
+  "answer": "5dd2bee658679ca1",
+  "slow": "be56b96944267ff9"
+ },
+ "de-w-0007": {
+  "prompt": "bddfd19ff7c16f66",
+  "answer": "1f73fb91657baec7",
+  "slow": "be11d10b7c4c223b"
+ },
+ "de-p-0009": {
+  "prompt": "f04e320c833b5fe4",
+  "answer": "e557c5718368d782",
+  "slow": "6569ac8dffa24a8a"
+ },
+ "de-p-0010": {
+  "prompt": "f8c866c9ed68f925",
+  "answer": "445dc7e3f7a47c0a",
+  "slow": "191a8e2769c2068a"
+ },
+ "de-p-0011": {
+  "prompt": "d0a4fa6f51bcc06d",
+  "answer": "478a6dbc6f962887",
+  "slow": "8bfb18b6236eb5e2"
+ },
+ "de-p-0012": {
+  "prompt": "c720d31dccb6d8e1",
+  "answer": "79dc34f4ae4614ef",
+  "slow": "d26979be3cb47b4a"
+ },
+ "de-p-0013": {
+  "prompt": "06eafd326c6a8fb4",
+  "answer": "4d37fd5b8f6257c8",
+  "slow": "51eab6e55919468b"
+ },
+ "de-p-0014": {
+  "prompt": "8200bf9cb180806f",
+  "answer": "f2fa0cd3537dd84f",
+  "slow": "5e62f5081735eeca"
+ },
+ "de-p-0015": {
+  "prompt": "7ee58409a8eef756",
+  "answer": "e8ba648bc7a0228c",
+  "slow": "33f5ae93651f775f"
+ },
+ "de-p-0016": {
+  "prompt": "c3d68bb9b1ef6dcf",
+  "answer": "c03681ebdae310ac",
+  "slow": "fc210debb104f0be"
+ },
+ "de-p-0017": {
+  "prompt": "f7ae09d7446ca8a4",
+  "answer": "d4cccf17b8c4ed42",
+  "slow": "d9f7dc00c4777076"
+ },
+ "de-p-0018": {
+  "prompt": "de5dfd8563e502a7",
+  "answer": "85b38f5e099975db",
+  "slow": "1115f0c476ea882e"
+ },
+ "de-v-0001": {
+  "prompt": "52aae332f1a79fad",
+  "answer": "3ced173e786b0439",
+  "slow": "7adc097fe68274e2"
+ },
+ "de-v-0002": {
+  "prompt": "d633c4195c3ff7d7",
+  "answer": "5b0b1273df18eb25",
+  "slow": "351e04d4327ddf3e"
+ },
+ "de-v-0003": {
+  "prompt": "6e39817089f92dca",
+  "answer": "669efde1c82403fd",
+  "slow": "50effd4e647f8fb1"
+ },
+ "de-a-0001": {
+  "prompt": "8d7842c6fee26367",
+  "answer": "22d6c9e061769088",
+  "slow": "846f793b606b0997"
+ },
+ "de-w-0008": {
+  "prompt": "981e03685287e74e",
+  "answer": "64a067764fe64011",
+  "slow": "d7ece7f11797965e"
+ },
+ "de-s-0001": {
+  "prompt": "47ebd89d726df2b4",
+  "answer": "a40fa23fee19ae98",
+  "slow": "93c24d18b465b748"
+ },
+ "de-s-0002": {
+  "prompt": "8bccc84f3b119e0f",
+  "answer": "49b98138336f5259",
+  "slow": "db51f3f298a351fd"
+ },
+ "de-s-0003": {
+  "prompt": "7f9d73d649ac3c87",
+  "answer": "c6837a4380e54c96",
+  "slow": "ee02e7d291edd874"
+ },
+ "de-s-0004": {
+  "prompt": "42e69f8473494547",
+  "answer": "e04bb3f7f999c854",
+  "slow": "92bec3d4d6b60bac"
+ },
+ "de-s-0005": {
+  "prompt": "df611f55aedf7d27",
+  "answer": "2de6a630621842af",
+  "slow": "6f6c8f3e7b818e8f"
+ },
+ "de-s-0006": {
+  "prompt": "cab41d9f22210e1a",
+  "answer": "4d8e5ab2148e0fd9",
+  "slow": "441ecc38ff430e3f"
+ },
+ "de-w-0009": {
+  "prompt": "fc93d700169ea2e0",
+  "answer": "87ce839160710fdc",
+  "slow": "012183ec5b8d7285"
+ },
+ "de-w-0010": {
+  "prompt": "73d74369a24cfeb0",
+  "answer": "ffacaef37d2d95e6",
+  "slow": "f1eee159da55cd59"
+ },
+ "de-w-0011": {
+  "prompt": "19fe283fd1322ead",
+  "answer": "68260f3b5927287f",
+  "slow": "e9e92fc8988aef07"
+ },
+ "de-w-0012": {
+  "prompt": "6ab81e31bd69faf6",
+  "answer": "99845bd223f5d1ff",
+  "slow": "2d0c30ef4959e3a0"
+ },
+ "de-w-0013": {
+  "prompt": "384bbdaa85e55ef1",
+  "answer": "9f17458724fa61b6",
+  "slow": "2b32eb99cfc51a7c"
+ },
+ "de-w-0014": {
+  "prompt": "7a38e7424f017cfc",
+  "answer": "ec5d74d27c5c65fd",
+  "slow": "ffcfaa34d258a183"
+ },
+ "de-w-0015": {
+  "prompt": "155e26483d8c0e98",
+  "answer": "e1fdcc9f8d6b5234",
+  "slow": "0cb460580b450b15"
+ },
+ "de-w-0016": {
+  "prompt": "6dccdc845ec0ac0f",
+  "answer": "08580e63bf069f48",
+  "slow": "805e159ad4a01600"
+ },
+ "de-w-0017": {
+  "prompt": "97175362cd99cc7f",
+  "answer": "6a4c9162f81c8360",
+  "slow": "cd2a6d82c78a71ed"
+ },
+ "de-w-0018": {
+  "prompt": "ab72c4f38061ac8c",
+  "answer": "fbd68b3f12d4a1b2",
+  "slow": "2e17a9b3a1b2b0c4"
+ },
+ "de-w-0019": {
+  "prompt": "5754887de97b21a5",
+  "answer": "e2593f3b8d8c3ba2",
+  "slow": "59680054f570a8c4"
+ },
+ "de-w-0020": {
+  "prompt": "fe34f1cf712682c7",
+  "answer": "cf67f833322254a8",
+  "slow": "43e7fee04bb8da6b"
+ },
+ "de-w-0021": {
+  "prompt": "eaf2ced15a0ae2b5",
+  "answer": "b796e2d9192ace63",
+  "slow": "3b733166dbc80765"
+ },
+ "de-w-0022": {
+  "prompt": "8ffa4e543994e525",
+  "answer": "8d199a6af282e1b4",
+  "slow": "07ec309da435732a"
+ },
+ "de-w-0023": {
+  "prompt": "30d85b49f4e4ce8a",
+  "answer": "c02affaf2aacadac",
+  "slow": "0eeddc1786b947fa"
+ },
+ "de-w-0024": {
+  "prompt": "b023bfda905550dd",
+  "answer": "c8dc91414d1aa3fd",
+  "slow": "6dc8e37cd69c5bf4"
+ },
+ "de-w-0025": {
+  "prompt": "3d35a0f7a619bd5f",
+  "answer": "9c580403e18905bb",
+  "slow": "b98b28ec99d6cd57"
+ },
+ "de-w-0026": {
+  "prompt": "18adf71f16f149c6",
+  "answer": "eb56167b2c599664",
+  "slow": "ce3035a2467cde40"
+ },
+ "de-w-0027": {
+  "prompt": "12b118a80035f535",
+  "answer": "21f807f932c1dd4b",
+  "slow": "27e77ee9e2e1ca87"
+ },
+ "de-w-0028": {
+  "prompt": "0bc41d68656c2bc2",
+  "answer": "110a065f746c04da",
+  "slow": "a901c84451e992db"
+ },
+ "de-w-0029": {
+  "prompt": "279ba08890e4bba2",
+  "answer": "406600e1de4ca3b4",
+  "slow": "83355bde5a23332c"
+ },
+ "de-w-0030": {
+  "prompt": "d2d904be90a60bbd",
+  "answer": "6681394cfebc7ded",
+  "slow": "f768c6de151381ef"
+ },
+ "de-w-0031": {
+  "prompt": "83cfe3b50e4075fa",
+  "answer": "1d077615f909e2ac",
+  "slow": "123d0ffa72daa5d8"
+ },
+ "de-w-0032": {
+  "prompt": "c755f5649b1f00ac",
+  "answer": "1506011870e6f6da",
+  "slow": "5be1e7e2883c4c01"
+ },
+ "de-w-0033": {
+  "prompt": "19b13db68615defd",
+  "answer": "f56e155c635814f8",
+  "slow": "1fe259d652660c6a"
+ },
+ "de-w-0034": {
+  "prompt": "63ce538a6f08f9ae",
+  "answer": "153f591e3873b716",
+  "slow": "96a00266de4c02c0"
+ },
+ "de-w-0035": {
+  "prompt": "bdf0db5b84f7ee86",
+  "answer": "83edf5e6b5e4582c",
+  "slow": "e6a8f3f3d0a77500"
+ },
+ "de-w-0036": {
+  "prompt": "9a5f40313365b9ca",
+  "answer": "ffa92cdd48077955",
+  "slow": "ef694a00a73e7f89"
+ },
+ "de-w-0037": {
+  "prompt": "1cb8bd9ed2f3b76e",
+  "answer": "412ff28e3169968f",
+  "slow": "157c66a42187a078"
+ },
+ "de-w-0038": {
+  "prompt": "8f7e2892e3caf6f6",
+  "answer": "b65f53d169dcd2ff",
+  "slow": "5e5b1a816aea662a"
+ },
+ "de-w-0039": {
+  "prompt": "643cd8dd014a7ed9",
+  "answer": "fbf81d3b0505f7c2",
+  "slow": "78970851c8d844c3"
+ },
+ "de-w-0040": {
+  "prompt": "333a9a2a01102d00",
+  "answer": "30dcac9dc2589bbe",
+  "slow": "ee72c9c37661b470"
+ },
+ "de-w-0041": {
+  "prompt": "cd67e24be8c85ade",
+  "answer": "afaf42263cf8c664",
+  "slow": "f7c19d6428ac7bb3"
+ },
+ "de-w-0042": {
+  "prompt": "c444c3b7e839595d",
+  "answer": "865bf8d6529f41ff",
+  "slow": "48a83dc30e25c440"
+ },
+ "de-w-0043": {
+  "prompt": "0f34ecc9ea38ab2c",
+  "answer": "9889b37cd14d4bf7",
+  "slow": "85a1bba07d34c210"
+ },
+ "de-w-0044": {
+  "prompt": "47e767a028dc8821",
+  "answer": "01e173902d7571bd",
+  "slow": "30c216c3a01a6a0b"
+ },
+ "de-w-0045": {
+  "prompt": "6578277a84d2fdd9",
+  "answer": "8276cb335085987b",
+  "slow": "0cdfda6641a5dc5f"
+ },
+ "de-w-0046": {
+  "prompt": "4a12e8cc468237ef",
+  "answer": "feada2cef7d88959",
+  "slow": "24a10224a2dcf749"
+ },
+ "de-w-0047": {
+  "prompt": "134d649fbd0076e1",
+  "answer": "0c0bfb26bf20e0d0",
+  "slow": "99bcdccf2068a796"
+ },
+ "de-w-0048": {
+  "prompt": "251aaf91ff1bcc0f",
+  "answer": "45a69f57051b5141",
+  "slow": "3b68b008a834f4b4"
+ },
+ "de-p-0019": {
+  "prompt": "5f89e20df6bc9f89",
+  "answer": "a5619095f3ea43ec",
+  "slow": "e3b1b27efbc62def"
+ },
+ "de-p-0020": {
+  "prompt": "7a25a78dc42054a4",
+  "answer": "bb1554ba5ed64ba5",
+  "slow": "b349f9186e7e1cf3"
+ },
+ "de-v-0004": {
+  "prompt": "6ed2bb972a2d5dd1",
+  "answer": "6695babfebeda612",
+  "slow": "09efee33b85317c6"
+ },
+ "de-s-0007": {
+  "prompt": "664a8c55e6d66848",
+  "answer": "1189dc7ea0e28c3a",
+  "slow": "ef6432f28f4a23cb"
+ },
+ "de-s-0008": {
+  "prompt": "a18f7b085fd37383",
+  "answer": "977e820ef9b313f6",
+  "slow": "27b8cd9b5112ae77"
+ },
+ "de-s-0009": {
+  "prompt": "5dfe40a67cc1658a",
+  "answer": "e2f90679518ffc7c",
+  "slow": "fb66459a2532a69f"
+ },
+ "de-s-0010": {
+  "prompt": "5ba7e5b5abf298b8",
+  "answer": "c5a9897630ace411",
+  "slow": "33b8de87d9e614bb"
+ },
+ "de-s-0011": {
+  "prompt": "3b603247e57df523",
+  "answer": "bcf96ce0c7ba241b",
+  "slow": "045d0b7ec548487d"
+ },
+ "de-n-0001": {
+  "prompt": "a6415f1b7bcf1db4",
+  "answer": "0246d69a5e16eb40",
+  "slow": "e99a90691901e558"
+ },
+ "de-n-0002": {
+  "prompt": "3537e034364a03ba",
+  "answer": "46dd97a4070af22c",
+  "slow": "534c3c3fe5ecc168"
+ },
+ "de-n-0003": {
+  "prompt": "6b256d325e5d6d1e",
+  "answer": "46c7e801be37fb7f",
+  "slow": "fc049045c9ca65eb"
+ },
+ "de-n-0004": {
+  "prompt": "4c6da330ee587e93",
+  "answer": "719160afb42282ce",
+  "slow": "40e85bf26b1eeedc"
+ },
+ "de-n-0005": {
+  "prompt": "ba57c3ff2bef4c4c",
+  "answer": "f221f7ef178f33ec",
+  "slow": "f7ac53cc965683b9"
+ },
+ "de-n-0006": {
+  "prompt": "914e9f3ded4183ff",
+  "answer": "30d4294aeb833497",
+  "slow": "fdc86ddb1d56d72a"
+ },
+ "de-n-0007": {
+  "prompt": "080f60e79c67651b",
+  "answer": "bb233e0b35fc3d35",
+  "slow": "fb2cc2cb071260a1"
+ },
+ "de-n-0008": {
+  "prompt": "4bbb6d9e75c90bd1",
+  "answer": "7a95e1311884e377",
+  "slow": "94b34c37aceec3e5"
+ },
+ "de-n-0009": {
+  "prompt": "10b286986ebabd4f",
+  "answer": "425fa132cfeb42f4",
+  "slow": "96b3bc66c5010267"
+ },
+ "de-n-0010": {
+  "prompt": "99634dc50d840578",
+  "answer": "c38e70fe75147afc",
+  "slow": "fd58f69f24d2e976"
+ },
+ "de-n-0011": {
+  "prompt": "0988f059c6e00220",
+  "answer": "aefc5fd4de714c56",
+  "slow": "218193b0c3f5290e"
+ },
+ "de-n-0012": {
+  "prompt": "aa09ddd009b0bc8a",
+  "answer": "aa3835ee399477fb",
+  "slow": "e5f49312823808d6"
+ },
+ "de-n-0013": {
+  "prompt": "a35d055030c8fc81",
+  "answer": "8ffeb81475a55364",
+  "slow": "67b3fe855c33d5d4"
+ },
+ "de-n-0014": {
+  "prompt": "f02ee3704df05783",
+  "answer": "028c26d7001184a1",
+  "slow": "3a7ae86ef7e0ea28"
+ },
+ "de-n-0015": {
+  "prompt": "732698921ef2676c",
+  "answer": "63731917eeec424f",
+  "slow": "cf7196e0f5a8a21f"
+ },
+ "de-n-0016": {
+  "prompt": "426fb39085d607db",
+  "answer": "9f5b268d5119c83d",
+  "slow": "a8941d06909dd20c"
+ },
+ "de-n-0017": {
+  "prompt": "4e5c1dcfa4a0c6df",
+  "answer": "8086997319e47ab3",
+  "slow": "99a9b2d95d490ed4"
+ },
+ "de-n-0018": {
+  "prompt": "12b398c9b5dbdc17",
+  "answer": "4a10d7c4854f3c71",
+  "slow": "2c2ea6c93ac081a9"
+ },
+ "de-n-0019": {
+  "prompt": "be391be44e34ee1f",
+  "answer": "7a0201b744c5e59c",
+  "slow": "a85e2f59f658aaa3"
+ },
+ "de-n-0020": {
+  "prompt": "ea3cd057ff48721c",
+  "answer": "44ff8ca49932a49b",
+  "slow": "427fc3f9f9d711a2"
+ },
+ "de-n-0021": {
+  "prompt": "de32269785c4000f",
+  "answer": "2cff0259b6826725",
+  "slow": "6cc2a6d9f2548fa3"
+ },
+ "de-n-0022": {
+  "prompt": "6625e210f6f7b334",
+  "answer": "da9aa21c942abacf",
+  "slow": "13b22db33f999eb9"
+ },
+ "de-n-0023": {
+  "prompt": "1963d8879f16855d",
+  "answer": "fffa820e5ad9336b",
+  "slow": "49f03c247c3a141b"
+ },
+ "de-n-0024": {
+  "prompt": "0306bbcbf345712d",
+  "answer": "7ad5f589def43683",
+  "slow": "3f0893764e51de43"
+ },
+ "de-a-0002": {
+  "prompt": "89442e4db0bfa92d",
+  "answer": "ae2934695afa3dd3",
+  "slow": "0eee404092d77dcd"
+ },
+ "de-a-0003": {
+  "prompt": "5425bb4e6f50d098",
+  "answer": "af36aa7bf917883c",
+  "slow": "d2fecadf66501a87"
+ },
+ "de-a-0004": {
+  "prompt": "35a15f58524ce7f4",
+  "answer": "de2628a0c9292c4f",
+  "slow": "75197c1b7271f13b"
+ },
+ "de-a-0005": {
+  "prompt": "ab6df2e1a59de80e",
+  "answer": "9784d32013645272",
+  "slow": "b01219f101ee148f"
+ },
+ "de-a-0006": {
+  "prompt": "c03c1d8f1441b56d",
+  "answer": "03caa7fa1b0911bc",
+  "slow": "fb2609a9db84986f"
+ },
+ "de-a-0007": {
+  "prompt": "3c1a4a3b9617cf1b",
+  "answer": "494ed03c54384960",
+  "slow": "67daea12f8159488"
+ },
+ "de-w-0049": {
+  "prompt": "0f971a2817e1b091",
+  "answer": "07392dbacda5e40f",
+  "slow": "4641986d5358957e"
+ },
+ "de-s-0012": {
+  "prompt": "4cf49ac3b62fc7cc",
+  "answer": "8251f76e1c15b11e",
+  "slow": "50005795a646ac7d"
+ },
+ "de-s-0013": {
+  "prompt": "27e2fccbf8a8b1d1",
+  "answer": "6c95cbb8a0295b66",
+  "slow": "5b5d10a6c236ec53"
+ },
+ "de-s-0014": {
+  "prompt": "5fe71ef5866d7a1c",
+  "answer": "53f7062c392b290a",
+  "slow": "06444a2894c1c98c"
+ },
+ "de-s-0015": {
+  "prompt": "f820a1c2218aad0a",
+  "answer": "faf36631d905a08d",
+  "slow": "98b088f6f0aa9140"
+ },
+ "de-s-0016": {
+  "prompt": "bba466d1db6e890b",
+  "answer": "81081fe7317423e6",
+  "slow": "18c9ef4af6bc27c7"
+ },
+ "de-s-0017": {
+  "prompt": "b7d644328e118564",
+  "answer": "0254b1e613c36e3d",
+  "slow": "c25934f7921efa65"
+ }
+}

@@ -1,0 +1,95 @@
+# Deck: Premiere Pro shortcuts
+# Prompt voice: en-US
+# Answer voice: en-US
+
+## Group: Cutting
+Q: How do you cut a clip at the playhead?
+A: Control K cuts the clip at the playhead.
+Note: Ctrl+K. On a Mac, Cmd+K.
+
+Q: How do you cut every track at the playhead at once?
+A: Control Shift K cuts all the tracks.
+Note: Ctrl+Shift+K
+
+Q: What does a ripple delete do?
+A: A ripple delete removes a clip and closes the gap it leaves.
+
+Q: What is the shortcut for a ripple delete?
+A: Shift Delete does a ripple delete.
+Note: Shift+Delete
+
+Q: What does the Q key do?
+A: Q trims the start of the clip up to the playhead and closes the gap.
+Note: Ripple Trim Previous Edit to Playhead
+
+Q: What does the W key do?
+A: W trims the end of the clip back to the playhead and closes the gap.
+Note: Ripple Trim Next Edit to Playhead
+
+Q: How do you jump between cuts?
+A: The Up and Down arrows jump to the previous and next cut.
+
+## Group: Tools
+Q: Which key picks the Selection tool?
+A: V picks the Selection tool.
+
+Q: Which key picks the Razor tool?
+A: C picks the Razor tool.
+
+Q: Which key picks the Ripple Edit tool?
+A: B picks the Ripple Edit tool.
+
+Q: Which key picks the Rolling Edit tool?
+A: N picks the Rolling Edit tool.
+
+Q: What does a rolling edit do?
+A: A rolling edit moves the cut between two clips without changing the total length.
+
+Q: Which key picks the Slip tool?
+A: Y picks the Slip tool.
+
+Q: What does the Slip tool do?
+A: The Slip tool changes which part of a clip shows, without moving the clip.
+
+## Group: Timeline
+Q: What do J, K and L do?
+A: J plays backward, K stops, and L plays forward.
+Note: Press J or L again to go faster.
+
+Q: Which keys mark the in and out points?
+A: I marks in, and O marks out.
+
+Q: How do you clear the in and out points?
+A: Control Shift X clears both points.
+Note: Ctrl+Shift+X
+
+Q: Which key turns snapping on and off?
+A: S turns snapping on and off.
+
+Q: Which key adds a marker?
+A: M adds a marker at the playhead.
+
+Q: How do you fit the whole sequence in the timeline?
+A: The backslash key fits the whole sequence. Press it again to zoom back.
+Note: \
+
+## Group: Clips and export
+Q: How do you change a clip's speed?
+A: Control R opens the speed and duration window.
+Note: Ctrl+R
+
+Q: Which key opens audio gain?
+A: G opens audio gain for the selected clip.
+
+Q: How do you add the default video transition?
+A: Control D adds the default video transition.
+Note: Ctrl+D. Ctrl+Shift+D adds the audio one.
+
+Q: How do you link or unlink a clip's video and audio?
+A: Control L links or unlinks them.
+Note: Ctrl+L
+
+Q: What is the first step to export a sequence?
+A: Select the sequence, then press Control M.
+Note: Ctrl+M
+Pause: 6

@@ -1,0 +1,81 @@
+# Deck: Electrical basics
+# Prompt voice: en-US
+# Answer voice: en-US
+
+## Group: The basic units
+Q: What is voltage?
+A: Voltage is the electrical push between two points, measured in volts.
+
+Q: What is current?
+A: Current is how much charge flows each second, measured in amps.
+
+Q: What is resistance?
+A: Resistance is how much a material opposes current, measured in ohms.
+
+Q: What is power?
+A: Power is how fast energy is used, measured in watts.
+
+Q: What is a kilowatt hour?
+A: A kilowatt hour is the energy used by one thousand watts running for one hour.
+
+## Group: Formulas
+Q: What is Ohm's law?
+A: V = I × R
+Say: Voltage equals current times resistance.
+Note: V is volts, I is amps, R is ohms.
+
+Q: How do you find current from voltage and resistance?
+A: I = V ÷ R
+Say: Current equals voltage divided by resistance.
+
+Q: What is the formula for electrical power?
+A: P = V × I
+Say: Power equals voltage times current.
+
+Q: How many amps does a 1200 watt heater draw on 120 volts?
+A: 1200 W ÷ 120 V = 10 A
+Say: Ten amps. Twelve hundred watts divided by one hundred twenty volts.
+Pause: 7
+
+Q: What happens to power if voltage doubles and resistance stays the same?
+A: The power goes up four times.
+Note: P = V² ÷ R
+
+## Group: Circuits
+Q: What stays the same through every part of a series circuit?
+A: The current is the same through every part of a series circuit.
+
+Q: What stays the same across every branch of a parallel circuit?
+A: The voltage is the same across every branch of a parallel circuit.
+
+Q: How do you add resistors in series?
+A: In series, you simply add the resistances together.
+
+Q: What happens to total resistance when you add a resistor in parallel?
+A: Adding a resistor in parallel lowers the total resistance.
+
+Q: What is a short circuit?
+A: A short circuit is an unintended path with almost no resistance, so a very large current flows.
+
+Q: What is an open circuit?
+A: An open circuit has a break in the path, so no current flows.
+
+## Group: Parts
+Q: What does a capacitor do?
+A: A capacitor stores energy in an electric field, and resists quick changes in voltage.
+
+Q: What does an inductor do?
+A: An inductor stores energy in a magnetic field, and resists quick changes in current.
+
+Q: What does a diode do?
+A: A diode lets current flow in one direction only.
+
+Q: What does a transformer do?
+A: A transformer raises or lowers AC voltage using two coils.
+
+Q: What does a circuit breaker protect?
+A: A circuit breaker protects the wiring from too much current.
+
+Q: What does a GFCI outlet protect?
+A: A GFCI outlet protects people, by cutting power when current leaks to ground.
+Say: A G F C I outlet protects people, by cutting power when current leaks to ground.

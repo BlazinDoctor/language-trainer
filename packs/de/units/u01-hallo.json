@@ -1,0 +1,403 @@
+{
+ "id": "de-u01",
+ "title": "Greetings and introductions",
+ "level": "A1",
+ "goals": [
+  "Greet people and say goodbye",
+  "Say your name and where you are from"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-sein",
+   "title": "sein (to be)",
+   "body": "The verb sein means to be. It is irregular, so learn all six forms: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind. Use du with friends, family and children. Use Sie with strangers, officials and at shops or hotels. Sie always has a capital S and takes the same verb form as they.",
+   "examples": [
+    {
+     "target": "Ich bin müde.",
+     "en": "I am tired."
+    },
+    {
+     "target": "Bist du müde?",
+     "en": "Are you tired?"
+    },
+    {
+     "target": "Wir sind hier.",
+     "en": "We are here."
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-w-0001",
+   "pos": "word",
+   "target": "Hallo",
+   "en": [
+    "hello"
+   ]
+  },
+  {
+   "id": "de-p-0001",
+   "pos": "phrase",
+   "target": "Guten Morgen",
+   "en": [
+    "good morning"
+   ]
+  },
+  {
+   "id": "de-p-0002",
+   "pos": "phrase",
+   "target": "Guten Tag",
+   "en": [
+    "good day"
+   ],
+   "note": "The normal polite hello during the day."
+  },
+  {
+   "id": "de-p-0003",
+   "pos": "phrase",
+   "target": "Guten Abend",
+   "en": [
+    "good evening"
+   ]
+  },
+  {
+   "id": "de-p-0004",
+   "pos": "phrase",
+   "target": "Gute Nacht",
+   "en": [
+    "good night"
+   ],
+   "note": "Only when someone is going to bed."
+  },
+  {
+   "id": "de-p-0005",
+   "pos": "phrase",
+   "target": "Auf Wiedersehen",
+   "en": [
+    "goodbye"
+   ],
+   "note": "Formal. With friends, say Tschüss."
+  },
+  {
+   "id": "de-w-0002",
+   "pos": "word",
+   "target": "Tschüss",
+   "en": [
+    "bye",
+    "goodbye"
+   ]
+  },
+  {
+   "id": "de-p-0006",
+   "pos": "phrase",
+   "target": "Bis später",
+   "en": [
+    "see you later"
+   ]
+  },
+  {
+   "id": "de-p-0007",
+   "pos": "phrase",
+   "target": "Bis morgen",
+   "en": [
+    "see you tomorrow"
+   ]
+  },
+  {
+   "id": "de-w-0003",
+   "pos": "word",
+   "target": "ja",
+   "en": [
+    "yes"
+   ]
+  },
+  {
+   "id": "de-w-0004",
+   "pos": "word",
+   "target": "nein",
+   "en": [
+    "no"
+   ]
+  },
+  {
+   "id": "de-w-0005",
+   "pos": "word",
+   "target": "bitte",
+   "en": [
+    "please",
+    "you're welcome"
+   ],
+   "note": "Also means you're welcome."
+  },
+  {
+   "id": "de-w-0006",
+   "pos": "word",
+   "target": "danke",
+   "en": [
+    "thank you",
+    "thanks"
+   ]
+  },
+  {
+   "id": "de-p-0008",
+   "pos": "phrase",
+   "target": "Vielen Dank",
+   "en": [
+    "thank you very much",
+    "many thanks"
+   ]
+  },
+  {
+   "id": "de-w-0007",
+   "pos": "word",
+   "target": "Entschuldigung",
+   "en": [
+    "excuse me",
+    "sorry"
+   ]
+  },
+  {
+   "id": "de-p-0009",
+   "pos": "phrase",
+   "target": "Es tut mir leid",
+   "en": [
+    "I'm sorry"
+   ]
+  },
+  {
+   "id": "de-p-0010",
+   "pos": "phrase",
+   "target": "Wie geht es dir?",
+   "en": [
+    "How are you?"
+   ],
+   "note": "To a friend. To a stranger: Wie geht es Ihnen?"
+  },
+  {
+   "id": "de-p-0011",
+   "pos": "phrase",
+   "target": "Mir geht es gut",
+   "en": [
+    "I'm doing well"
+   ]
+  },
+  {
+   "id": "de-p-0012",
+   "pos": "phrase",
+   "target": "Wie heißt du?",
+   "en": [
+    "What is your name, to a friend?",
+    "What is your name?"
+   ]
+  },
+  {
+   "id": "de-p-0013",
+   "pos": "phrase",
+   "target": "Wie heißen Sie?",
+   "en": [
+    "What is your name, to a stranger?",
+    "What is your name?"
+   ]
+  },
+  {
+   "id": "de-p-0014",
+   "pos": "phrase",
+   "target": "Freut mich",
+   "en": [
+    "nice to meet you",
+    "pleased to meet you"
+   ]
+  },
+  {
+   "id": "de-p-0015",
+   "pos": "phrase",
+   "target": "Ich weiß nicht",
+   "en": [
+    "I don't know"
+   ]
+  },
+  {
+   "id": "de-p-0016",
+   "pos": "phrase",
+   "target": "Ich verstehe nicht",
+   "en": [
+    "I don't understand"
+   ]
+  },
+  {
+   "id": "de-p-0017",
+   "pos": "phrase",
+   "target": "Sprechen Sie Englisch?",
+   "en": [
+    "Do you speak English?"
+   ]
+  },
+  {
+   "id": "de-p-0018",
+   "pos": "phrase",
+   "target": "Langsamer, bitte",
+   "en": [
+    "slower, please"
+   ]
+  },
+  {
+   "id": "de-v-0001",
+   "pos": "verb",
+   "target": "sein",
+   "en": [
+    "to be"
+   ],
+   "present": [
+    "bin",
+    "bist",
+    "ist",
+    "sind",
+    "seid",
+    "sind"
+   ],
+   "participle": "gewesen",
+   "aux": "sein",
+   "separable": false,
+   "irregular": true
+  },
+  {
+   "id": "de-v-0002",
+   "pos": "verb",
+   "target": "heißen",
+   "en": [
+    "to be called"
+   ],
+   "present": [
+    "heiße",
+    "heißt",
+    "heißt",
+    "heißen",
+    "heißt",
+    "heißen"
+   ],
+   "participle": "geheißen",
+   "aux": "haben",
+   "separable": false,
+   "note": "Ich heiße is how you say my name is."
+  },
+  {
+   "id": "de-v-0003",
+   "pos": "verb",
+   "target": "kommen",
+   "en": [
+    "to come"
+   ],
+   "present": [
+    "komme",
+    "kommst",
+    "kommt",
+    "kommen",
+    "kommt",
+    "kommen"
+   ],
+   "participle": "gekommen",
+   "aux": "sein",
+   "separable": false
+  },
+  {
+   "id": "de-a-0001",
+   "pos": "adjective",
+   "target": "müde",
+   "en": [
+    "tired"
+   ]
+  },
+  {
+   "id": "de-w-0008",
+   "pos": "word",
+   "target": "hier",
+   "en": [
+    "here"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0001",
+   "target": "Ich heiße Anna.",
+   "en": [
+    "My name is Anna."
+   ],
+   "uses": [
+    "de-v-0002"
+   ],
+   "grammar": [
+    "de-g-sein"
+   ]
+  },
+  {
+   "id": "de-s-0002",
+   "target": "Ich bin müde.",
+   "en": [
+    "I am tired."
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-a-0001"
+   ],
+   "grammar": [
+    "de-g-sein"
+   ]
+  },
+  {
+   "id": "de-s-0003",
+   "target": "Bist du müde?",
+   "en": [
+    "Are you tired?"
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-a-0001"
+   ],
+   "grammar": [
+    "de-g-sein"
+   ]
+  },
+  {
+   "id": "de-s-0004",
+   "target": "Wir sind hier.",
+   "en": [
+    "We are here."
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-w-0008"
+   ],
+   "grammar": [
+    "de-g-sein"
+   ]
+  },
+  {
+   "id": "de-s-0005",
+   "target": "Woher kommst du?",
+   "en": [
+    "Where do you come from?"
+   ],
+   "uses": [
+    "de-v-0003"
+   ],
+   "grammar": [
+    "de-g-sein"
+   ]
+  },
+  {
+   "id": "de-s-0006",
+   "target": "Ich komme aus den USA.",
+   "en": [
+    "I come from the USA."
+   ],
+   "uses": [
+    "de-v-0003"
+   ],
+   "grammar": [
+    "de-g-sein"
+   ]
+  }
+ ]
+}

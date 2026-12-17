@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121418">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Language Trainer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root {
+  --bg: #121418; --panel: #1b1e24; --raised: #242830; --line: #2a2f38; --edge: #4a5260;
+  --text: #e6e8eb; --quiet: #9aa3ad; --accent: #5b9cf5; --on-accent: #0d1420;
+  --accent-soft: #1d2a3d; --right: #4caf7a; --wrong: #e98080; --hard: #d9a441; --hard-soft: #332a18;
+  font-size: calc(17px * var(--scale, 1));
+}
+:root[data-size=small] { --scale: .9; }
+:root[data-size=large] { --scale: 1.25; }
+:root[data-size=xlarge] { --scale: 1.5; }
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); scrollbar-color: var(--edge) var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; font: 1rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif; overflow-wrap: break-word; }
+main { flex: 1; width: 100%; max-width: 33rem; margin: 0 auto; padding: 1.25rem 1rem 1.5rem; outline: 0; }
+h1 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .25rem; font-weight: 650; text-wrap: balance; }
+h2 { font-size: 1.05rem; margin: 1.9rem 0 .6rem; font-weight: 650; }
+p { margin: 0 0 .75rem; }
+a { color: var(--accent); }
+.quiet { color: var(--quiet); }
+.small { font-size: .88rem; }
+b, .grow, textarea, pre { overflow-wrap: anywhere; }
+.playing b, .modes b { overflow-wrap: break-word; }
+.stack > * + * { margin-top: .6rem; }
+.row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+svg { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Buttons and fields */
+button, .button, select, input, textarea { font: inherit; color: inherit; }
+button, .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.85rem; padding: .5rem 1rem;
+  border: 1px solid var(--line); border-radius: .6rem; background: var(--raised); text-decoration: none; cursor: pointer; text-align: center;
+}
+button:hover, .button:hover { border-color: var(--edge); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus-visible { outline: 0; }
+.primary, .primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
+.wide { width: 100%; }
+.plain { background: none; border-color: transparent; color: var(--accent); padding-inline: .5rem; }
+.icon { padding: .5rem; min-width: 2.85rem; }
+.danger { color: var(--wrong); }
+select, textarea, input[type=text] { width: 100%; background: var(--panel); border: 1px solid var(--edge); border-radius: .6rem; padding: .6rem .7rem; min-height: 2.85rem; }
+textarea { display: block; min-height: 19rem; resize: vertical; font: .92rem/1.55 ui-monospace, Consolas, "Roboto Mono", monospace; }
+label.field { display: block; }
+label.field > span { display: block; margin-bottom: .3rem; }
+input[type=checkbox] { appearance: none; flex: none; width: 1.4rem; height: 1.4rem; margin: 0; border: 2px solid var(--edge); border-radius: .35rem; display: grid; place-content: center; cursor: pointer; }
+input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox]:checked::after { content: ""; width: .38rem; height: .72rem; border: solid var(--on-accent); border-width: 0 .17rem .17rem 0; transform: translateY(-.08rem) rotate(45deg); }
+
+/* Pick one of several */
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6.2rem, 100%), 1fr)); gap: .5rem; }
+.choices button { padding-inline: .4rem; }
+.choices.four { grid-template-columns: 1fr 1fr; }
+.choices button[aria-pressed=true], .modes button[aria-pressed=true] { background: var(--accent-soft); border-color: var(--accent); }
+.modes { display: grid; gap: .5rem; }
+.modes button { display: block; text-align: left; padding: .7rem .9rem; }
+.modes b { display: block; font-weight: 650; }
+
+/* Lists */
+.list { border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); overflow: hidden; }
+.list > * + * { border-top: 1px solid var(--line); }
+.item { display: flex; align-items: center; gap: .8rem; padding: .75rem .9rem; min-height: 3.2rem; color: inherit; text-decoration: none; }
+label.item { cursor: pointer; }
+a.item:hover, label.item:hover { background: var(--raised); }
+.item b { font-weight: 600; display: block; }
+.item .small { display: block; }
+.item > svg { color: var(--quiet); }
+.card-row { align-items: flex-start; padding-right: .4rem; }
+.card-row .answer { color: var(--quiet); }
+.card-row button { background: none; border-color: transparent; color: var(--quiet); }
+.card-row button[aria-pressed=true] { color: var(--hard); }
+.card-row button[aria-pressed=true] svg { fill: currentColor; }
+summary { padding: .75rem .9rem; min-height: 3.2rem; cursor: pointer; display: flex; align-items: center; gap: .6rem; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; width: .5rem; height: .5rem; border: solid var(--quiet); border-width: 0 2px 2px 0; transform: rotate(-45deg); flex: none; }
+details[open] > summary::before { transform: rotate(45deg); }
+summary:hover { background: var(--raised); }
+details > div { border-top: 1px solid var(--line); }
+.hard-text { color: var(--hard); }
+.note { border: 1px solid var(--line); border-radius: .75rem; padding: .75rem .9rem; background: var(--panel); margin-bottom: 1rem; }
+.note.warn { border-color: var(--hard); background: var(--hard-soft); }
+.note > :last-child { margin-bottom: 0; }
+.resume { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; margin: 1rem 0; }
+.resume p { margin-bottom: .8rem; }
+.sticky { position: sticky; bottom: calc(var(--dock, 4rem)); padding: .9rem 0 .7rem; background: linear-gradient(transparent, var(--bg) 22%); z-index: 1; }
+.issues button { width: 100%; justify-content: flex-start; text-align: left; border: 0; border-radius: 0; background: none; }
+.issues b { flex: none; min-width: 4.2rem; }
+.issues .error b { color: var(--wrong); }
+.issues .warning b { color: var(--hard); }
+.bar { height: .35rem; border-radius: 1rem; background: var(--raised); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+pre.log { margin: .6rem 0 0; font-size: .85rem; white-space: pre-wrap; color: var(--quiet); }
+
+/* Bottom bar */
+#dock { position: sticky; bottom: 0; background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 2; }
+#tabs { display: flex; max-width: 33rem; margin: 0 auto; }
+#tabs a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .5rem .2rem .45rem; color: var(--quiet); text-decoration: none; font-size: min(.78rem, 4.2vw); min-height: 3.4rem; }
+#tabs a[aria-current] { color: var(--accent); }
+#mini:empty { display: none; }
+#mini > div { display: flex; align-items: center; gap: .6rem; max-width: 33rem; margin: 0 auto; padding: .4rem 1rem; border-bottom: 1px solid var(--line); }
+#mini a { color: inherit; text-decoration: none; }
+#mini .line { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#notices > * { display: flex; align-items: center; justify-content: center; gap: .8rem; flex-wrap: wrap; padding: .6rem 1rem; background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+#notices .warn { background: var(--hard-soft); }
+#toast { position: fixed; left: 50%; bottom: calc(var(--dock, 4rem) + 1rem); transform: translateX(-50%); max-width: min(30rem, calc(100vw - 2rem)); background: var(--text); color: var(--bg); padding: .6rem 1rem; border-radius: .6rem; z-index: 5; }
+#toast:empty { display: none; }
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--edge); border-radius: .9rem; padding: 1.2rem; max-width: min(26rem, calc(100vw - 2rem)); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+
+/* Lesson */
+body.lesson #tabs, body.lesson #mini { display: none; }
+body.lesson #dock { border: 0; }
+.playing { height: calc(100dvh - 2.75rem - 1px); display: flex; flex-direction: column; gap: 1rem; }
+.playing header { display: flex; align-items: center; gap: .5rem; }
+.playing .clock { font-variant-numeric: tabular-nums; }
+.now { flex: 1; min-height: 7.5rem; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; gap: .9rem; text-align: center; padding: 1rem 0; }
+.now .ask { font-size: 1.3rem; line-height: 1.35; text-wrap: balance; }
+.now > * { flex: none; }
+.now .reply { font-size: 1.65rem; line-height: 1.3; font-weight: 650; min-height: 4.3rem; text-wrap: balance; display: grid; place-content: center; }
+.now .reply .turn { font-size: 1.1rem; font-weight: 400; color: var(--accent); width: 11rem; }
+.now .turn .bar { margin-top: .6rem; }
+.now .note-line { min-height: 1.5rem; }
+.transport { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: .6rem; }
+.transport button { min-height: 4rem; flex-direction: column; gap: .15rem; font-size: .88rem; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.two button { min-height: 3.4rem; padding-inline: .4rem; }
+.transport button { padding-inline: .2rem; }
+.two .is-hard { background: var(--hard-soft); border-color: var(--hard); color: var(--hard); }
+.stop { min-height: 4.2rem; font-size: 1.15rem; font-weight: 650; border-color: var(--edge); }
+:root:is([data-size=large], [data-size=xlarge]) .playing { gap: .6rem; }
+:root:is([data-size=large], [data-size=xlarge]) :is(.transport button, .stop, .two button) { min-height: 3rem; }
+:root:is([data-size=large], [data-size=xlarge]) .now { padding: 0; gap: .4rem; }
+:root[data-size=xlarge] .now .reply { font-size: 1.35rem; }
+@media (max-height: 620px) { .playing { gap: .6rem; } .now { padding: .3rem 0; } .transport button, .stop { min-height: 3.2rem; } }
+@media (prefers-reduced-motion: no-preference) { .now .bar > i, header + .bar > i { transition: transform .25s linear; } }
+
+</style>
+</head>
+<body>
+<div id="notices" role="status"></div>
+<main id="screen" tabindex="-1"></main>
+<div id="dock">
+  <div id="mini"></div>
+  <nav id="tabs" aria-label="Main"></nav>
+</div>
+<div id="toast" role="status"></div>
+<script>window.LT_DATA = {"version":"1a561479bb","built":"2026-12-17","decks":[{"id":"electrical-basics","title":"Electrical basics","voices":{"prompt":"en-US","answer":"en-US"},"items":[{"group":"The basic units","prompt":"What is voltage?","answer":"Voltage is the electrical push between two points, measured in volts.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0001","clips":{"prompt":"electrical-basics/0a976a35deda34a7.mp3","answer":"electrical-basics/1bba56eea7ee6925.mp3"}},{"group":"The basic units","prompt":"What is current?","answer":"Current is how much charge flows each second, measured in amps.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0002","clips":{"prompt":"electrical-basics/0d01e7d5d5d9f04c.mp3","answer":"electrical-basics/db256729b57ec948.mp3"}},{"group":"The basic units","prompt":"What is resistance?","answer":"Resistance is how much a material opposes current, measured in ohms.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0003","clips":{"prompt":"electrical-basics/e58198e7f5c4feb6.mp3","answer":"electrical-basics/61a719b108ca27cb.mp3"}},{"group":"The basic units","prompt":"What is power?","answer":"Power is how fast energy is used, measured in watts.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0004","clips":{"prompt":"electrical-basics/fd81f59f598e1dde.mp3","answer":"electrical-basics/3f9a880db7382ce1.mp3"}},{"group":"The basic units","prompt":"What is a kilowatt hour?","answer":"A kilowatt hour is the energy used by one thousand watts running for one hour.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0005","clips":{"prompt":"electrical-basics/4cf4b01db2fa5f91.mp3","answer":"electrical-basics/d90da24ee871efed.mp3"}},{"group":"Formulas","prompt":"What is Ohm's law?","answer":"V = I × R","say":"Voltage equals current times resistance.","promptSay":null,"note":"V is volts, I is amps, R is ohms.","pause":null,"id":"electrical-basics-0006","clips":{"prompt":"electrical-basics/7f68a10afd337ded.mp3","answer":"electrical-basics/1fa1439af0e6c3dc.mp3"}},{"group":"Formulas","prompt":"How do you find current from voltage and resistance?","answer":"I = V ÷ R","say":"Current equals voltage divided by resistance.","promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0007","clips":{"prompt":"electrical-basics/ec2f9223fa925c29.mp3","answer":"electrical-basics/82fdc73fc1e46be3.mp3"}},{"group":"Formulas","prompt":"What is the formula for electrical power?","answer":"P = V × I","say":"Power equals voltage times current.","promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0008","clips":{"prompt":"electrical-basics/290b733b6590819b.mp3","answer":"electrical-basics/0dfab3ec9e6fa6cf.mp3"}},{"group":"Formulas","prompt":"How many amps does a 1200 watt heater draw on 120 volts?","answer":"1200 W ÷ 120 V = 10 A","say":"Ten amps. Twelve hundred watts divided by one hundred twenty volts.","promptSay":null,"note":null,"pause":7,"id":"electrical-basics-0009","clips":{"prompt":"electrical-basics/0aa38ccaa8b45921.mp3","answer":"electrical-basics/841c2763c1806116.mp3"}},{"group":"Formulas","prompt":"What happens to power if voltage doubles and resistance stays the same?","answer":"The power goes up four times.","say":null,"promptSay":null,"note":"P = V² ÷ R","pause":null,"id":"electrical-basics-0010","clips":{"prompt":"electrical-basics/c9d3c92b22cce9a8.mp3","answer":"electrical-basics/826bbb94916b5450.mp3"}},{"group":"Circuits","prompt":"What stays the same through every part of a series circuit?","answer":"The current is the same through every part of a series circuit.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0011","clips":{"prompt":"electrical-basics/ddaeb83d8b1d6c7f.mp3","answer":"electrical-basics/aabcd4fabfede61d.mp3"}},{"group":"Circuits","prompt":"What stays the same across every branch of a parallel circuit?","answer":"The voltage is the same across every branch of a parallel circuit.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0012","clips":{"prompt":"electrical-basics/a8dff038d6aa1801.mp3","answer":"electrical-basics/83aa69fe1c700f4d.mp3"}},{"group":"Circuits","prompt":"How do you add resistors in series?","answer":"In series, you simply add the resistances together.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0013","clips":{"prompt":"electrical-basics/aa3812357ac451ed.mp3","answer":"electrical-basics/af5bf1226d2a208b.mp3"}},{"group":"Circuits","prompt":"What happens to total resistance when you add a resistor in parallel?","answer":"Adding a resistor in parallel lowers the total resistance.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0014","clips":{"prompt":"electrical-basics/775d89ce97fad368.mp3","answer":"electrical-basics/7f3b3b44f0673e38.mp3"}},{"group":"Circuits","prompt":"What is a short circuit?","answer":"A short circuit is an unintended path with almost no resistance, so a very large current flows.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0015","clips":{"prompt":"electrical-basics/6909d571ebd99727.mp3","answer":"electrical-basics/965493efdda72bb9.mp3"}},{"group":"Circuits","prompt":"What is an open circuit?","answer":"An open circuit has a break in the path, so no current flows.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0016","clips":{"prompt":"electrical-basics/1a8f23b3e4c644c3.mp3","answer":"electrical-basics/f8abbd27d3309514.mp3"}},{"group":"Parts","prompt":"What does a capacitor do?","answer":"A capacitor stores energy in an electric field, and resists quick changes in voltage.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0017","clips":{"prompt":"electrical-basics/e1fd24f77275dfdf.mp3","answer":"electrical-basics/98d610e60fa1dc89.mp3"}},{"group":"Parts","prompt":"What does an inductor do?","answer":"An inductor stores energy in a magnetic field, and resists quick changes in current.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0018","clips":{"prompt":"electrical-basics/4424d2250cff14e3.mp3","answer":"electrical-basics/e52b9c3310255167.mp3"}},{"group":"Parts","prompt":"What does a diode do?","answer":"A diode lets current flow in one direction only.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0019","clips":{"prompt":"electrical-basics/c54a9f7f6e6ace06.mp3","answer":"electrical-basics/f2332f4c2e28ea53.mp3"}},{"group":"Parts","prompt":"What does a transformer do?","answer":"A transformer raises or lowers AC voltage using two coils.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0020","clips":{"prompt":"electrical-basics/a7201d5a8bdbe019.mp3","answer":"electrical-basics/ea66234a33d06aa4.mp3"}},{"group":"Parts","prompt":"What does a circuit breaker protect?","answer":"A circuit breaker protects the wiring from too much current.","say":null,"promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0021","clips":{"prompt":"electrical-basics/f422a78f29742f65.mp3","answer":"electrical-basics/2e708a8a4338c915.mp3"}},{"group":"Parts","prompt":"What does a GFCI outlet protect?","answer":"A GFCI outlet protects people, by cutting power when current leaks to ground.","say":"A G F C I outlet protects people, by cutting power when current leaks to ground.","promptSay":null,"note":null,"pause":null,"id":"electrical-basics-0022","clips":{"prompt":"electrical-basics/4e5e39d1cbd62089.mp3","answer":"electrical-basics/c3102eeaab6e43d2.mp3"}}],"groupClips":{"The basic units":"electrical-basics/5283950dabcfcd41.mp3","Formulas":"electrical-basics/b37e4f79d7634d0b.mp3","Circuits":"electrical-basics/249105323151435d.mp3","Parts":"electrical-basics/662b6a235f537e6a.mp3"}},{"id":"premiere-pro-shortcuts","title":"Premiere Pro shortcuts","voices":{"prompt":"en-US","answer":"en-US"},"items":[{"group":"Cutting","prompt":"How do you cut a clip at the playhead?","answer":"Control K cuts the clip at the playhead.","say":null,"promptSay":null,"note":"Ctrl+K. On a Mac, Cmd+K.","pause":null,"id":"premiere-pro-shortcuts-0001","clips":{"prompt":"premiere-pro-shortcuts/db9b45413dced13b.mp3","answer":"premiere-pro-shortcuts/be51341a7ce7347c.mp3"}},{"group":"Cutting","prompt":"How do you cut every track at the playhead at once?","answer":"Control Shift K cuts all the tracks.","say":null,"promptSay":null,"note":"Ctrl+Shift+K","pause":null,"id":"premiere-pro-shortcuts-0002","clips":{"prompt":"premiere-pro-shortcuts/f997c3af63c424fe.mp3","answer":"premiere-pro-shortcuts/ebf33c22f5567af1.mp3"}},{"group":"Cutting","prompt":"What does a ripple delete do?","answer":"A ripple delete removes a clip and closes the gap it leaves.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0003","clips":{"prompt":"premiere-pro-shortcuts/7c7b99853a8b04e5.mp3","answer":"premiere-pro-shortcuts/9be3a0636cea0ea4.mp3"}},{"group":"Cutting","prompt":"What is the shortcut for a ripple delete?","answer":"Shift Delete does a ripple delete.","say":null,"promptSay":null,"note":"Shift+Delete","pause":null,"id":"premiere-pro-shortcuts-0004","clips":{"prompt":"premiere-pro-shortcuts/1a2c8f350c45d530.mp3","answer":"premiere-pro-shortcuts/138dba1ba076e0ab.mp3"}},{"group":"Cutting","prompt":"What does the Q key do?","answer":"Q trims the start of the clip up to the playhead and closes the gap.","say":null,"promptSay":null,"note":"Ripple Trim Previous Edit to Playhead","pause":null,"id":"premiere-pro-shortcuts-0005","clips":{"prompt":"premiere-pro-shortcuts/821978e1a2282751.mp3","answer":"premiere-pro-shortcuts/f60717548636aa42.mp3"}},{"group":"Cutting","prompt":"What does the W key do?","answer":"W trims the end of the clip back to the playhead and closes the gap.","say":null,"promptSay":null,"note":"Ripple Trim Next Edit to Playhead","pause":null,"id":"premiere-pro-shortcuts-0006","clips":{"prompt":"premiere-pro-shortcuts/bf477ece6c3fd4ff.mp3","answer":"premiere-pro-shortcuts/ea9a1367feae51a0.mp3"}},{"group":"Cutting","prompt":"How do you jump between cuts?","answer":"The Up and Down arrows jump to the previous and next cut.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0007","clips":{"prompt":"premiere-pro-shortcuts/5ab58806a04861ca.mp3","answer":"premiere-pro-shortcuts/27828ede5e791025.mp3"}},{"group":"Tools","prompt":"Which key picks the Selection tool?","answer":"V picks the Selection tool.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0008","clips":{"prompt":"premiere-pro-shortcuts/606853fabf6df312.mp3","answer":"premiere-pro-shortcuts/37aeef1e9f76e9ee.mp3"}},{"group":"Tools","prompt":"Which key picks the Razor tool?","answer":"C picks the Razor tool.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0009","clips":{"prompt":"premiere-pro-shortcuts/af8ccd3b25e06ecf.mp3","answer":"premiere-pro-shortcuts/b1c79cb1e22c14bb.mp3"}},{"group":"Tools","prompt":"Which key picks the Ripple Edit tool?","answer":"B picks the Ripple Edit tool.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0010","clips":{"prompt":"premiere-pro-shortcuts/ac9b52f58e31467d.mp3","answer":"premiere-pro-shortcuts/1b75c2911c0508ad.mp3"}},{"group":"Tools","prompt":"Which key picks the Rolling Edit tool?","answer":"N picks the Rolling Edit tool.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0011","clips":{"prompt":"premiere-pro-shortcuts/784a3300e540057b.mp3","answer":"premiere-pro-shortcuts/715ec1458ad3a1b2.mp3"}},{"group":"Tools","prompt":"What does a rolling edit do?","answer":"A rolling edit moves the cut between two clips without changing the total length.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0012","clips":{"prompt":"premiere-pro-shortcuts/a8789530d416ccd5.mp3","answer":"premiere-pro-shortcuts/b96c042221d1345f.mp3"}},{"group":"Tools","prompt":"Which key picks the Slip tool?","answer":"Y picks the Slip tool.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0013","clips":{"prompt":"premiere-pro-shortcuts/bbbe044727bbd1c0.mp3","answer":"premiere-pro-shortcuts/c43375901f08c091.mp3"}},{"group":"Tools","prompt":"What does the Slip tool do?","answer":"The Slip tool changes which part of a clip shows, without moving the clip.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0014","clips":{"prompt":"premiere-pro-shortcuts/19293249e23476ec.mp3","answer":"premiere-pro-shortcuts/bf65ca3735778f85.mp3"}},{"group":"Timeline","prompt":"What do J, K and L do?","answer":"J plays backward, K stops, and L plays forward.","say":null,"promptSay":null,"note":"Press J or L again to go faster.","pause":null,"id":"premiere-pro-shortcuts-0015","clips":{"prompt":"premiere-pro-shortcuts/aa57109dbf6b4280.mp3","answer":"premiere-pro-shortcuts/6ee90b464ae6a3ef.mp3"}},{"group":"Timeline","prompt":"Which keys mark the in and out points?","answer":"I marks in, and O marks out.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0016","clips":{"prompt":"premiere-pro-shortcuts/3f8a6dcc55eda91c.mp3","answer":"premiere-pro-shortcuts/27f20163f3eb5fbb.mp3"}},{"group":"Timeline","prompt":"How do you clear the in and out points?","answer":"Control Shift X clears both points.","say":null,"promptSay":null,"note":"Ctrl+Shift+X","pause":null,"id":"premiere-pro-shortcuts-0017","clips":{"prompt":"premiere-pro-shortcuts/488cb3cf48095770.mp3","answer":"premiere-pro-shortcuts/385a52ce9fc93290.mp3"}},{"group":"Timeline","prompt":"Which key turns snapping on and off?","answer":"S turns snapping on and off.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0018","clips":{"prompt":"premiere-pro-shortcuts/8c79a43572b4ae0b.mp3","answer":"premiere-pro-shortcuts/520bd8a8b0f91cd3.mp3"}},{"group":"Timeline","prompt":"Which key adds a marker?","answer":"M adds a marker at the playhead.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0019","clips":{"prompt":"premiere-pro-shortcuts/dd2f515932e9eb76.mp3","answer":"premiere-pro-shortcuts/a95ef1eaac85213e.mp3"}},{"group":"Timeline","prompt":"How do you fit the whole sequence in the timeline?","answer":"The backslash key fits the whole sequence. Press it again to zoom back.","say":null,"promptSay":null,"note":"\\","pause":null,"id":"premiere-pro-shortcuts-0020","clips":{"prompt":"premiere-pro-shortcuts/b7a8abda7585d81b.mp3","answer":"premiere-pro-shortcuts/874bfcfa4a6efb5a.mp3"}},{"group":"Clips and export","prompt":"How do you change a clip's speed?","answer":"Control R opens the speed and duration window.","say":null,"promptSay":null,"note":"Ctrl+R","pause":null,"id":"premiere-pro-shortcuts-0021","clips":{"prompt":"premiere-pro-shortcuts/7ebfd0dda9a51455.mp3","answer":"premiere-pro-shortcuts/818768a1c236ae34.mp3"}},{"group":"Clips and export","prompt":"Which key opens audio gain?","answer":"G opens audio gain for the selected clip.","say":null,"promptSay":null,"note":null,"pause":null,"id":"premiere-pro-shortcuts-0022","clips":{"prompt":"premiere-pro-shortcuts/5178226926bc8a89.mp3","answer":"premiere-pro-shortcuts/28222f3d91c1a194.mp3"}},{"group":"Clips and export","prompt":"How do you add the default video transition?","answer":"Control D adds the default video transition.","say":null,"promptSay":null,"note":"Ctrl+D. Ctrl+Shift+D adds the audio one.","pause":null,"id":"premiere-pro-shortcuts-0023","clips":{"prompt":"premiere-pro-shortcuts/5755d054015fb093.mp3","answer":"premiere-pro-shortcuts/387e8de8a38e144f.mp3"}},{"group":"Clips and export","prompt":"How do you link or unlink a clip's video and audio?","answer":"Control L links or unlinks them.","say":null,"promptSay":null,"note":"Ctrl+L","pause":null,"id":"premiere-pro-shortcuts-0024","clips":{"prompt":"premiere-pro-shortcuts/8f161916534cad1c.mp3","answer":"premiere-pro-shortcuts/14d4e386be4adefb.mp3"}},{"group":"Clips and export","prompt":"What is the first step to export a sequence?","answer":"Select the sequence, then press Control M.","say":null,"promptSay":null,"note":"Ctrl+M","pause":6,"id":"premiere-pro-shortcuts-0025","clips":{"prompt":"premiere-pro-shortcuts/5404a9e0ef826126.mp3","answer":"premiere-pro-shortcuts/dd36f4a412d459fb.mp3"}}],"groupClips":{"Cutting":"premiere-pro-shortcuts/8d6043c2c9de111f.mp3","Tools":"premiere-pro-shortcuts/85caebd9547dda38.mp3","Timeline":"premiere-pro-shortcuts/ff350b76b5c679af.mp3","Clips and export":"premiere-pro-shortcuts/11eca69fdfae0d67.mp3"}},{"id":"pack-de","title":"German","pack":"de","voices":{"prompt":"en-US","answer":"de-DE"},"items":[{"id":"de-w-0001","group":"Greetings and introductions","prompt":"hello","answer":"Hallo","promptSay":"How do you say: hello?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/07c8b195ba3a1241.mp3","answer":"pack-de/cc8e449ce639f0fc.mp3","slow":"pack-de/26cdc9632e7afd8a.mp3"}},{"id":"de-p-0001","group":"Greetings and introductions","prompt":"good morning","answer":"Guten Morgen","promptSay":"How do you say: good morning?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/e86fc5cad20107cd.mp3","answer":"pack-de/3c20ad89bb483c56.mp3","slow":"pack-de/af8fd4a3427cbdbe.mp3"}},{"id":"de-p-0002","group":"Greetings and introductions","prompt":"good day","answer":"Guten Tag","promptSay":"How do you say: good day?","say":null,"note":"The normal polite hello during the day.","pause":null,"clips":{"prompt":"pack-de/9fb7cd8f845092d3.mp3","answer":"pack-de/189fe01925f0b46a.mp3","slow":"pack-de/da914e9d65a079f8.mp3"}},{"id":"de-p-0003","group":"Greetings and introductions","prompt":"good evening","answer":"Guten Abend","promptSay":"How do you say: good evening?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/3464f2c1167f5368.mp3","answer":"pack-de/3931d4b7303e9a44.mp3","slow":"pack-de/7179c710c76ef072.mp3"}},{"id":"de-p-0004","group":"Greetings and introductions","prompt":"good night","answer":"Gute Nacht","promptSay":"How do you say: good night?","say":null,"note":"Only when someone is going to bed.","pause":null,"clips":{"prompt":"pack-de/bf549d0d23a30180.mp3","answer":"pack-de/c290984544c7fb49.mp3","slow":"pack-de/e1cd13bd5050c8b8.mp3"}},{"id":"de-p-0005","group":"Greetings and introductions","prompt":"goodbye","answer":"Auf Wiedersehen","promptSay":"How do you say: goodbye?","say":null,"note":"Formal. With friends, say Tschüss.","pause":null,"clips":{"prompt":"pack-de/2b8ed6b6ab7218c5.mp3","answer":"pack-de/7858f0d7be93c3ab.mp3","slow":"pack-de/c1266f6281f729ee.mp3"}},{"id":"de-w-0002","group":"Greetings and introductions","prompt":"bye","answer":"Tschüss","promptSay":"How do you say: bye?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/b82f088583a52846.mp3","answer":"pack-de/c57259f3c73b002b.mp3","slow":"pack-de/3ccce0fdc4ffde01.mp3"}},{"id":"de-p-0006","group":"Greetings and introductions","prompt":"see you later","answer":"Bis später","promptSay":"How do you say: see you later?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/8a4e82cca928b908.mp3","answer":"pack-de/89ac0545a88914bf.mp3","slow":"pack-de/4d4dac28af08ec81.mp3"}},{"id":"de-p-0007","group":"Greetings and introductions","prompt":"see you tomorrow","answer":"Bis morgen","promptSay":"How do you say: see you tomorrow?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/d040e6aa82795865.mp3","answer":"pack-de/fcbe6aedc0ec2e81.mp3","slow":"pack-de/ab8f61ff880efe37.mp3"}},{"id":"de-w-0003","group":"Greetings and introductions","prompt":"yes","answer":"ja","promptSay":"How do you say: yes?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/620cfbe143ac85c1.mp3","answer":"pack-de/068e2a47ba89ac7f.mp3","slow":"pack-de/ac224c0cfb6a119f.mp3"}},{"id":"de-w-0004","group":"Greetings and introductions","prompt":"no","answer":"nein","promptSay":"How do you say: no?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/ddfbf3aed99dcb40.mp3","answer":"pack-de/05db78c3b3429e69.mp3","slow":"pack-de/a59213212981a52e.mp3"}},{"id":"de-w-0005","group":"Greetings and introductions","prompt":"please","answer":"bitte","promptSay":"How do you say: please?","say":null,"note":"Also means you're welcome.","pause":null,"clips":{"prompt":"pack-de/d20d48cc342554cf.mp3","answer":"pack-de/b779112e7582daf0.mp3","slow":"pack-de/9ce792a5063eb24e.mp3"}},{"id":"de-w-0006","group":"Greetings and introductions","prompt":"thank you","answer":"danke","promptSay":"How do you say: thank you?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/7857452877bd9757.mp3","answer":"pack-de/aa5fd99e3427313b.mp3","slow":"pack-de/ab6f3592b24de05e.mp3"}},{"id":"de-p-0008","group":"Greetings and introductions","prompt":"thank you very much","answer":"Vielen Dank","promptSay":"How do you say: thank you very much?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/a82a0c2bbe397bc4.mp3","answer":"pack-de/5dd2bee658679ca1.mp3","slow":"pack-de/be56b96944267ff9.mp3"}},{"id":"de-w-0007","group":"Greetings and introductions","prompt":"excuse me","answer":"Entschuldigung","promptSay":"How do you say: excuse me?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/bddfd19ff7c16f66.mp3","answer":"pack-de/1f73fb91657baec7.mp3","slow":"pack-de/be11d10b7c4c223b.mp3"}},{"id":"de-p-0009","group":"Greetings and introductions","prompt":"I'm sorry","answer":"Es tut mir leid","promptSay":"How do you say: I'm sorry?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/f04e320c833b5fe4.mp3","answer":"pack-de/e557c5718368d782.mp3","slow":"pack-de/6569ac8dffa24a8a.mp3"}},{"id":"de-p-0010","group":"Greetings and introductions","prompt":"How are you?","answer":"Wie geht es dir?","promptSay":"How do you say: How are you?","say":null,"note":"To a friend. To a stranger: Wie geht es Ihnen?","pause":null,"clips":{"prompt":"pack-de/f8c866c9ed68f925.mp3","answer":"pack-de/445dc7e3f7a47c0a.mp3","slow":"pack-de/191a8e2769c2068a.mp3"}},{"id":"de-p-0011","group":"Greetings and introductions","prompt":"I'm doing well","answer":"Mir geht es gut","promptSay":"How do you say: I'm doing well?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/d0a4fa6f51bcc06d.mp3","answer":"pack-de/478a6dbc6f962887.mp3","slow":"pack-de/8bfb18b6236eb5e2.mp3"}},{"id":"de-p-0012","group":"Greetings and introductions","prompt":"What is your name, to a friend?","answer":"Wie heißt du?","promptSay":"How do you say: What is your name, to a friend?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/c720d31dccb6d8e1.mp3","answer":"pack-de/79dc34f4ae4614ef.mp3","slow":"pack-de/d26979be3cb47b4a.mp3"}},{"id":"de-p-0013","group":"Greetings and introductions","prompt":"What is your name, to a stranger?","answer":"Wie heißen Sie?","promptSay":"How do you say: What is your name, to a stranger?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/06eafd326c6a8fb4.mp3","answer":"pack-de/4d37fd5b8f6257c8.mp3","slow":"pack-de/51eab6e55919468b.mp3"}},{"id":"de-p-0014","group":"Greetings and introductions","prompt":"nice to meet you","answer":"Freut mich","promptSay":"How do you say: nice to meet you?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/8200bf9cb180806f.mp3","answer":"pack-de/f2fa0cd3537dd84f.mp3","slow":"pack-de/5e62f5081735eeca.mp3"}},{"id":"de-p-0015","group":"Greetings and introductions","prompt":"I don't know","answer":"Ich weiß nicht","promptSay":"How do you say: I don't know?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/7ee58409a8eef756.mp3","answer":"pack-de/e8ba648bc7a0228c.mp3","slow":"pack-de/33f5ae93651f775f.mp3"}},{"id":"de-p-0016","group":"Greetings and introductions","prompt":"I don't understand","answer":"Ich verstehe nicht","promptSay":"How do you say: I don't understand?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/c3d68bb9b1ef6dcf.mp3","answer":"pack-de/c03681ebdae310ac.mp3","slow":"pack-de/fc210debb104f0be.mp3"}},{"id":"de-p-0017","group":"Greetings and introductions","prompt":"Do you speak English?","answer":"Sprechen Sie Englisch?","promptSay":"How do you say: Do you speak English?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/f7ae09d7446ca8a4.mp3","answer":"pack-de/d4cccf17b8c4ed42.mp3","slow":"pack-de/d9f7dc00c4777076.mp3"}},{"id":"de-p-0018","group":"Greetings and introductions","prompt":"slower, please","answer":"Langsamer, bitte","promptSay":"How do you say: slower, please?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/de5dfd8563e502a7.mp3","answer":"pack-de/85b38f5e099975db.mp3","slow":"pack-de/1115f0c476ea882e.mp3"}},{"id":"de-v-0001","group":"Greetings and introductions","prompt":"to be","answer":"sein","promptSay":"How do you say: to be?","say":null,"note":"ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.","pause":null,"clips":{"prompt":"pack-de/52aae332f1a79fad.mp3","answer":"pack-de/3ced173e786b0439.mp3","slow":"pack-de/7adc097fe68274e2.mp3"}},{"id":"de-v-0002","group":"Greetings and introductions","prompt":"to be called","answer":"heißen","promptSay":"How do you say: to be called?","say":null,"note":"ich heiße, du heißt, er/sie/es heißt, wir heißen, ihr heißt, sie/Sie heißen. Ich heiße is how you say my name is.","pause":null,"clips":{"prompt":"pack-de/d633c4195c3ff7d7.mp3","answer":"pack-de/5b0b1273df18eb25.mp3","slow":"pack-de/351e04d4327ddf3e.mp3"}},{"id":"de-v-0003","group":"Greetings and introductions","prompt":"to come","answer":"kommen","promptSay":"How do you say: to come?","say":null,"note":"ich komme, du kommst, er/sie/es kommt, wir kommen, ihr kommt, sie/Sie kommen.","pause":null,"clips":{"prompt":"pack-de/6e39817089f92dca.mp3","answer":"pack-de/669efde1c82403fd.mp3","slow":"pack-de/50effd4e647f8fb1.mp3"}},{"id":"de-a-0001","group":"Greetings and introductions","prompt":"tired","answer":"müde","promptSay":"How do you say: tired?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/8d7842c6fee26367.mp3","answer":"pack-de/22d6c9e061769088.mp3","slow":"pack-de/846f793b606b0997.mp3"}},{"id":"de-w-0008","group":"Greetings and introductions","prompt":"here","answer":"hier","promptSay":"How do you say: here?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/981e03685287e74e.mp3","answer":"pack-de/64a067764fe64011.mp3","slow":"pack-de/d7ece7f11797965e.mp3"}},{"id":"de-s-0001","group":"Greetings and introductions","prompt":"My name is Anna.","answer":"Ich heiße Anna.","promptSay":"How do you say: My name is Anna?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/47ebd89d726df2b4.mp3","answer":"pack-de/a40fa23fee19ae98.mp3","slow":"pack-de/93c24d18b465b748.mp3"}},{"id":"de-s-0002","group":"Greetings and introductions","prompt":"I am tired.","answer":"Ich bin müde.","promptSay":"How do you say: I am tired?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/8bccc84f3b119e0f.mp3","answer":"pack-de/49b98138336f5259.mp3","slow":"pack-de/db51f3f298a351fd.mp3"}},{"id":"de-s-0003","group":"Greetings and introductions","prompt":"Are you tired?","answer":"Bist du müde?","promptSay":"How do you say: Are you tired?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/7f9d73d649ac3c87.mp3","answer":"pack-de/c6837a4380e54c96.mp3","slow":"pack-de/ee02e7d291edd874.mp3"}},{"id":"de-s-0004","group":"Greetings and introductions","prompt":"We are here.","answer":"Wir sind hier.","promptSay":"How do you say: We are here?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/42e69f8473494547.mp3","answer":"pack-de/e04bb3f7f999c854.mp3","slow":"pack-de/92bec3d4d6b60bac.mp3"}},{"id":"de-s-0005","group":"Greetings and introductions","prompt":"Where do you come from?","answer":"Woher kommst du?","promptSay":"How do you say: Where do you come from?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/df611f55aedf7d27.mp3","answer":"pack-de/2de6a630621842af.mp3","slow":"pack-de/6f6c8f3e7b818e8f.mp3"}},{"id":"de-s-0006","group":"Greetings and introductions","prompt":"I come from the USA.","answer":"Ich komme aus den USA.","promptSay":"How do you say: I come from the USA?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/cab41d9f22210e1a.mp3","answer":"pack-de/4d8e5ab2148e0fd9.mp3","slow":"pack-de/441ecc38ff430e3f.mp3"}},{"id":"de-w-0009","group":"Numbers, days and time","prompt":"zero","answer":"null","promptSay":"How do you say: zero?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/fc93d700169ea2e0.mp3","answer":"pack-de/87ce839160710fdc.mp3","slow":"pack-de/012183ec5b8d7285.mp3"}},{"id":"de-w-0010","group":"Numbers, days and time","prompt":"one","answer":"eins","promptSay":"How do you say: one?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/73d74369a24cfeb0.mp3","answer":"pack-de/ffacaef37d2d95e6.mp3","slow":"pack-de/f1eee159da55cd59.mp3"}},{"id":"de-w-0011","group":"Numbers, days and time","prompt":"two","answer":"zwei","promptSay":"How do you say: two?","say":null,"note":"On the phone you will also hear zwo.","pause":null,"clips":{"prompt":"pack-de/19fe283fd1322ead.mp3","answer":"pack-de/68260f3b5927287f.mp3","slow":"pack-de/e9e92fc8988aef07.mp3"}},{"id":"de-w-0012","group":"Numbers, days and time","prompt":"three","answer":"drei","promptSay":"How do you say: three?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/6ab81e31bd69faf6.mp3","answer":"pack-de/99845bd223f5d1ff.mp3","slow":"pack-de/2d0c30ef4959e3a0.mp3"}},{"id":"de-w-0013","group":"Numbers, days and time","prompt":"four","answer":"vier","promptSay":"How do you say: four?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/384bbdaa85e55ef1.mp3","answer":"pack-de/9f17458724fa61b6.mp3","slow":"pack-de/2b32eb99cfc51a7c.mp3"}},{"id":"de-w-0014","group":"Numbers, days and time","prompt":"five","answer":"fünf","promptSay":"How do you say: five?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/7a38e7424f017cfc.mp3","answer":"pack-de/ec5d74d27c5c65fd.mp3","slow":"pack-de/ffcfaa34d258a183.mp3"}},{"id":"de-w-0015","group":"Numbers, days and time","prompt":"six","answer":"sechs","promptSay":"How do you say: six?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/155e26483d8c0e98.mp3","answer":"pack-de/e1fdcc9f8d6b5234.mp3","slow":"pack-de/0cb460580b450b15.mp3"}},{"id":"de-w-0016","group":"Numbers, days and time","prompt":"seven","answer":"sieben","promptSay":"How do you say: seven?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/6dccdc845ec0ac0f.mp3","answer":"pack-de/08580e63bf069f48.mp3","slow":"pack-de/805e159ad4a01600.mp3"}},{"id":"de-w-0017","group":"Numbers, days and time","prompt":"eight","answer":"acht","promptSay":"How do you say: eight?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/97175362cd99cc7f.mp3","answer":"pack-de/6a4c9162f81c8360.mp3","slow":"pack-de/cd2a6d82c78a71ed.mp3"}},{"id":"de-w-0018","group":"Numbers, days and time","prompt":"nine","answer":"neun","promptSay":"How do you say: nine?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/ab72c4f38061ac8c.mp3","answer":"pack-de/fbd68b3f12d4a1b2.mp3","slow":"pack-de/2e17a9b3a1b2b0c4.mp3"}},{"id":"de-w-0019","group":"Numbers, days and time","prompt":"ten","answer":"zehn","promptSay":"How do you say: ten?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/5754887de97b21a5.mp3","answer":"pack-de/e2593f3b8d8c3ba2.mp3","slow":"pack-de/59680054f570a8c4.mp3"}},{"id":"de-w-0020","group":"Numbers, days and time","prompt":"eleven","answer":"elf","promptSay":"How do you say: eleven?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/fe34f1cf712682c7.mp3","answer":"pack-de/cf67f833322254a8.mp3","slow":"pack-de/43e7fee04bb8da6b.mp3"}},{"id":"de-w-0021","group":"Numbers, days and time","prompt":"twelve","answer":"zwölf","promptSay":"How do you say: twelve?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/eaf2ced15a0ae2b5.mp3","answer":"pack-de/b796e2d9192ace63.mp3","slow":"pack-de/3b733166dbc80765.mp3"}},{"id":"de-w-0022","group":"Numbers, days and time","prompt":"thirteen","answer":"dreizehn","promptSay":"How do you say: thirteen?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/8ffa4e543994e525.mp3","answer":"pack-de/8d199a6af282e1b4.mp3","slow":"pack-de/07ec309da435732a.mp3"}},{"id":"de-w-0023","group":"Numbers, days and time","prompt":"fourteen","answer":"vierzehn","promptSay":"How do you say: fourteen?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/30d85b49f4e4ce8a.mp3","answer":"pack-de/c02affaf2aacadac.mp3","slow":"pack-de/0eeddc1786b947fa.mp3"}},{"id":"de-w-0024","group":"Numbers, days and time","prompt":"fifteen","answer":"fünfzehn","promptSay":"How do you say: fifteen?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/b023bfda905550dd.mp3","answer":"pack-de/c8dc91414d1aa3fd.mp3","slow":"pack-de/6dc8e37cd69c5bf4.mp3"}},{"id":"de-w-0025","group":"Numbers, days and time","prompt":"sixteen","answer":"sechzehn","promptSay":"How do you say: sixteen?","say":null,"note":"The s of sechs drops out.","pause":null,"clips":{"prompt":"pack-de/3d35a0f7a619bd5f.mp3","answer":"pack-de/9c580403e18905bb.mp3","slow":"pack-de/b98b28ec99d6cd57.mp3"}},{"id":"de-w-0026","group":"Numbers, days and time","prompt":"seventeen","answer":"siebzehn","promptSay":"How do you say: seventeen?","say":null,"note":"The en of sieben drops out.","pause":null,"clips":{"prompt":"pack-de/18adf71f16f149c6.mp3","answer":"pack-de/eb56167b2c599664.mp3","slow":"pack-de/ce3035a2467cde40.mp3"}},{"id":"de-w-0027","group":"Numbers, days and time","prompt":"eighteen","answer":"achtzehn","promptSay":"How do you say: eighteen?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/12b118a80035f535.mp3","answer":"pack-de/21f807f932c1dd4b.mp3","slow":"pack-de/27e77ee9e2e1ca87.mp3"}},{"id":"de-w-0028","group":"Numbers, days and time","prompt":"nineteen","answer":"neunzehn","promptSay":"How do you say: nineteen?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/0bc41d68656c2bc2.mp3","answer":"pack-de/110a065f746c04da.mp3","slow":"pack-de/a901c84451e992db.mp3"}},{"id":"de-w-0029","group":"Numbers, days and time","prompt":"twenty","answer":"zwanzig","promptSay":"How do you say: twenty?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/279ba08890e4bba2.mp3","answer":"pack-de/406600e1de4ca3b4.mp3","slow":"pack-de/83355bde5a23332c.mp3"}},{"id":"de-w-0030","group":"Numbers, days and time","prompt":"twenty-one","answer":"einundzwanzig","promptSay":"How do you say: twenty-one?","say":null,"note":"Literally one and twenty.","pause":null,"clips":{"prompt":"pack-de/d2d904be90a60bbd.mp3","answer":"pack-de/6681394cfebc7ded.mp3","slow":"pack-de/f768c6de151381ef.mp3"}},{"id":"de-w-0031","group":"Numbers, days and time","prompt":"thirty","answer":"dreißig","promptSay":"How do you say: thirty?","say":null,"note":"Ends in -ßig, not -zig.","pause":null,"clips":{"prompt":"pack-de/83cfe3b50e4075fa.mp3","answer":"pack-de/1d077615f909e2ac.mp3","slow":"pack-de/123d0ffa72daa5d8.mp3"}},{"id":"de-w-0032","group":"Numbers, days and time","prompt":"forty","answer":"vierzig","promptSay":"How do you say: forty?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/c755f5649b1f00ac.mp3","answer":"pack-de/1506011870e6f6da.mp3","slow":"pack-de/5be1e7e2883c4c01.mp3"}},{"id":"de-w-0033","group":"Numbers, days and time","prompt":"fifty","answer":"fünfzig","promptSay":"How do you say: fifty?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/19b13db68615defd.mp3","answer":"pack-de/f56e155c635814f8.mp3","slow":"pack-de/1fe259d652660c6a.mp3"}},{"id":"de-w-0034","group":"Numbers, days and time","prompt":"sixty","answer":"sechzig","promptSay":"How do you say: sixty?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/63ce538a6f08f9ae.mp3","answer":"pack-de/153f591e3873b716.mp3","slow":"pack-de/96a00266de4c02c0.mp3"}},{"id":"de-w-0035","group":"Numbers, days and time","prompt":"seventy","answer":"siebzig","promptSay":"How do you say: seventy?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/bdf0db5b84f7ee86.mp3","answer":"pack-de/83edf5e6b5e4582c.mp3","slow":"pack-de/e6a8f3f3d0a77500.mp3"}},{"id":"de-w-0036","group":"Numbers, days and time","prompt":"eighty","answer":"achtzig","promptSay":"How do you say: eighty?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/9a5f40313365b9ca.mp3","answer":"pack-de/ffa92cdd48077955.mp3","slow":"pack-de/ef694a00a73e7f89.mp3"}},{"id":"de-w-0037","group":"Numbers, days and time","prompt":"ninety","answer":"neunzig","promptSay":"How do you say: ninety?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/1cb8bd9ed2f3b76e.mp3","answer":"pack-de/412ff28e3169968f.mp3","slow":"pack-de/157c66a42187a078.mp3"}},{"id":"de-w-0038","group":"Numbers, days and time","prompt":"one hundred","answer":"hundert","promptSay":"How do you say: one hundred?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/8f7e2892e3caf6f6.mp3","answer":"pack-de/b65f53d169dcd2ff.mp3","slow":"pack-de/5e5b1a816aea662a.mp3"}},{"id":"de-w-0039","group":"Numbers, days and time","prompt":"Monday","answer":"Montag","promptSay":"How do you say: Monday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/643cd8dd014a7ed9.mp3","answer":"pack-de/fbf81d3b0505f7c2.mp3","slow":"pack-de/78970851c8d844c3.mp3"}},{"id":"de-w-0040","group":"Numbers, days and time","prompt":"Tuesday","answer":"Dienstag","promptSay":"How do you say: Tuesday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/333a9a2a01102d00.mp3","answer":"pack-de/30dcac9dc2589bbe.mp3","slow":"pack-de/ee72c9c37661b470.mp3"}},{"id":"de-w-0041","group":"Numbers, days and time","prompt":"Wednesday","answer":"Mittwoch","promptSay":"How do you say: Wednesday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/cd67e24be8c85ade.mp3","answer":"pack-de/afaf42263cf8c664.mp3","slow":"pack-de/f7c19d6428ac7bb3.mp3"}},{"id":"de-w-0042","group":"Numbers, days and time","prompt":"Thursday","answer":"Donnerstag","promptSay":"How do you say: Thursday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/c444c3b7e839595d.mp3","answer":"pack-de/865bf8d6529f41ff.mp3","slow":"pack-de/48a83dc30e25c440.mp3"}},{"id":"de-w-0043","group":"Numbers, days and time","prompt":"Friday","answer":"Freitag","promptSay":"How do you say: Friday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/0f34ecc9ea38ab2c.mp3","answer":"pack-de/9889b37cd14d4bf7.mp3","slow":"pack-de/85a1bba07d34c210.mp3"}},{"id":"de-w-0044","group":"Numbers, days and time","prompt":"Saturday","answer":"Samstag","promptSay":"How do you say: Saturday?","say":null,"note":"Some regions say Sonnabend.","pause":null,"clips":{"prompt":"pack-de/47e767a028dc8821.mp3","answer":"pack-de/01e173902d7571bd.mp3","slow":"pack-de/30c216c3a01a6a0b.mp3"}},{"id":"de-w-0045","group":"Numbers, days and time","prompt":"Sunday","answer":"Sonntag","promptSay":"How do you say: Sunday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/6578277a84d2fdd9.mp3","answer":"pack-de/8276cb335085987b.mp3","slow":"pack-de/0cdfda6641a5dc5f.mp3"}},{"id":"de-w-0046","group":"Numbers, days and time","prompt":"today","answer":"heute","promptSay":"How do you say: today?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/4a12e8cc468237ef.mp3","answer":"pack-de/feada2cef7d88959.mp3","slow":"pack-de/24a10224a2dcf749.mp3"}},{"id":"de-w-0047","group":"Numbers, days and time","prompt":"tomorrow","answer":"morgen","promptSay":"How do you say: tomorrow?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/134d649fbd0076e1.mp3","answer":"pack-de/0c0bfb26bf20e0d0.mp3","slow":"pack-de/99bcdccf2068a796.mp3"}},{"id":"de-w-0048","group":"Numbers, days and time","prompt":"yesterday","answer":"gestern","promptSay":"How do you say: yesterday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/251aaf91ff1bcc0f.mp3","answer":"pack-de/45a69f57051b5141.mp3","slow":"pack-de/3b68b008a834f4b4.mp3"}},{"id":"de-p-0019","group":"Numbers, days and time","prompt":"What time is it?","answer":"Wie spät ist es?","promptSay":"How do you say: What time is it?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/5f89e20df6bc9f89.mp3","answer":"pack-de/a5619095f3ea43ec.mp3","slow":"pack-de/e3b1b27efbc62def.mp3"}},{"id":"de-p-0020","group":"Numbers, days and time","prompt":"How much does that cost?","answer":"Was kostet das?","promptSay":"How do you say: How much does that cost?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/7a25a78dc42054a4.mp3","answer":"pack-de/bb1554ba5ed64ba5.mp3","slow":"pack-de/b349f9186e7e1cf3.mp3"}},{"id":"de-v-0004","group":"Numbers, days and time","prompt":"to cost","answer":"kosten","promptSay":"How do you say: to cost?","say":null,"note":"ich koste, du kostest, er/sie/es kostet, wir kosten, ihr kostet, sie/Sie kosten.","pause":null,"clips":{"prompt":"pack-de/6ed2bb972a2d5dd1.mp3","answer":"pack-de/6695babfebeda612.mp3","slow":"pack-de/09efee33b85317c6.mp3"}},{"id":"de-s-0007","group":"Numbers, days and time","prompt":"It is three o'clock.","answer":"Es ist drei Uhr.","promptSay":"How do you say: It is three o'clock?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/664a8c55e6d66848.mp3","answer":"pack-de/1189dc7ea0e28c3a.mp3","slow":"pack-de/ef6432f28f4a23cb.mp3"}},{"id":"de-s-0008","group":"Numbers, days and time","prompt":"Today is Monday.","answer":"Heute ist Montag.","promptSay":"How do you say: Today is Monday?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/a18f7b085fd37383.mp3","answer":"pack-de/977e820ef9b313f6.mp3","slow":"pack-de/27b8cd9b5112ae77.mp3"}},{"id":"de-s-0009","group":"Numbers, days and time","prompt":"That costs ten euros.","answer":"Das kostet zehn Euro.","promptSay":"How do you say: That costs ten euros?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/5dfe40a67cc1658a.mp3","answer":"pack-de/e2f90679518ffc7c.mp3","slow":"pack-de/fb66459a2532a69f.mp3"}},{"id":"de-s-0010","group":"Numbers, days and time","prompt":"Tomorrow I am coming.","answer":"Morgen komme ich.","promptSay":"How do you say: Tomorrow I am coming?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/5ba7e5b5abf298b8.mp3","answer":"pack-de/c5a9897630ace411.mp3","slow":"pack-de/33b8de87d9e614bb.mp3"}},{"id":"de-s-0011","group":"Numbers, days and time","prompt":"Yesterday was Sunday.","answer":"Gestern war Sonntag.","promptSay":"How do you say: Yesterday was Sunday?","say":null,"note":"war is the past of ist.","pause":null,"clips":{"prompt":"pack-de/3b603247e57df523.mp3","answer":"pack-de/bcf96ce0c7ba241b.mp3","slow":"pack-de/045d0b7ec548487d.mp3"}},{"id":"de-n-0001","group":"Things and their genders","prompt":"the table","answer":"der Tisch","promptSay":"How do you say: the table?","say":null,"note":"Plural: Tische.","pause":null,"clips":{"prompt":"pack-de/a6415f1b7bcf1db4.mp3","answer":"pack-de/0246d69a5e16eb40.mp3","slow":"pack-de/e99a90691901e558.mp3"}},{"id":"de-n-0002","group":"Things and their genders","prompt":"the chair","answer":"der Stuhl","promptSay":"How do you say: the chair?","say":null,"note":"Plural: Stühle.","pause":null,"clips":{"prompt":"pack-de/3537e034364a03ba.mp3","answer":"pack-de/46dd97a4070af22c.mp3","slow":"pack-de/534c3c3fe5ecc168.mp3"}},{"id":"de-n-0003","group":"Things and their genders","prompt":"the door","answer":"die Tür","promptSay":"How do you say: the door?","say":null,"note":"Plural: Türen.","pause":null,"clips":{"prompt":"pack-de/6b256d325e5d6d1e.mp3","answer":"pack-de/46c7e801be37fb7f.mp3","slow":"pack-de/fc049045c9ca65eb.mp3"}},{"id":"de-n-0004","group":"Things and their genders","prompt":"the window","answer":"das Fenster","promptSay":"How do you say: the window?","say":null,"note":"Plural: Fenster.","pause":null,"clips":{"prompt":"pack-de/4c6da330ee587e93.mp3","answer":"pack-de/719160afb42282ce.mp3","slow":"pack-de/40e85bf26b1eeedc.mp3"}},{"id":"de-n-0005","group":"Things and their genders","prompt":"the house","answer":"das Haus","promptSay":"How do you say: the house?","say":null,"note":"Plural: Häuser.","pause":null,"clips":{"prompt":"pack-de/ba57c3ff2bef4c4c.mp3","answer":"pack-de/f221f7ef178f33ec.mp3","slow":"pack-de/f7ac53cc965683b9.mp3"}},{"id":"de-n-0006","group":"Things and their genders","prompt":"the car","answer":"das Auto","promptSay":"How do you say: the car?","say":null,"note":"Plural: Autos.","pause":null,"clips":{"prompt":"pack-de/914e9f3ded4183ff.mp3","answer":"pack-de/30d4294aeb833497.mp3","slow":"pack-de/fdc86ddb1d56d72a.mp3"}},{"id":"de-n-0007","group":"Things and their genders","prompt":"the truck","answer":"der Lastwagen","promptSay":"How do you say: the truck?","say":null,"note":"Plural: Lastwagen. Often shortened to LKW.","pause":null,"clips":{"prompt":"pack-de/080f60e79c67651b.mp3","answer":"pack-de/bb233e0b35fc3d35.mp3","slow":"pack-de/fb2cc2cb071260a1.mp3"}},{"id":"de-n-0008","group":"Things and their genders","prompt":"the key","answer":"der Schlüssel","promptSay":"How do you say: the key?","say":null,"note":"Plural: Schlüssel.","pause":null,"clips":{"prompt":"pack-de/4bbb6d9e75c90bd1.mp3","answer":"pack-de/7a95e1311884e377.mp3","slow":"pack-de/94b34c37aceec3e5.mp3"}},{"id":"de-n-0009","group":"Things and their genders","prompt":"the bag","answer":"die Tasche","promptSay":"How do you say: the bag?","say":null,"note":"Plural: Taschen.","pause":null,"clips":{"prompt":"pack-de/10b286986ebabd4f.mp3","answer":"pack-de/425fa132cfeb42f4.mp3","slow":"pack-de/96b3bc66c5010267.mp3"}},{"id":"de-n-0010","group":"Things and their genders","prompt":"the book","answer":"das Buch","promptSay":"How do you say: the book?","say":null,"note":"Plural: Bücher.","pause":null,"clips":{"prompt":"pack-de/99634dc50d840578.mp3","answer":"pack-de/c38e70fe75147afc.mp3","slow":"pack-de/fd58f69f24d2e976.mp3"}},{"id":"de-n-0011","group":"Things and their genders","prompt":"the cell phone","answer":"das Handy","promptSay":"How do you say: the cell phone?","say":null,"note":"Plural: Handys.","pause":null,"clips":{"prompt":"pack-de/0988f059c6e00220.mp3","answer":"pack-de/aefc5fd4de714c56.mp3","slow":"pack-de/218193b0c3f5290e.mp3"}},{"id":"de-n-0012","group":"Things and their genders","prompt":"the clock","answer":"die Uhr","promptSay":"How do you say: the clock?","say":null,"note":"Plural: Uhren.","pause":null,"clips":{"prompt":"pack-de/aa09ddd009b0bc8a.mp3","answer":"pack-de/aa3835ee399477fb.mp3","slow":"pack-de/e5f49312823808d6.mp3"}},{"id":"de-n-0013","group":"Things and their genders","prompt":"the lamp","answer":"die Lampe","promptSay":"How do you say: the lamp?","say":null,"note":"Plural: Lampen.","pause":null,"clips":{"prompt":"pack-de/a35d055030c8fc81.mp3","answer":"pack-de/8ffeb81475a55364.mp3","slow":"pack-de/67b3fe855c33d5d4.mp3"}},{"id":"de-n-0014","group":"Things and their genders","prompt":"the bottle","answer":"die Flasche","promptSay":"How do you say: the bottle?","say":null,"note":"Plural: Flaschen.","pause":null,"clips":{"prompt":"pack-de/f02ee3704df05783.mp3","answer":"pack-de/028c26d7001184a1.mp3","slow":"pack-de/3a7ae86ef7e0ea28.mp3"}},{"id":"de-n-0015","group":"Things and their genders","prompt":"the cup","answer":"die Tasse","promptSay":"How do you say: the cup?","say":null,"note":"Plural: Tassen.","pause":null,"clips":{"prompt":"pack-de/732698921ef2676c.mp3","answer":"pack-de/63731917eeec424f.mp3","slow":"pack-de/cf7196e0f5a8a21f.mp3"}},{"id":"de-n-0016","group":"Things and their genders","prompt":"the glass","answer":"das Glas","promptSay":"How do you say: the glass?","say":null,"note":"Plural: Gläser.","pause":null,"clips":{"prompt":"pack-de/426fb39085d607db.mp3","answer":"pack-de/9f5b268d5119c83d.mp3","slow":"pack-de/a8941d06909dd20c.mp3"}},{"id":"de-n-0017","group":"Things and their genders","prompt":"the newspaper","answer":"die Zeitung","promptSay":"How do you say: the newspaper?","say":null,"note":"Plural: Zeitungen.","pause":null,"clips":{"prompt":"pack-de/4e5c1dcfa4a0c6df.mp3","answer":"pack-de/8086997319e47ab3.mp3","slow":"pack-de/99a9b2d95d490ed4.mp3"}},{"id":"de-n-0018","group":"Things and their genders","prompt":"the pen","answer":"der Stift","promptSay":"How do you say: the pen?","say":null,"note":"Plural: Stifte.","pause":null,"clips":{"prompt":"pack-de/12b398c9b5dbdc17.mp3","answer":"pack-de/4a10d7c4854f3c71.mp3","slow":"pack-de/2c2ea6c93ac081a9.mp3"}},{"id":"de-n-0019","group":"Things and their genders","prompt":"the jacket","answer":"die Jacke","promptSay":"How do you say: the jacket?","say":null,"note":"Plural: Jacken.","pause":null,"clips":{"prompt":"pack-de/be391be44e34ee1f.mp3","answer":"pack-de/7a0201b744c5e59c.mp3","slow":"pack-de/a85e2f59f658aaa3.mp3"}},{"id":"de-n-0020","group":"Things and their genders","prompt":"the shoe","answer":"der Schuh","promptSay":"How do you say: the shoe?","say":null,"note":"Plural: Schuhe.","pause":null,"clips":{"prompt":"pack-de/ea3cd057ff48721c.mp3","answer":"pack-de/44ff8ca49932a49b.mp3","slow":"pack-de/427fc3f9f9d711a2.mp3"}},{"id":"de-n-0021","group":"Things and their genders","prompt":"the dog","answer":"der Hund","promptSay":"How do you say: the dog?","say":null,"note":"Plural: Hunde.","pause":null,"clips":{"prompt":"pack-de/de32269785c4000f.mp3","answer":"pack-de/2cff0259b6826725.mp3","slow":"pack-de/6cc2a6d9f2548fa3.mp3"}},{"id":"de-n-0022","group":"Things and their genders","prompt":"the cat","answer":"die Katze","promptSay":"How do you say: the cat?","say":null,"note":"Plural: Katzen.","pause":null,"clips":{"prompt":"pack-de/6625e210f6f7b334.mp3","answer":"pack-de/da9aa21c942abacf.mp3","slow":"pack-de/13b22db33f999eb9.mp3"}},{"id":"de-n-0023","group":"Things and their genders","prompt":"the street","answer":"die Straße","promptSay":"How do you say: the street?","say":null,"note":"Plural: Straßen.","pause":null,"clips":{"prompt":"pack-de/1963d8879f16855d.mp3","answer":"pack-de/fffa820e5ad9336b.mp3","slow":"pack-de/49f03c247c3a141b.mp3"}},{"id":"de-n-0024","group":"Things and their genders","prompt":"the city","answer":"die Stadt","promptSay":"How do you say: the city?","say":null,"note":"Plural: Städte.","pause":null,"clips":{"prompt":"pack-de/0306bbcbf345712d.mp3","answer":"pack-de/7ad5f589def43683.mp3","slow":"pack-de/3f0893764e51de43.mp3"}},{"id":"de-a-0002","group":"Things and their genders","prompt":"big","answer":"groß","promptSay":"How do you say: big?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/89442e4db0bfa92d.mp3","answer":"pack-de/ae2934695afa3dd3.mp3","slow":"pack-de/0eee404092d77dcd.mp3"}},{"id":"de-a-0003","group":"Things and their genders","prompt":"small","answer":"klein","promptSay":"How do you say: small?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/5425bb4e6f50d098.mp3","answer":"pack-de/af36aa7bf917883c.mp3","slow":"pack-de/d2fecadf66501a87.mp3"}},{"id":"de-a-0004","group":"Things and their genders","prompt":"new","answer":"neu","promptSay":"How do you say: new?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/35a15f58524ce7f4.mp3","answer":"pack-de/de2628a0c9292c4f.mp3","slow":"pack-de/75197c1b7271f13b.mp3"}},{"id":"de-a-0005","group":"Things and their genders","prompt":"old","answer":"alt","promptSay":"How do you say: old?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/ab6df2e1a59de80e.mp3","answer":"pack-de/9784d32013645272.mp3","slow":"pack-de/b01219f101ee148f.mp3"}},{"id":"de-a-0006","group":"Things and their genders","prompt":"good","answer":"gut","promptSay":"How do you say: good?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/c03c1d8f1441b56d.mp3","answer":"pack-de/03caa7fa1b0911bc.mp3","slow":"pack-de/fb2609a9db84986f.mp3"}},{"id":"de-a-0007","group":"Things and their genders","prompt":"bad","answer":"schlecht","promptSay":"How do you say: bad?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/3c1a4a3b9617cf1b.mp3","answer":"pack-de/494ed03c54384960.mp3","slow":"pack-de/67daea12f8159488.mp3"}},{"id":"de-w-0049","group":"Things and their genders","prompt":"where","answer":"wo","promptSay":"How do you say: where?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/0f971a2817e1b091.mp3","answer":"pack-de/07392dbacda5e40f.mp3","slow":"pack-de/4641986d5358957e.mp3"}},{"id":"de-s-0012","group":"Things and their genders","prompt":"The table is big.","answer":"Der Tisch ist groß.","promptSay":"How do you say: The table is big?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/4cf49ac3b62fc7cc.mp3","answer":"pack-de/8251f76e1c15b11e.mp3","slow":"pack-de/50005795a646ac7d.mp3"}},{"id":"de-s-0013","group":"Things and their genders","prompt":"The cat is small.","answer":"Die Katze ist klein.","promptSay":"How do you say: The cat is small?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/27e2fccbf8a8b1d1.mp3","answer":"pack-de/6c95cbb8a0295b66.mp3","slow":"pack-de/5b5d10a6c236ec53.mp3"}},{"id":"de-s-0014","group":"Things and their genders","prompt":"The house is old.","answer":"Das Haus ist alt.","promptSay":"How do you say: The house is old?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/5fe71ef5866d7a1c.mp3","answer":"pack-de/53f7062c392b290a.mp3","slow":"pack-de/06444a2894c1c98c.mp3"}},{"id":"de-s-0015","group":"Things and their genders","prompt":"The car is new.","answer":"Das Auto ist neu.","promptSay":"How do you say: The car is new?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/f820a1c2218aad0a.mp3","answer":"pack-de/faf36631d905a08d.mp3","slow":"pack-de/98b088f6f0aa9140.mp3"}},{"id":"de-s-0016","group":"Things and their genders","prompt":"Where is the key?","answer":"Wo ist der Schlüssel?","promptSay":"How do you say: Where is the key?","say":null,"note":null,"pause":null,"clips":{"prompt":"pack-de/bba466d1db6e890b.mp3","answer":"pack-de/81081fe7317423e6.mp3","slow":"pack-de/18c9ef4af6bc27c7.mp3"}},{"id":"de-s-0017","group":"Things and their genders","prompt":"The city is not big.","answer":"Die Stadt ist nicht groß.","promptSay":"How do you say: The city is not big?","say":null,"note":"nicht means not.","pause":null,"clips":{"prompt":"pack-de/b7d644328e118564.mp3","answer":"pack-de/0254b1e613c36e3d.mp3","slow":"pack-de/c25934f7921efa65.mp3"}}],"groupClips":{"Greetings and introductions":"pack-de/660f12ee022dfc18.mp3","Numbers, days and time":"pack-de/902cfbc33f6c7ed6.mp3","Things and their genders":"pack-de/fce93e41eb6b7b2b.mp3"}}]}; window.LT_STUDIO = /*STUDIO*/null;</script>
+<script>
+// Rules with no screen and no sound: reading deck text, choosing what plays next,
+// and saving. Everything here can be tested on its own (see engine/tests.html).
+const LT = globalThis.LT = {};
+(() => {
+  const MAX_ANSWER_WORDS = 25;
+  const MINUTE = 60000;
+  const words = text => String(text || '').trim().split(/\s+/).filter(Boolean).length;
+
+  // ---------------------------------------------------------------- deck text
+  // engine/deckfiles.py has the same parser for decks built on the PC.
+  const KEYS = '(Q|A|Say|Note|Pause)';
+  const BOLD_KEY = new RegExp(`^(?:[-*]\\s+)?\\*\\*\\s*${KEYS}\\s*(?::\\s*\\*\\*|\\*\\*\\s*:)\\s*(.*)$`, 'i');
+  const PLAIN_KEY = new RegExp(`^(?:[-*]\\s+)?${KEYS}\\s*:\\s*(.*)$`, 'i');
+  const HEADER = /^#\s*(Deck|Prompt voice|Answer voice)\s*:\s*(.*)$/i;
+  const GROUP = /^#{2,}\s*(?:Group\s*:)?\s*(.*)$/i;
+  const VOICE = /^[a-z]{2,3}-[A-Z]{2}(-[A-Za-z]+)?$/;
+  const SYMBOLS = /[=×÷√²³≤≥≈±π→^]/;
+
+  function parseDeck(text) {
+    const deck = { title: '', voices: { prompt: 'en-US', answer: 'en-US' }, items: [] };
+    const issues = [];
+    let group = null, item = null, field = null;
+    const issue = (level, line, message) => issues.push({ level, line, text: message });
+    const finish = () => {
+      if (item) {
+        if (!item.prompt) issue('error', item.line, 'This Q: line is empty.');
+        else if (!item.answer) issue('error', item.line, 'This question has no A: line.');
+        else deck.items.push(item);
+      }
+      item = field = null;
+    };
+
+    String(text).replace(/^﻿+/, '').replace(/\r\n?/g, '\n').split('\n').forEach((raw, index) => {
+      const number = index + 1, line = raw.trim();
+      if (!line) { field = null; return; }
+      if (line.startsWith('```')) return;
+
+      let match = line.match(HEADER);
+      if (match) {
+        finish();
+        const key = match[1].toLowerCase(), value = match[2].trim();
+        if (key === 'deck') deck.title = value;
+        else if (VOICE.test(value)) deck.voices[key === 'prompt voice' ? 'prompt' : 'answer'] = value;
+        else issue('error', number, `"${value}" is not a voice code. Use one like en-US or de-DE.`);
+        return;
+      }
+      match = line.match(GROUP);
+      if (match) { finish(); group = match[1].trim() || null; return; }
+      if (line.startsWith('#')) return;
+
+      match = line.match(BOLD_KEY) || line.match(PLAIN_KEY);
+      if (!match) {
+        if (item && field) item[field] = `${item[field] || ''} ${line}`.trim();
+        else issue('warning', number, "This line isn't part of any card, so it was ignored.");
+        return;
+      }
+      const key = match[1].toLowerCase(), value = match[2].trim();
+      if (key === 'q') {
+        finish();
+        item = { group, prompt: value, answer: '', say: null, promptSay: null, note: null, pause: null, line: number };
+        field = 'prompt';
+      } else if (!item) {
+        issue('error', number, `This ${match[1]}: line has no Q: before it.`);
+      } else if (key === 'pause') {
+        field = null;
+        const seconds = /^[0-9]+(\.[0-9]+)?$/.test(value) ? Number(value) : 0;
+        if (seconds >= 1 && seconds <= 60) item.pause = seconds;
+        else issue('error', number, 'Pause: needs a number of seconds from 1 to 60.');
+      } else if (key === 'a') {
+        if (item.answer) issue('error', number, 'This question has two A: lines. Give the second one its own Q:.');
+        else { field = 'answer'; item.answer = value; }
+      } else {
+        // A Say: line belongs to whichever line it follows, the Q: or the A:.
+        field = key === 'note' ? 'note' : item.answer ? 'say' : 'promptSay';
+        item[field] = value || null;
+      }
+    });
+    finish();
+
+    if (!deck.title) issue('error', 1, 'Add a title at the top, like "# Deck: My topic".');
+    if (!deck.items.length) issue('error', 1, 'No cards found. A card is a Q: line followed by an A: line.');
+    const seen = new Map();
+    for (const entry of deck.items) {
+      const count = words(entry.answer), key = entry.prompt.toLowerCase();
+      if (count > MAX_ANSWER_WORDS) issue('warning', entry.line, `This answer is ${count} words. Over ${MAX_ANSWER_WORDS} is hard to recall in one go, so split it up.`);
+      if (seen.has(key)) issue('warning', entry.line, `Same question as line ${seen.get(key)}.`);
+      else seen.set(key, entry.line);
+      if (SYMBOLS.test(entry.answer) && !entry.say) issue('warning', entry.line, 'This answer has symbols. Add a Say: line so it is read out properly.');
+    }
+    issues.sort((a, b) => a.line - b.line);
+    return { deck, issues };
+  }
+
+  // IDs are permanent and keyed by the prompt, so editing an answer keeps its history.
+  function assignIds(deckId, items, ids) {
+    let top = 0;
+    const seen = new Map();
+    for (const id of Object.values(ids)) top = Math.max(top, Number((id.match(/-([0-9]+)$/) || [])[1] || 0));
+    for (const item of items) {
+      const times = (seen.get(item.prompt) || 0) + 1;
+      seen.set(item.prompt, times);
+      const key = times === 1 ? item.prompt : `${item.prompt} #${times}`;
+      if (!Object.hasOwn(ids, key)) ids[key] = `${deckId}-${String(++top).padStart(4, '0')}`;
+      item.id = ids[key];
+    }
+    return ids;
+  }
+
+  const slug = title => (title.normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().match(/[a-z0-9]+/g) || [])
+    .join('-').slice(0, 40).replace(/^-+|-+$/g, '') || 'deck';
+
+  // The other way round: a deck back to text, for copying or sharing it.
+  function deckToText(deck) {
+    const lines = [`# Deck: ${deck.title}`, `# Prompt voice: ${deck.voices.prompt}`, `# Answer voice: ${deck.voices.answer}`];
+    let group = null;
+    for (const item of deck.items) {
+      if (item.group !== group) { group = item.group; lines.push('', `## Group: ${group || ''}`.trim()); }
+      else lines.push('');
+      lines.push(`Q: ${item.prompt}`);
+      if (item.promptSay) lines.push(`Say: ${item.promptSay}`);
+      lines.push(`A: ${item.answer}`);
+      if (item.say) lines.push(`Say: ${item.say}`);
+      if (item.note) lines.push(`Note: ${item.note}`);
+      if (item.pause) lines.push(`Pause: ${item.pause}`);
+    }
+    return lines.join('\n') + '\n';
+  }
+
+  // The blank deck offered on the Add screen.
+  const TEMPLATE = `# Deck: My topic
+# Prompt voice: en-US
+# Answer voice: en-US
+
+## Group: First section
+Q:
+A:
+`;
+
+  const CLAUDE_PROMPT = `Turn my notes below into a study deck for an audio player. The player reads each question aloud, waits while I answer out loud, then reads the answer. I can't see a screen while it plays.
+
+Reply with only the deck, in one code block, in exactly this format:
+
+# Deck: Short title
+# Prompt voice: en-US
+# Answer voice: en-US
+
+## Group: Section name
+Q: A question with one clear answer?
+A: The answer, in 25 words or fewer.
+Note: Optional extra text that is shown on screen but never spoken.
+
+Q: What is Ohm's law?
+A: V = I × R
+Say: Voltage equals current times resistance.
+
+Rules:
+- One fact per card. Split anything longer than 25 words into several cards.
+- Write answers that make sense on their own, since I sometimes listen to the answers without the questions.
+- If an answer has symbols, formulas, abbreviations or key combinations that would be read out badly, add a Say: line with the words to speak.
+- For a question that needs more thinking time, add a line like "Pause: 6" (seconds).
+- Sort the cards into groups of about 5 to 15.
+- No two cards may have the same question.
+- If the answers are in another language, change the answer voice to match, like de-DE or es-MX.
+- Use only facts from my notes. If something looks wrong or unclear, tell me after the code block.
+
+My notes:
+`;
+
+  // ------------------------------------------------------------------- pauses
+  // 2 seconds plus 1 for every 4 words, from 2 to 8, unless the card sets its own.
+  function recallPause(item, scale = 1) {
+    const seconds = item.pause || Math.min(8, Math.max(2, 2 + words(item.say || item.answer) / 4));
+    return seconds * scale;
+  }
+
+  // What one round of an item is made of, in order. Voices and silences only.
+  function roundSteps(item, { mode, deck, settings, repeat, announceGroup }) {
+    const { voices } = deck;
+    const say = (phase, text, lang, clip, slow) => ({ phase, text, lang, clip: clip || null, slow: !!slow });
+    const wait = (phase, seconds) => ({ phase, seconds });
+    const clips = item.clips || {};
+    const ask = () => say('prompt', item.promptSay || item.prompt, voices.prompt, clips.prompt);
+    const reply = (phase, slow) => slow
+      ? say(phase, item.say || item.answer, voices.answer, clips.slow, true)
+      : say(phase, item.say || item.answer, voices.answer, clips.answer);
+
+    if (mode === 'read') {
+      const steps = [reply('answer'), wait('gap', 1)];
+      if (announceGroup && item.group) {
+        const clip = (deck.groupClips || {})[item.group];
+        steps.unshift(say('group', `Section: ${item.group}`, voices.prompt, clip), wait('group', 0.7));
+      }
+      return steps;
+    }
+    if (mode === 'learn') {
+      return [ask(), wait('prompt', 0.5), reply('answer', !!deck.pack), wait('answer', 0.8), reply('answer'), wait('gap', 1.2)];
+    }
+    const steps = [ask(), wait('pause', recallPause(item, settings.pauseScale)), reply('answer'), wait('answer', 1.5)];
+    if (repeat) steps.push(reply('answer'), wait('gap', 1.2));
+    return steps;
+  }
+
+  // --------------------------------------------------------- what comes up next
+  // New items first (a few per 10 minutes), then whatever was heard longest ago,
+  // with Hard items counted double. No item repeats until 10 others have played,
+  // or all the others when fewer than 11 are in the lesson.
+  function makePicker({ items, mode, minutes, progress, newPer10, due = null, startAfter = null }) {
+    const recent = [], pickedAt = new Map();
+    const gap = Math.min(10, items.length - 1);
+    let newTaken = 0, readIndex = 0;
+    if (mode === 'read' && startAfter) {
+      const at = items.findIndex(i => i.id === startAfter);
+      readIndex = at < 0 ? 0 : (at + 1) % items.length;
+    }
+    const state = item => progress.items[item.id] || {};
+
+    function choose(now, elapsed) {
+      const blocked = new Set(gap > 0 ? recent.slice(-gap) : []);
+      const open = items.filter(i => !blocked.has(i.id));
+      const isNew = i => !state(i).heardCount && !pickedAt.has(i.id) && !(due && due.has(i.id));
+      const fresh = open.filter(isNew);
+      const allowed = minutes ? Math.ceil(newPer10 * minutes / 10) : newPer10 * (Math.floor(elapsed / (10 * MINUTE)) + 1);
+      if (fresh.length && newTaken < allowed) { newTaken++; return fresh[0]; }
+
+      // A language pack's own review schedule goes ahead of the simple one.
+      if (due) {
+        const ready = open.filter(i => due.get(i.id) <= now && !pickedAt.has(i.id));
+        if (ready.length) return ready.reduce((a, b) => due.get(b.id) < due.get(a.id) ? b : a);
+      }
+      let best = null, bestScore = -1;
+      for (const item of open) {
+        if (isNew(item)) continue;
+        const { lastHeard = 0, hard } = state(item);
+        const score = (now - Math.max(lastHeard, pickedAt.get(item.id) || 0)) * (hard ? 2 : 1);
+        if (score > bestScore) { best = item; bestScore = score; }
+      }
+      // Nothing else may play yet: go past the new-item limit rather than repeat too soon.
+      return best || fresh[0] || open[0] || null;
+    }
+
+    return {
+      next(now, elapsed) {
+        if (!items.length) return null;
+        let item;
+        if (mode === 'read') {
+          item = items[readIndex];
+          readIndex = (readIndex + 1) % items.length;
+        } else {
+          item = choose(now, elapsed);
+        }
+        if (item) { recent.push(item.id); pickedAt.set(item.id, now); }
+        return item;
+      },
+    };
+  }
+
+  // The Language Trainer saves its cards as "<itemId>:<kind>" with a due time.
+  // Returns itemId -> earliest due time, or null when it has no progress yet.
+  function readDueList(packId, storage = globalThis.localStorage, profile = 'main') {
+    try {
+      const saved = JSON.parse(storage.getItem(`lt.v1.${profile}.${packId}`) || 'null');
+      const cards = saved && saved.cards ? Object.entries(saved.cards) : [];
+      if (!cards.length) return null;
+      const due = new Map();
+      for (const [cardId, card] of cards) {
+        const id = cardId.split(':')[0], at = new Date(card.due).getTime();
+        if (!Number.isNaN(at)) due.set(id, Math.min(at, due.has(id) ? due.get(id) : Infinity));
+      }
+      return due.size ? due : null;
+    } catch { return null; }
+  }
+
+  // ------------------------------------------------------------------- saving
+  const KEY = 'lt.v1.main.decks';
+  const SCHEMA = 1;
+  const MODES = ['learn', 'recall', 'read'];
+  const DEFAULTS = { uiSize: 'normal', pauseScale: 1, speed: 1, newPer10: 5, voices: {} };
+  const blank = () => ({ schemaVersion: SCHEMA, settings: { ...DEFAULTS, voices: {} }, imported: [], progress: {}, lastDeck: null, lastExport: 0, welcomed: false });
+  const isObject = value => !!value && typeof value === 'object' && !Array.isArray(value);
+
+  // Brings any saved or imported data up to the current shape, dropping what
+  // doesn't fit. Throws if it isn't this app's data, or comes from a newer version.
+  function migrate(data) {
+    if (!isObject(data) || !Number.isInteger(data.schemaVersion)) throw new Error('This is not a Language Trainer backup.');
+    if (data.schemaVersion > SCHEMA) throw new Error('This backup is from a newer version of the app. Update the app first.');
+    const clean = blank();
+    const from = isObject(data.settings) ? data.settings : {};
+    const pick = (key, allowed) => { if (allowed.includes(from[key])) clean.settings[key] = from[key]; };
+    pick('uiSize', ['small', 'normal', 'large', 'xlarge']);
+    pick('pauseScale', [0.75, 1, 1.5, 2]);
+    pick('speed', [0.8, 0.9, 1, 1.15, 1.3]);
+    pick('newPer10', [0, 3, 5, 8, 12]);
+    if (isObject(from.voices)) for (const [lang, name] of Object.entries(from.voices)) if (typeof name === 'string') clean.settings.voices[lang] = name;
+
+    for (const deck of Array.isArray(data.imported) ? data.imported : []) {
+      if (!isObject(deck) || typeof deck.id !== 'string' || typeof deck.text !== 'string') continue;
+      if (clean.imported.some(d => d.id === deck.id)) continue;
+      const ids = Object.fromEntries(Object.entries(isObject(deck.ids) ? deck.ids : {}).filter(e => typeof e[1] === 'string'));
+      clean.imported.push({ id: deck.id, text: deck.text, ids, added: Number(deck.added) || 0 });
+    }
+    for (const [id, value] of Object.entries(isObject(data.progress) ? data.progress : {})) {
+      if (!isObject(value)) continue;
+      const to = clean.progress[id] = newProgress();
+      for (const [itemId, s] of Object.entries(isObject(value.items) ? value.items : {})) {
+        if (isObject(s)) to.items[itemId] = { heardCount: Number(s.heardCount) || 0, lastHeard: Number(s.lastHeard) || 0, hard: s.hard === true };
+      }
+      for (const s of Array.isArray(value.sessions) ? value.sessions : []) {
+        if (isObject(s) && MODES.includes(s.mode)) to.sessions.push({ at: Number(s.at) || 0, mode: s.mode, ms: Number(s.ms) || 0, heard: Number(s.heard) || 0, fresh: Number(s.fresh) || 0 });
+      }
+      if (typeof value.readAfter === 'string') to.readAfter = value.readAfter;
+      if (isObject(value.last) && MODES.includes(value.last.mode)) {
+        to.last = { mode: value.last.mode, minutes: Number(value.last.minutes) || 0, repeat: value.last.repeat === true,
+          groups: Array.isArray(value.last.groups) ? value.last.groups.filter(g => typeof g === 'string') : null };
+      }
+    }
+    if (typeof data.lastDeck === 'string') clean.lastDeck = data.lastDeck;
+    clean.lastExport = Number(data.lastExport) || 0;
+    clean.welcomed = data.welcomed === true;
+    return clean;
+  }
+  const newProgress = () => ({ items: {}, sessions: [], readAfter: null, last: null });
+
+  const store = {
+    data: blank(),
+    problem: '',
+    load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) this.data = migrate(JSON.parse(raw));
+      } catch (error) {
+        this.problem = `Your saved progress couldn't be read (${error.message}). A copy was kept in this browser.`;
+        try { localStorage.setItem(`${KEY}.unreadable`, localStorage.getItem(KEY)); } catch { /* storage is off */ }
+      }
+    },
+    save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(this.data));
+        return true;
+      } catch {
+        this.problem = "This browser isn't letting the app save. Progress will be lost when you close it, so export a backup.";
+        return false;
+      }
+    },
+    progress(deckId) {
+      return Object.hasOwn(this.data.progress, deckId) ? this.data.progress[deckId] : (this.data.progress[deckId] = newProgress());
+    },
+    item(deckId, itemId) {
+      const { items } = this.progress(deckId);
+      return items[itemId] || (items[itemId] = { heardCount: 0, lastHeard: 0, hard: false });
+    },
+    export() { return JSON.stringify({ app: 'language-trainer', ...this.data }, null, 1); },
+    // Replaces everything. The caller asks first.
+    restore(text) {
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { throw new Error('That file is not a Language Trainer backup.'); }
+      const data = migrate(parsed), before = this.data;
+      data.welcomed = true;
+      this.data = data;
+      if (!this.save()) { this.data = before; throw new Error("The backup didn't fit in this browser's storage. Nothing was changed."); }
+    },
+  };
+
+  // Built-in decks and the ones added here, in one list.
+  function listDecks(builtIn) {
+    const decks = builtIn.map(deck => ({ ...deck, source: deck.pack ? 'pack' : 'built-in' }));
+    const { data } = store;
+    data.imported = data.imported.filter(saved => {
+      const { deck } = parseDeck(saved.text);
+      const twin = decks.find(d => d.id === saved.id);
+      if (twin) {
+        // The PC now has this deck. Keep this copy only if it says something different.
+        const same = d => JSON.stringify(d.items.map(i => [i.prompt, i.answer, i.say || null]));
+        if (same(deck) === same(twin)) return false;
+        const id = freeId(`${saved.id}-copy`, decks);
+        data.progress[id] = structuredClone(store.progress(saved.id));
+        saved.id = id;
+      }
+      if (!deck.items.length) return true;
+      assignIds(saved.id, deck.items, saved.ids);
+      decks.push({ ...deck, id: saved.id, source: 'added' });
+      return true;
+    });
+    return decks;
+  }
+  function freeId(base, decks) {
+    const taken = new Set([...decks.map(d => d.id), ...store.data.imported.map(d => d.id)]);
+    let id = base, n = 2;
+    while (taken.has(id)) id = `${base}-${n++}`;
+    return id;
+  }
+
+  Object.assign(LT, { parseDeck, deckToText, assignIds, slug, words, recallPause, roundSteps, makePicker, readDueList, migrate, store, listDecks, freeId, TEMPLATE, CLAUDE_PROMPT, MODES, MINUTE });
+})();
+
+</script>
+<script>
+// Plays lessons, with no screen needed once started.
+//
+// Phones stop a page's timers when the screen locks, and hide the lock-screen
+// buttons for very short sounds. So clips and pauses are joined into one
+// recording of 20 seconds or more, and the pauses are real silence inside it.
+// Decks without clips use the browser's own voice, which needs the screen on.
+(() => {
+  const RATE = 24000;            // samples per second, the same as the clips
+  const SEGMENT_SECONDS = 20;
+  const CACHE = 'lt-audio';
+  const embedded = (globalThis.LT_DATA && LT_DATA.audio) || null;
+  const clipUrl = clip => `audio/${clip}`;
+
+  // ------------------------------------------------------------------- clips
+  const decoded = new Map();     // most recently used clips, ready to play
+
+  async function clipBytes(clip) {
+    if (embedded) {
+      if (!embedded[clip]) return null;
+      return Uint8Array.from(atob(embedded[clip]), c => c.charCodeAt(0)).buffer;
+    }
+    const saved = globalThis.caches && await caches.match(clipUrl(clip)).catch(() => null);
+    if (saved) return saved.arrayBuffer();
+    const response = await fetch(clipUrl(clip), { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return null;
+    if (globalThis.caches) {
+      const copy = response.clone();
+      caches.open(CACHE).then(cache => cache.put(clipUrl(clip), copy)).catch(() => {});
+    }
+    return response.arrayBuffer();
+  }
+
+  // Cut the silence off both ends and even out the volume between voices.
+  function tidy(samples) {
+    let start = 0, end = samples.length, peak = 0, sum = 0;
+    while (start < end && Math.abs(samples[start]) < 0.008) start++;
+    while (end > start && Math.abs(samples[end - 1]) < 0.008) end--;
+    if (start === end) return samples;
+    const cut = samples.slice(Math.max(0, start - RATE * 0.04), Math.min(samples.length, end + RATE * 0.08));
+    for (const s of cut) { peak = Math.max(peak, Math.abs(s)); sum += s * s; }
+    const gain = Math.min(3, 0.95 / peak, 0.11 / Math.sqrt(sum / cut.length));
+    for (let i = 0; i < cut.length; i++) cut[i] *= gain;
+    return cut;
+  }
+
+  async function loadClip(clip) {
+    if (!clip) return null;
+    let samples = decoded.get(clip);
+    if (samples) decoded.delete(clip);
+    else {
+      try {
+        const bytes = await clipBytes(clip);
+        if (!bytes) return null;
+        const buffer = await new OfflineAudioContext(1, 1, RATE).decodeAudioData(bytes);
+        samples = tidy(buffer.getChannelData(0));
+      } catch { return null; }
+    }
+    decoded.set(clip, samples);
+    if (decoded.size > 80) decoded.delete(decoded.keys().next().value);
+    return samples;
+  }
+
+  function wavUrl(parts, length) {
+    const view = new DataView(new ArrayBuffer(44 + length * 2));
+    const text = (at, s) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+    text(0, 'RIFF'); view.setUint32(4, 36 + length * 2, true); text(8, 'WAVEfmt ');
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, RATE, true); view.setUint32(28, RATE * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    text(36, 'data'); view.setUint32(40, length * 2, true);
+    const out = new Int16Array(view.buffer, 44);
+    for (const { at, samples } of parts) {
+      for (let i = 0; i < samples.length; i++) out[at + i] = Math.max(-1, Math.min(1, samples[i])) * 32767;
+    }
+    return URL.createObjectURL(new Blob([view], { type: 'audio/wav' }));
+  }
+
+  // Two soft notes, so the end of a lesson isn't just silence.
+  function chimeUrl() {
+    const samples = new Float32Array(RATE * 1.4);
+    [[0, 523], [0.28, 392]].forEach(([start, hz]) => {
+      for (let i = 0; i < RATE; i++) {
+        const t = i / RATE;
+        samples[Math.floor(start * RATE) + i] += Math.sin(2 * Math.PI * hz * t) * 0.16 * Math.min(1, t * 40) * Math.exp(-4 * t);
+      }
+    });
+    return wavUrl([{ at: 0, samples }], samples.length);
+  }
+
+  // ----------------------------------------------------------- built-in voice
+  const synth = globalThis.speechSynthesis || null;
+  function voicesFor(lang) {
+    if (!synth) return [];
+    const [base, region] = lang.split('-');
+    const all = synth.getVoices().filter(v => v.lang.replace('_', '-').toLowerCase().startsWith(base.toLowerCase()));
+    const score = v => (v.lang.replace('_', '-').startsWith(`${base}-${region}`) ? 2 : 0) + (/natural|google|premium|enhanced/i.test(v.name) ? 1 : 0);
+    return all.sort((a, b) => score(b) - score(a));
+  }
+  const langKey = lang => lang.split('-').slice(0, 2).join('-');
+  function speak(text, lang, speed) {
+    return new Promise(done => {
+      if (!synth) return setTimeout(done, 1500);
+      const line = new SpeechSynthesisUtterance(text);
+      const choices = voicesFor(lang), wanted = LT.store.data.settings.voices[langKey(lang)];
+      const voice = choices.find(v => v.name === wanted) || choices[0];
+      if (voice) line.voice = voice;
+      line.lang = voice ? voice.lang : langKey(lang);
+      line.rate = speed;
+      // Some phones never report the end of a sentence, so don't wait forever.
+      const limit = setTimeout(done, 4000 + LT.words(text) * 900 / speed);
+      line.onend = line.onerror = () => { clearTimeout(limit); done(); };
+      synth.speak(line);
+    });
+  }
+
+  // ------------------------------------------------------------------ player
+  const audio = new Audio();
+  audio.preservesPitch = true;
+  const listeners = new Set();
+  const session = navigator.mediaSession;
+
+  const player = {
+    active: false, playing: false, loading: false, finished: false, speech: false, blocked: false,
+    lesson: null, item: null, phase: '', elapsed: 0, pauseLeft: 0, pauseTotal: 0,
+    heard: [], fresh: 0,
+
+    onChange(listener) { listeners.add(listener); return () => listeners.delete(listener); },
+
+    // lesson: { deck, items, mode, minutes (0 = keep going), repeat, startAfter }
+    start(lesson) {
+      this.stop();
+      run++;
+      const progress = LT.store.progress(lesson.deck.id);
+      Object.assign(this, { active: true, playing: true, loading: true, finished: false, speech: false, blocked: false,
+        lesson, item: null, phase: '', elapsed: 0, pauseLeft: 0, heard: [], fresh: 0 });
+      target = lesson.minutes * LT.MINUTE;
+      picker = LT.makePicker({ items: lesson.items, mode: lesson.mode, minutes: lesson.minutes, progress,
+        newPer10: LT.store.data.settings.newPer10, startAfter: lesson.startAfter,
+        due: lesson.deck.pack ? LT.readDueList(lesson.deck.pack) : null });
+      lastGroup = undefined; pending = null; upcoming = null; segment = null; round = null; record = null;
+      // iPhones only allow sound that begins inside the tap itself.
+      setSource(wavUrl([], RATE / 10), 1);
+      audio.play().catch(() => {});
+      setupControls();
+      changed();
+      advance(run);
+    },
+
+    stop() {
+      if (!this.active && !this.finished) return;
+      run++;
+      if (this.active) saveTime();
+      this.active = this.playing = this.finished = this.loading = false;
+      audio.pause();
+      if (synth) synth.cancel();
+      releaseScreen();
+      clearControls();
+      changed();
+    },
+
+    toggle() { this.playing ? this.pause() : this.resume(); },
+
+    pause() {
+      if (!this.active || !this.playing) return;
+      this.playing = false;
+      if (this.speech) { speechRun++; synth && synth.cancel(); releaseScreen(); }
+      audio.pause();
+      changed();
+    },
+
+    resume() {
+      if (!this.active || this.playing) return;
+      this.playing = true; this.blocked = false;
+      if (this.speech) runSpeech(run);
+      else if (!this.loading) playAudio();
+      changed();
+    },
+
+    skip() {
+      if (!this.active || this.loading) return;
+      const later = !this.speech && segment && segment.rounds[segment.rounds.indexOf(round) + 1];
+      this.playing = true;
+      if (later) { jump(later.start); playAudio(); changed(); } else advance(run);
+    },
+
+    replay() {
+      if (!this.active || this.loading || !round) return;
+      this.playing = true;
+      if (this.speech) { step = 0; runSpeech(run); }
+      else { jump(round.start); playAudio(); }
+      changed();
+    },
+
+    setHard(hard) {
+      if (!this.item) return;
+      LT.store.item(this.lesson.deck.id, this.item.id).hard = hard;
+      LT.store.save();
+      changed();
+    },
+
+    // One card, from the deck screen. Not part of a lesson and not counted.
+    async preview(item, deck) {
+      if (this.active) return;
+      const mine = ++run, steps = LT.roundSteps(item, { mode: 'learn', deck, settings: LT.store.data.settings }).filter(s => s.text);
+      if (synth) synth.cancel();
+      audio.pause();
+      const parts = [steps[0], steps[steps.length - 1]];
+      const clips = await Promise.all(parts.map(s => loadClip(s.clip)));
+      if (mine !== run) return;
+      if (clips.every(Boolean)) {
+        const second = clips[0].length + RATE * 0.5;
+        setSource(wavUrl([{ at: 0, samples: clips[0] }, { at: second, samples: clips[1] }], second + clips[1].length), LT.store.data.settings.speed);
+        audio.play().catch(() => {});
+      } else {
+        for (const part of parts) if (mine === run) await speak(part.text, part.lang, LT.store.data.settings.speed);
+      }
+    },
+  };
+
+  let run = 0;                   // goes up whenever what's playing is replaced, so old work stops
+  let speechRun = 0;
+  let target = 0, picker = null, lastGroup, pending = null, upcoming = null;
+  let segment = null, round = null, record = null, step = 0, lastTime = 0, source = '';
+
+  const changed = () => {
+    if (session && player.active) session.playbackState = player.playing ? 'playing' : 'paused';
+    for (const listener of listeners) listener();
+  };
+
+  function setSource(url, speed) {
+    if (source) URL.revokeObjectURL(source);
+    source = audio.src = url;
+    audio.defaultPlaybackRate = audio.playbackRate = speed;
+    lastTime = 0;
+  }
+  function jump(seconds) { audio.currentTime = lastTime = seconds; }
+  function playAudio() {
+    audio.play().catch(error => {
+      if (error.name !== 'NotAllowedError') return;
+      player.playing = false; player.blocked = true;
+      changed();
+    });
+  }
+
+  // -------------------------------------------------------- building segments
+  function nextRound() {
+    const { deck, mode, repeat } = player.lesson;
+    const item = picker.next(Date.now(), player.elapsed);
+    if (!item) return null;
+    const steps = LT.roundSteps(item, { mode, deck, repeat, settings: LT.store.data.settings, announceGroup: item.group !== lastGroup });
+    lastGroup = item.group;
+    return { item, steps, counted: false };
+  }
+
+  async function buildSegment() {
+    const speed = LT.store.data.settings.speed;
+    const ahead = segment && !player.speech && segment.url ? Math.max(0, segment.seconds - audio.currentTime) / segment.speed * 1000 : 0;
+    const left = target ? target - player.elapsed - ahead : Infinity;
+    const mine = run, rounds = [], parts = [], cues = [];
+    let length = 0;
+    while (length < SEGMENT_SECONDS * speed * RATE && length / RATE / speed * 1000 < left) {
+      const made = pending || nextRound();
+      pending = null;
+      if (!made) break;
+      const sounds = await Promise.all(made.steps.map(s => s.text ? loadClip(s.clip) : null));
+      if (mine !== run) return null;
+      if (made.steps.some((s, i) => s.text && !sounds[i])) {
+        if (!rounds.length) return { rounds: [made] };      // no url: spoken by the browser
+        pending = made;
+        break;
+      }
+      made.start = length / RATE;
+      made.steps.forEach((s, i) => {
+        const size = s.text ? sounds[i].length : Math.round(s.seconds * speed * RATE);
+        if (s.text) parts.push({ at: length, samples: sounds[i] });
+        cues.push({ start: length / RATE, end: (length + size) / RATE, phase: s.phase, spoken: !!s.text, round: made });
+        length += size;
+      });
+      rounds.push(made);
+    }
+    return rounds.length ? { rounds, cues, speed, seconds: length / RATE, url: wavUrl(parts, length) } : null;
+  }
+
+  async function advance(mine) {
+    player.loading = true;
+    speechRun++;
+    if (synth) synth.cancel();
+    let next = await upcoming;
+    upcoming = null;
+    if (mine !== run) return;
+    if (!next && (!target || player.elapsed < target)) next = await buildSegment();
+    if (mine !== run) return;
+    player.loading = false;
+    if (!next) return finish();
+    segment = next;
+    player.speech = !next.url;
+    if (next.url) {
+      releaseScreen();
+      setSource(next.url, next.speed);
+      showCue(next.cues[0]);
+      if (player.playing) playAudio();
+      upcoming = buildSegment();
+    } else {
+      audio.pause();
+      round = next.rounds[0]; step = 0;
+      player.item = round.item;
+      if (player.playing) runSpeech(mine);
+    }
+    changed();
+  }
+
+  function finish() {
+    saveTime();
+    Object.assign(player, { active: false, playing: false, finished: true, speech: false, phase: '' });
+    releaseScreen();
+    clearControls();
+    setSource(chimeUrl(), 1);
+    audio.play().catch(() => {});
+    changed();
+  }
+
+  // ------------------------------------------------------------ while playing
+  function showCue(cue) {
+    if (round !== cue.round || player.phase !== cue.phase) {
+      round = cue.round;
+      player.item = round.item;
+      player.phase = cue.phase;
+      labelControls();
+      changed();
+    }
+    const inPause = cue.phase === 'pause';
+    player.pauseTotal = inPause ? cue.end - cue.start : 0;
+    player.pauseLeft = inPause ? cue.end - audio.currentTime : 0;
+  }
+
+  function countHeard(done) {
+    if (done.counted) return;
+    done.counted = true;
+    const { deck, mode } = player.lesson, now = Date.now();
+    const progress = LT.store.progress(deck.id), saved = LT.store.item(deck.id, done.item.id);
+    if (!saved.heardCount) player.fresh++;
+    saved.heardCount++;
+    saved.lastHeard = now;
+    if (mode === 'read') progress.readAfter = done.item.id;
+    player.heard.push(done.item);
+    if (!record) {
+      record = { at: now - Math.round(player.elapsed), mode, ms: 0, heard: 0, fresh: 0 };
+      progress.sessions.push(record);
+      if (progress.sessions.length > 300) progress.sessions.shift();
+    }
+    record.heard = player.heard.length;
+    record.fresh = player.fresh;
+    saveTime();
+  }
+  function saveTime() {
+    if (!record) return;
+    record.ms = Math.round(player.elapsed);
+    LT.store.save();
+  }
+
+  function follow() {
+    if (!player.active || player.speech || player.loading || !segment || !segment.url) return;
+    const now = audio.ended ? segment.seconds : audio.currentTime;
+    if (now > lastTime) player.elapsed += (now - lastTime) / segment.speed * 1000;
+    // A card counts as heard once its answer has been spoken through.
+    for (const c of segment.cues) if (c.phase === 'answer' && c.spoken && c.end > lastTime && c.end <= now) countHeard(c.round);
+    lastTime = now;
+    showCue(segment.cues.find(c => now < c.end) || segment.cues[segment.cues.length - 1]);
+    for (const listener of listeners) listener('tick');
+  }
+  audio.addEventListener('timeupdate', follow);
+  audio.addEventListener('ended', () => {
+    if (!player.active || player.speech || player.loading) return;
+    follow();
+    advance(run);
+  });
+  // A phone call or unplugged earbuds can pause the sound from outside.
+  audio.addEventListener('pause', () => {
+    if (!player.active || player.speech || player.loading || audio.ended || !player.playing) return;
+    player.playing = false;
+    changed();
+  });
+  audio.addEventListener('play', () => {
+    if (!player.active || player.speech || player.loading || player.playing) return;
+    player.playing = true;
+    changed();
+  });
+
+  async function runSpeech(mine) {
+    const turn = ++speechRun, speed = LT.store.data.settings.speed;
+    const current = () => mine === run && turn === speechRun;
+    if (synth) synth.cancel();
+    holdScreen();
+    for (; step < round.steps.length; step++) {
+      const now = round.steps[step], started = performance.now();
+      player.phase = now.phase;
+      player.pauseTotal = now.phase === 'pause' ? now.seconds : 0;
+      changed();
+      let counted = started;
+      const beat = setInterval(() => {
+        const time = performance.now();
+        player.elapsed += time - counted;
+        counted = time;
+        player.pauseLeft = Math.max(0, player.pauseTotal - (time - started) / 1000);
+        for (const listener of listeners) listener('tick');
+      }, 200);
+      if (now.text) await speak(now.text, now.lang, speed * (now.slow ? 0.75 : 1));
+      else await new Promise(done => setTimeout(done, now.seconds * 1000));
+      clearInterval(beat);
+      if (!current()) return;
+      player.elapsed += performance.now() - counted;
+      if (now.phase === 'answer' && now.text) countHeard(round);
+    }
+    advance(mine);
+  }
+
+  // ------------------------------------------- lock-screen and earbud buttons
+  const BUTTONS = {
+    play: () => player.resume(), pause: () => player.pause(), stop: () => player.stop(),
+    nexttrack: () => player.skip(), previoustrack: () => player.replay(),
+  };
+  function setupControls() {
+    if (!session) return;
+    for (const [name, action] of Object.entries(BUTTONS)) {
+      try { session.setActionHandler(name, action); } catch { /* not offered on this phone */ }
+    }
+  }
+  function labelControls() {
+    if (!session || !player.item || !globalThis.MediaMetadata) return;
+    const { deck, mode } = player.lesson, { item, phase } = player;
+    const showAnswer = phase === 'answer' || phase === 'gap' || mode === 'read';
+    session.metadata = new MediaMetadata({
+      title: showAnswer ? item.answer : item.prompt, artist: item.group || deck.title, album: deck.title,
+      artwork: location.protocol.startsWith('http') ? [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] : [],
+    });
+    try {
+      session.setPositionState({ duration: target ? Math.max(target, player.elapsed) / 1000 : Infinity, position: player.elapsed / 1000, playbackRate: 1 });
+    } catch { /* older browsers */ }
+  }
+  function clearControls() {
+    if (!session) return;
+    session.playbackState = 'none';
+    session.metadata = null;
+    for (const name of Object.keys(BUTTONS)) { try { session.setActionHandler(name, null); } catch { /* same */ } }
+  }
+
+  // Only the browser's own voice needs the screen kept on.
+  let screenLock = null;
+  async function holdScreen() {
+    if (screenLock || !navigator.wakeLock) return;
+    try {
+      screenLock = await navigator.wakeLock.request('screen');
+      screenLock.addEventListener('release', () => { screenLock = null; });
+      if (!player.speech || !player.playing) releaseScreen();
+    } catch { screenLock = null; }
+  }
+  function releaseScreen() { if (screenLock) { screenLock.release(); screenLock = null; } }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && player.active && player.playing && player.speech) holdScreen();
+  });
+
+  // --------------------------------------------------------- saving for offline
+  const offline = {
+    total: 0, saved: 0, busy: false, failed: false,
+    available: !embedded && !globalThis.LT_STUDIO && !!globalThis.caches && location.protocol.startsWith('http'),
+    async sync(decks, tell) {
+      if (!this.available || this.busy) return;
+      this.busy = true; this.failed = false;
+      try {
+        const wanted = new Set(decks.flatMap(d => [...d.items.flatMap(i => Object.values(i.clips || {})), ...Object.values(d.groupClips || {})]).map(clipUrl));
+        const cache = await caches.open(CACHE), here = new Set();
+        for (const request of await cache.keys()) {
+          const url = clipUrl(request.url.split('/').slice(-2).join('/'));
+          if (wanted.has(url)) here.add(url); else await cache.delete(request);
+        }
+        this.total = wanted.size; this.saved = here.size;
+        tell();
+        const todo = [...wanted].filter(url => !here.has(url));
+        await Promise.all(Array.from({ length: 4 }, async () => {
+          while (todo.length && !this.failed) {
+            try { await cache.add(todo.pop()); this.saved++; } catch { this.failed = true; }
+            if (this.saved % 10 === 0) tell();
+          }
+        }));
+      } catch { this.failed = true; }
+      this.busy = false;
+      tell();
+    },
+  };
+
+  Object.assign(LT, { player, offline, voicesFor, langKey, audioElement: audio });
+})();
+
+</script>
+<script>
+// Every screen of the app. A screen is a function that returns an element.
+(() => {
+  const { store, player, offline } = LT;
+  const studio = globalThis.LT_STUDIO || null;      // set only when the app runs from the PC
+
+  // ------------------------------------------------------------ small helpers
+  function h(tag, props, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props || {})) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else if (key in node && typeof value !== 'string') node[key] = value;
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false));
+    return node;
+  }
+  const ICONS = {
+    play: 'M7 4.5v15l12-7.5z', pause: 'M8 5v14M16 5v14', next: 'M5 5v14l10-7zM19 5v14', replay: 'M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5',
+    stop: 'M6 6h12v12H6z', back: 'M15 5l-7 7 7 7', go: 'M9 5l7 7-7 7', decks: 'M4 8h16v12H4zM6.5 4h11', add: 'M12 5v14M5 12h14',
+    settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', computer: 'M3 5h18v11H3zM8 20h8', sound: 'M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
+    flag: 'M6 21V4h11l-2.5 4L17 12H6',
+  };
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', ICONS[name]);
+    svg.append(path);
+    return svg;
+  }
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const clock = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+  const minutesText = ms => ms < 60000 ? 'under a minute' : `${Math.round(ms / 60000)} min`;
+  function when(time) {
+    const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(time).setHours(0, 0, 0, 0)) / 86400000);
+    const at = new Date(time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return days === 0 ? `Today, ${at}` : days === 1 ? `Yesterday, ${at}` : `${new Date(time).toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${at}`;
+  }
+  let toastTimer;
+  function toast(message) {
+    const box = document.getElementById('toast');
+    box.textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { box.textContent = ''; }, 4000);
+  }
+  function ask(question, detail, yes, danger) {
+    return new Promise(done => {
+      const box = h('dialog', { onclose: () => { box.remove(); done(box.returnValue === 'yes'); } },
+        h('form', { method: 'dialog', class: 'stack' }, h('h2', { style: 'margin-top:0' }, question), h('p', { class: 'quiet' }, detail),
+          h('div', { class: 'row' }, h('button', { value: 'yes', class: danger ? 'danger' : 'primary' }, yes), h('button', { value: 'no', autofocus: true }, 'Cancel'))));
+      document.body.append(box);
+      box.showModal();
+    });
+  }
+  async function copy(text, message) {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const area = h('textarea', { style: 'position:fixed;opacity:0' });
+      area.value = text;
+      document.body.append(area);
+      area.select();
+      const worked = document.execCommand('copy');
+      area.remove();
+      if (!worked) return toast("This browser didn't allow copying.");
+    }
+    toast(message);
+  }
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    h('a', { href: url, download: name }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+  const pickFile = (accept, use) => {
+    const input = h('input', { type: 'file', accept, onchange: async () => { if (input.files[0]) use(await input.files[0].text(), input.files[0].name); } });
+    input.click();
+  };
+  async function api(path, body = {}) {
+    const response = await fetch(`/api/${path}`, { method: 'POST', headers: { 'X-Studio': studio }, body: JSON.stringify(body) });
+    const result = await response.json().catch(() => ({ error: 'The app on this PC was restarted. Reload the page.' }));
+    if (result.error) throw new Error(result.error);
+    return result;
+  }
+  function choices(options, current, choose, label) {
+    const box = h('div', { class: options.length === 4 ? 'choices four' : 'choices', role: 'group', 'aria-label': label });
+    const draw = value => box.replaceChildren(...options.map(([key, text]) =>
+      h('button', { type: 'button', 'aria-pressed': String(key === value), onclick: () => { choose(key); draw(key); box.children[options.findIndex(o => o[0] === key)].focus(); } }, text)));
+    draw(current);
+    return box;
+  }
+  const backLink = (href, text) => h('a', { class: 'button plain', href, style: 'margin-left:-.5rem' }, icon('back'), text);
+
+  // --------------------------------------------------------- facts about a deck
+  const MODES = {
+    learn: ['Learn', 'Question, answer, answer again. For the first time through.'],
+    recall: ['Recall', 'Question, a pause to answer out loud, then the answer.'],
+    read: ['Read-through', 'Answers only, in order, like a podcast.'],
+  };
+  const LENGTHS = [[5, '5 min'], [10, '10 min'], [20, '20 min'], [30, '30 min'], [0, 'Keep going']];
+  const groupsOf = deck => [...new Set(deck.items.map(i => i.group))];
+  const groupName = group => group || 'Other cards';
+  const hasClips = deck => deck.items.every(i => i.clips && i.clips.prompt && i.clips.answer);
+  function tally(deck, items = deck.items) {
+    const saved = store.progress(deck.id).items;
+    return { total: items.length, heard: items.filter(i => saved[i.id] && saved[i.id].heardCount).length, hard: items.filter(i => saved[i.id] && saved[i.id].hard).length };
+  }
+  const tallyLine = t => [`${t.heard} of ${t.total} heard`, t.hard ? h('span', { class: 'hard-text' }, ` · ${t.hard} hard`) : ''];
+
+  function startLesson(deck, choice) {
+    const groups = choice.groups && choice.groups.filter(g => deck.items.some(i => groupName(i.group) === g));
+    const items = groups && groups.length ? deck.items.filter(i => groups.includes(groupName(i.group))) : deck.items;
+    const progress = store.progress(deck.id);
+    progress.last = { mode: choice.mode, minutes: choice.minutes, repeat: choice.repeat, groups: groups && groups.length ? groups : null };
+    store.data.lastDeck = deck.id;
+    store.save();
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    player.start({ deck, items, choice: progress.last, mode: choice.mode, minutes: choice.minutes, repeat: choice.repeat, startAfter: progress.readAfter });
+    location.hash = '#/play';
+  }
+  const lengthText = minutes => minutes ? `${minutes} minutes` : 'keep going';
+
+  // -------------------------------------------------------------------- screens
+  function welcome({ done }) {
+    return h('div', { class: 'stack' },
+      h('h1', {}, 'Language Trainer'),
+      h('p', {}, 'Pick a size that is comfortable to read. You can change it later in Settings.'),
+      sizePicker(),
+      h('div', { class: 'note' }, h('p', { style: 'font-size:1.3rem' }, 'How do you say: the table?'), h('p', { class: 'quiet' }, 'It asks, you answer out loud, then you hear the answer. No taps needed once it starts.')),
+      h('button', { class: 'primary wide', onclick: () => { store.data.welcomed = true; store.save(); done(); } }, 'Continue'));
+  }
+
+  const offlineLine = () => !offline.available || offline.saved >= offline.total ? ''
+    : offline.busy ? `Saving voices for offline use: ${offline.saved} of ${offline.total}`
+      : `${offline.total - offline.saved} voice clips aren't saved for offline yet. They will be when you're back online.`;
+
+  function decks({ decks: all }) {
+    const last = all.find(d => d.id === store.data.lastDeck), choice = last && store.progress(last.id).last;
+    const sessions = Object.values(store.data.progress).flatMap(p => p.sessions);
+    const since = store.data.lastExport || Math.min(...sessions.map(s => s.at));
+    const row = deck => h('a', { class: 'item', href: `#/deck/${deck.id}` },
+      h('span', { class: 'grow' }, h('b', {}, deck.title),
+        h('span', { class: 'small quiet' }, tallyLine(tally(deck))),
+        hasClips(deck) ? null : h('span', { class: 'small quiet' }, 'Built-in voice, screen stays on')),
+      icon('go'));
+    const section = (title, list) => list.length ? [h('h2', {}, title), h('div', { class: 'list' }, list.map(row))] : null;
+    return h('div', {},
+      h('h1', {}, 'Decks'),
+      choice && h('div', { class: 'resume' },
+        h('p', {}, h('b', {}, last.title), h('br'), h('span', { class: 'quiet' }, `${MODES[choice.mode][0]}, ${lengthText(choice.minutes)}${choice.groups ? `, ${choice.groups.length === 1 ? choice.groups[0] : plural(choice.groups.length, 'group')}` : ''}`)),
+        h('button', { class: 'primary wide', onclick: () => startLesson(last, choice) }, icon('play'), 'Start again')),
+      section('Topics', all.filter(d => !d.pack)),
+      section('Languages', all.filter(d => d.pack)),
+      h('p', { id: 'offline-line', class: 'small quiet', style: 'margin-top:1rem' }, offlineLine()),
+      sessions.length > 0 && Date.now() - since > 7 * 86400000 && h('p', { class: 'small', style: 'margin-top:1rem' },
+        h('span', { class: 'quiet' }, store.data.lastExport ? 'Your last backup is over a week old. ' : 'Your progress has never been backed up. '), h('a', { href: '#/settings' }, 'Back up')));
+  }
+
+  function deckScreen({ decks: all, refresh, reloadDecks }, id) {
+    const deck = all.find(d => d.id === id);
+    if (!deck) return h('div', {}, backLink('#/', 'Decks'), h('h1', {}, 'Deck not found'), h('p', { class: 'quiet' }, 'It may have been removed.'));
+    const progress = store.progress(deck.id), groups = groupsOf(deck).map(groupName), all_ = tally(deck);
+    const choice = { mode: all_.heard ? 'recall' : 'learn', minutes: 10, repeat: !!deck.pack, groups: null, ...(progress.last || {}) };
+    let picked = new Set(choice.groups ? choice.groups.filter(g => groups.includes(g)) : groups);
+    if (!picked.size) picked = new Set(groups);
+    const itemsIn = () => deck.items.filter(i => picked.has(groupName(i.group)));
+
+    const startButton = h('button', { class: 'primary wide', onclick: () => startLesson(deck, { ...choice, groups: picked.size === groups.length ? null : [...picked] }) });
+    const extra = h('div'), boxes = [];
+    const draw = () => {
+      const t = tally(deck, itemsIn());
+      startButton.disabled = !t.total;
+      startButton.replaceChildren(icon('play'), t.total ? `Start ${MODES[choice.mode][0]}` : 'Pick a group');
+      const after = choice.mode === 'read' && progress.readAfter && deck.items.find(i => i.id === progress.readAfter);
+      extra.replaceChildren(...[
+        choice.mode === 'recall' && h('label', { class: 'item', style: 'padding-inline:0' },
+          h('input', { type: 'checkbox', checked: choice.repeat, onchange: e => { choice.repeat = e.target.checked; } }), h('span', {}, 'Say the answer twice')),
+        choice.mode === 'recall' && t.total > 0 && !t.heard && h('p', { class: 'small quiet' }, "You haven't heard these cards yet. Learn plays the answers first."),
+        after && h('div', { class: 'row small' }, h('span', { class: 'quiet grow' }, `Carries on after "${after.prompt}"`),
+          h('button', { class: 'plain', onclick: () => { progress.readAfter = null; store.save(); draw(); } }, 'Start from the top')),
+      ].filter(Boolean));
+      boxes.forEach((box, i) => { box.checked = picked.has(groups[i]); });
+      everything.checked = picked.size === groups.length;
+    };
+    const everything = h('input', { type: 'checkbox', onchange: e => { picked = new Set(e.target.checked ? groups : []); draw(); } });
+    const groupRows = groups.map(group => {
+      const box = h('input', { type: 'checkbox', onchange: e => { picked[e.target.checked ? 'add' : 'delete'](group); draw(); } });
+      boxes.push(box);
+      return h('label', { class: 'item' }, box, h('span', { class: 'grow' }, group, h('span', { class: 'small quiet' }, tallyLine(tally(deck, deck.items.filter(i => groupName(i.group) === group))))));
+    });
+    const modes = h('div', { class: 'modes', role: 'group', 'aria-label': 'Mode' });
+    const drawModes = () => modes.replaceChildren(...Object.entries(MODES).map(([key, [name, about]]) =>
+      h('button', { 'aria-pressed': String(choice.mode === key), onclick: e => { choice.mode = key; drawModes(); draw(); modes.children[Object.keys(MODES).indexOf(key)].focus(); } }, h('b', {}, name), h('span', { class: 'small quiet' }, about))));
+
+    const cardRow = item => {
+      const saved = progress.items[item.id] || {};
+      const flag = h('button', { class: 'icon', title: 'Hard', 'aria-label': `Hard: ${item.prompt}`, 'aria-pressed': String(!!saved.hard), onclick: () => {
+        const now = store.item(deck.id, item.id);
+        now.hard = !now.hard;
+        store.save();
+        flag.setAttribute('aria-pressed', String(now.hard));
+      } }, icon('flag'));
+      return h('div', { class: 'item card-row' },
+        h('span', { class: 'grow' }, item.prompt, h('span', { class: 'answer', style: 'display:block' }, item.answer),
+          item.note && h('span', { class: 'small quiet' }, item.note),
+          saved.heardCount ? h('span', { class: 'small quiet' }, `Heard ${plural(saved.heardCount, 'time')}`) : null),
+        h('button', { class: 'icon', title: 'Play', 'aria-label': `Play: ${item.prompt}`, onclick: () => player.active ? toast('Stop the lesson to play a single card.') : player.preview(item, deck) }, icon('sound')), flag);
+    };
+    const cards = groups.map(group => {
+      const list = deck.items.filter(i => groupName(i.group) === group), body = h('div', { class: 'list', style: 'border-width:1px 0 0;border-radius:0' });
+      return h('details', { ontoggle: e => { if (e.target.open && !body.children.length) body.append(...list.map(cardRow)); } },
+        h('summary', {}, h('span', { class: 'grow' }, group), h('span', { class: 'small quiet' }, plural(list.length, 'card'))), body);
+    });
+
+    const recent = progress.sessions.slice(-8).reverse(), totalMs = progress.sessions.reduce((sum, s) => sum + s.ms, 0);
+    const text = () => { const own = store.data.imported.find(d => d.id === deck.id); return own ? own.text : LT.deckToText(deck); };
+    const canEdit = deck.source === 'added' || (deck.source === 'built-in' && studio);
+    const remove = async () => {
+      const fromPc = deck.source === 'built-in';
+      if (!await ask(`Remove ${deck.title}?`, fromPc ? 'Its folder moves to "removed-decks", so you can put it back.' : 'This deletes the deck and its history from this browser. It cannot be undone.', 'Remove', true)) return;
+      if (player.active && player.lesson.deck.id === deck.id) player.stop();
+      try {
+        if (fromPc) await api('remove', { id: deck.id });
+        else { store.data.imported = store.data.imported.filter(d => d.id !== deck.id); delete store.data.progress[deck.id]; store.save(); }
+      } catch (error) { return toast(error.message); }
+      location.hash = '#/';
+      if (fromPc) location.reload(); else reloadDecks();
+    };
+
+    draw(); drawModes();
+    return h('div', {},
+      backLink('#/', 'Decks'),
+      h('h1', {}, deck.title),
+      h('p', { class: 'quiet' }, tallyLine(all_)),
+      hasClips(deck) ? null : h('div', { class: 'note' }, h('p', { class: 'small' }, studio && deck.source === 'built-in'
+        ? ['Some of this deck has no recorded voice yet. ', h('a', { href: '#/computer' }, 'Make it on the Computer tab'), '.']
+        : "This deck has no recorded voice, so it uses this device's built-in one. Keep the screen on while it plays.")),
+      h('h2', {}, 'Mode'), modes, extra,
+      h('h2', {}, 'Length'), choices(LENGTHS, choice.minutes, v => { choice.minutes = v; }, 'Length'),
+      groups.length > 1 && [h('h2', {}, 'Groups'), h('div', { class: 'list' }, h('label', { class: 'item' }, everything, h('b', { class: 'grow' }, 'All groups')), groupRows)],
+      h('div', { class: 'sticky' }, startButton),
+      h('h2', {}, 'Cards'), h('div', { class: 'list' }, cards),
+      h('h2', {}, 'History'),
+      recent.length ? [h('p', { class: 'quiet small' }, `${plural(progress.sessions.length, 'lesson')}, ${minutesText(totalMs)} in total`),
+        h('div', { class: 'list' }, recent.map(s => h('div', { class: 'item' }, h('span', { class: 'grow' }, when(s.at),
+          h('span', { class: 'small quiet' }, `${MODES[s.mode][0]}, ${minutesText(s.ms)}, ${plural(s.heard, 'card')}${s.fresh ? `, ${s.fresh} new` : ''}`))))),
+        h('button', { class: 'plain danger', onclick: async () => {
+          if (!await ask('Clear the history?', `Every card in ${deck.title} goes back to new, and its Hard flags are cleared. This cannot be undone.`, 'Clear history', true)) return;
+          delete store.data.progress[deck.id]; store.save(); refresh();
+        } }, 'Clear history')] : h('p', { class: 'quiet' }, 'No lessons yet.'),
+      deck.pack ? null : [h('h2', {}, 'This deck'), h('div', { class: 'row' },
+        canEdit ? h('a', { class: 'button', href: `#/edit/${deck.id}` }, 'Edit') : h('button', { onclick: () => { saveDraft('new', LT.deckToText({ ...deck, title: `${deck.title} (my copy)` })); location.hash = '#/edit/new'; } }, 'Make my own copy'),
+        h('button', { onclick: () => copy(text(), 'Deck text copied.') }, 'Copy text'),
+        h('button', { onclick: () => download(`${deck.id}.txt`, text(), 'text/plain') }, 'Save as file'),
+        canEdit && h('button', { class: 'danger', onclick: remove }, 'Remove'))]);
+  }
+
+  // ------------------------------------------------------------- deck editor
+  // Unsaved text survives leaving the screen.
+  const draftKey = id => `lt.draft.${id}`;
+  const readDraft = id => { try { return sessionStorage.getItem(draftKey(id)); } catch { return null; } };
+  const saveDraft = (id, text) => { try { text === null ? sessionStorage.removeItem(draftKey(id)) : sessionStorage.setItem(draftKey(id), text); } catch { /* storage is off */ } };
+
+  function editor({ decks: all, reloadDecks }, id) {
+    const isNew = id === 'new', deck = all.find(d => d.id === id), own = store.data.imported.find(d => d.id === id);
+    if (!isNew && !own && !(deck && deck.source === 'built-in' && studio)) return deckScreen({ decks: all }, id);
+    const area = h('textarea', { id: 'deck-text', spellcheck: 'false', autocapitalize: 'sentences', oninput: () => { saveDraft(id, area.value); clearTimeout(timer); timer = setTimeout(check, 250); } });
+    const result = h('div'), saveButton = h('button', { class: 'primary wide', onclick: save }, 'Save deck');
+    let timer, toPc = !!studio && !own;
+
+    const start = isNew ? LT.TEMPLATE : own ? own.text : null;
+    area.value = readDraft(id) || start || '';
+    if (start === null && !readDraft(id)) api('text', { id }).then(r => { area.value = r.text; check(); }, e => toast(e.message));
+
+    function goToLine(number) {
+      const lines = area.value.split('\n'), from = lines.slice(0, number - 1).join('\n').length + (number > 1 ? 1 : 0);
+      area.focus();
+      area.setSelectionRange(from, from + (lines[number - 1] || '').length);
+      area.scrollTop = Math.max(0, (number - 5) * parseFloat(getComputedStyle(area).lineHeight));
+    }
+    function check() {
+      const untouched = area.value.trim() === LT.TEMPLATE.trim() || !area.value.trim();
+      const { deck: made, issues } = LT.parseDeck(area.value), errors = issues.filter(i => i.level === 'error').length;
+      saveButton.disabled = !!errors;
+      if (untouched) return result.replaceChildren(h('p', { class: 'quiet small' }, 'Each card is a Q: line and an A: line.'));
+      result.replaceChildren(
+        h('p', { class: errors ? '' : 'quiet' }, errors ? `Fix ${plural(errors, 'problem')} to save. ${plural(made.items.length, 'card')} read so far.` : `${plural(made.items.length, 'card')} in ${plural(groupsOf(made).length, 'group')}, ready to save.`),
+        issues.length ? h('div', { class: 'list issues' }, issues.map(i => h('button', { class: i.level, onclick: () => goToLine(i.line) }, h('b', {}, `Line ${i.line}`), h('span', {}, i.text)))) : '');
+    }
+    async function save() {
+      const text = area.value, { deck: made, issues } = LT.parseDeck(text);
+      if (issues.some(i => i.level === 'error')) return check();
+      if (!toPc) {
+        if (own) own.text = text;
+        else {
+          id = LT.freeId(LT.slug(made.title), all);
+          store.data.imported.push({ id, text, ids: {}, added: Date.now() });
+        }
+        if (!store.save()) return toast(store.problem);
+        saveDraft(isNew ? 'new' : id, null);
+        reloadDecks();
+        store.save();
+        location.hash = `#/deck/${id}`;
+        return toast('Deck saved.');
+      }
+      saveButton.disabled = true;
+      try {
+        const sent = await api('save', { id: isNew ? null : id, text, ids: own ? own.ids : null });
+        if (!sent.ok) { saveButton.disabled = false; return toast(sent.issues[0].text); }
+        saveDraft(id, null);
+        if (own) { store.data.imported = store.data.imported.filter(d => d !== own); store.save(); }
+        const { voiceMaker, decks: list } = await api('status');
+        const missing = list.find(d => d.id === sent.id).missing;
+        if (voiceMaker && missing) { await api('start', { name: 'audio' }); afterJob(`#/deck/${sent.id}`); location.hash = '#/computer'; }
+        else { location.hash = `#/deck/${sent.id}`; location.reload(); }
+      } catch (error) { saveButton.disabled = false; toast(error.message); }
+    }
+    function insertCard() {
+      const gap = area.value.trim() ? `${area.value.trimEnd()}\n\n` : '';
+      area.value = `${gap}Q: \nA: \n`;
+      saveDraft(id, area.value);
+      const at = gap.length + 3;
+      area.focus(); area.setSelectionRange(at, at); area.scrollTop = area.scrollHeight;
+      check();
+    }
+    check();
+    return h('div', { class: 'stack' },
+      isNew ? null : backLink(`#/deck/${id}`, deck ? deck.title : 'Deck'),
+      h('h1', {}, isNew ? 'Add a deck' : 'Edit deck'),
+      isNew && h('div', { class: 'list' },
+        h('div', { class: 'item' }, h('span', { class: 'grow' }, h('b', {}, 'Make one with Claude'), h('span', { class: 'small quiet' }, 'Copies instructions. Paste them into Claude, add your notes, then paste the deck it writes below.')),
+          h('button', { onclick: () => copy(LT.CLAUDE_PROMPT, 'Copied. Paste it into Claude and add your notes at the end.') }, 'Copy')),
+        h('div', { class: 'item' }, h('span', { class: 'grow' }, h('b', {}, 'Import a file'), h('span', { class: 'small quiet' }, 'A deck saved as a .txt file')),
+          h('button', { onclick: () => pickFile('.txt,text/plain', text => { area.value = text; saveDraft(id, text); check(); area.scrollIntoView({ block: 'center' }); }) }, 'Choose'))),
+      h('label', { class: 'field', for: 'deck-text' }, h('span', {}, isNew ? 'Or paste or type it here' : 'Deck text')), area,
+      h('div', { class: 'row' }, h('button', { onclick: insertCard }, icon('add'), 'Add a card'),
+        h('button', { class: 'plain', onclick: () => { saveDraft(id, null); if (start === null) return api('text', { id }).then(r => { area.value = r.text; check(); }, e => toast(e.message)); area.value = start; check(); } }, isNew ? 'Start over' : 'Undo my changes')),
+      result,
+      studio && (isNew || own) && h('label', { class: 'item', style: 'padding-inline:0' },
+        h('input', { type: 'checkbox', checked: toPc, onchange: e => { toPc = e.target.checked; } }),
+        h('span', {}, "Save it in this PC's decks folder", h('span', { class: 'small quiet' }, 'It gets a natural recorded voice that plays with the screen off.'))),
+      saveButton,
+      h('details', { class: 'list' }, h('summary', {}, 'What each line does'), h('div', { class: 'small', style: 'padding:.8rem .9rem' },
+        [['# Deck:', 'The title. Goes at the top.'], ['# Prompt voice: / # Answer voice:', 'Languages to speak, like en-US, de-DE or es-MX.'], ['## Group:', 'Starts a section you can pick on its own.'],
+          ['Q: and A:', 'One card. Keep answers under 25 words.'], ['Say:', 'How to read the line above it out loud, for formulas and symbols.'], ['Note:', 'Shown on screen, never spoken.'], ['Pause:', 'Seconds to wait on this card.']]
+          .map(([key, about]) => h('p', {}, h('b', {}, key), h('br'), h('span', { class: 'quiet' }, about))))));
+  }
+
+  // ------------------------------------------------------------------ lesson
+  function play({ go }) {
+    const { lesson } = player;
+    if (!player.active && !player.finished) return h('div', {}, h('h1', {}, 'Nothing is playing'), h('p', { class: 'quiet' }, 'Pick a deck to start a lesson.'), h('a', { class: 'button', href: '#/' }, 'Decks'));
+    if (player.finished) return summary({ go });
+    const fill = () => h('i'), bar = fill(), waitBar = fill();
+    const time = h('span', { class: 'clock' }), group = h('p', { class: 'quiet small', style: 'margin:0' }), question = h('div', { class: 'ask' });
+    const reply = h('div', { class: 'reply' }), note = h('p', { class: 'quiet note-line', style: 'margin:0' }), state = h('p', { class: 'quiet small', style: 'margin:0;text-align:center' });
+    const turn = h('div', { class: 'turn' }, 'Your turn', h('div', { class: 'bar' }, waitBar));
+    const hard = h('button', { onclick: () => player.setHard(true) }, icon('flag'), 'Hard'), got = h('button', { onclick: () => player.setHard(false) }, 'Got it');
+    const toggle = h('button', { class: 'primary', onclick: () => player.toggle() });
+    let shown = '';
+    const update = tick => {
+      const { item, phase, elapsed } = player;
+      time.textContent = lesson.minutes ? `${clock(elapsed)} of ${lesson.minutes}:00` : clock(elapsed);
+      bar.style.transform = `scaleX(${lesson.minutes ? Math.min(1, elapsed / (lesson.minutes * LT.MINUTE)) : 0})`;
+      if (phase === 'pause') waitBar.style.transform = `scaleX(${player.pauseTotal ? player.pauseLeft / player.pauseTotal : 0})`;
+      if (tick) return;
+      toggle.replaceChildren(icon(player.playing ? 'pause' : 'play'), player.playing ? 'Pause' : 'Play');
+      state.textContent = player.blocked ? 'Your browser paused the sound. Tap Play.' : player.speech ? "Using the built-in voice. Keep the screen on." : '';
+      if (!item) { reply.replaceChildren(h('span', { class: 'turn' }, 'Getting ready')); return; }
+      const answerShown = lesson.mode === 'read' ? phase !== 'group' : phase === 'answer' || phase === 'gap';
+      const key = [item.id, phase, answerShown].join();
+      if (key !== shown) {
+        shown = key;
+        group.textContent = item.group || '';
+        question.textContent = lesson.mode === 'read' && phase === 'group' ? item.group : item.prompt;
+        reply.replaceChildren(answerShown ? item.answer : phase === 'pause' ? turn : '');
+        note.textContent = answerShown && item.note || '';
+      }
+      const isHard = !!(store.progress(lesson.deck.id).items[item.id] || {}).hard;
+      hard.className = isHard ? 'is-hard' : '';
+      hard.setAttribute('aria-pressed', String(isHard));
+      got.disabled = !isHard;
+    };
+    const off = player.onChange(tick => {
+      if (!node.isConnected) return off();
+      if (player.finished) return go();
+      if (!player.active) { location.hash = `#/deck/${lesson.deck.id}`; return; }
+      update(tick);
+    });
+    const node = h('div', { class: 'playing' },
+      h('header', {}, h('a', { class: 'button plain icon', href: `#/deck/${lesson.deck.id}`, 'aria-label': 'Back, lesson keeps playing' }, icon('back')),
+        h('span', { class: 'grow' }, h('b', {}, lesson.deck.title), h('span', { class: 'quiet small', style: 'display:block' }, `${MODES[lesson.mode][0]}, `, time))),
+      lesson.minutes ? h('div', { class: 'bar' }, bar) : null,
+      h('div', { class: 'now' }, group, question, reply, note), state,
+      h('div', { class: 'two' }, hard, got),
+      h('div', { class: 'transport' }, h('button', { onclick: () => player.replay() }, icon('replay'), 'Again'), toggle, h('button', { onclick: () => player.skip() }, icon('next'), 'Skip')),
+      h('button', { class: 'stop wide', onclick: () => player.stop() }, icon('stop'), 'Stop'));
+    update();
+    return node;
+  }
+
+  function summary() {
+    const { lesson, heard, fresh, elapsed } = player, { deck } = lesson, items = [...new Set(heard)];
+    const row = item => {
+      const flag = h('button', { class: 'icon', 'aria-label': `Hard: ${item.prompt}`, title: 'Hard', 'aria-pressed': String(store.item(deck.id, item.id).hard), onclick: () => {
+        const saved = store.item(deck.id, item.id);
+        saved.hard = !saved.hard; store.save();
+        flag.setAttribute('aria-pressed', String(saved.hard));
+      } }, icon('flag'));
+      return h('div', { class: 'item card-row' }, h('span', { class: 'grow' }, item.prompt, h('span', { class: 'answer', style: 'display:block' }, item.answer)), flag);
+    };
+    return h('div', { class: 'stack' }, h('h1', {}, 'Lesson done'),
+      h('p', { class: 'quiet' }, `${deck.title}: ${minutesText(elapsed)}, ${plural(items.length, 'card')}${fresh ? `, ${fresh} new` : ''}.`),
+      h('div', { class: 'two' }, h('button', { class: 'primary', onclick: () => { player.stop(); startLesson(deck, lesson.choice); } }, icon('play'), 'Go again'), h('a', { class: 'button', href: `#/deck/${deck.id}` }, 'Back to deck')),
+      items.length ? [h('h2', {}, 'What you heard'), h('p', { class: 'quiet small' }, 'Flag a card to hear it twice as often.'), h('div', { class: 'list' }, items.map(row))] : null);
+  }
+
+  // ---------------------------------------------------------------- settings
+  const applySize = () => { document.documentElement.dataset.size = store.data.settings.uiSize; };
+  const sizePicker = () => choices([['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']], store.data.settings.uiSize,
+    v => { store.data.settings.uiSize = v; store.save(); applySize(); }, 'Text and button size');
+
+  function settings({ decks: all, refresh, reloadDecks, install }) {
+    const { data } = store, set = key => value => { data.settings[key] = value; store.save(); };
+    const languages = [...new Set(all.flatMap(d => [d.voices.prompt, d.voices.answer].map(LT.langKey)))];
+    const voiceBox = h('div', { class: 'stack' });
+    const drawVoices = () => voiceBox.replaceChildren(...languages.map(lang => {
+      const list = LT.voicesFor(lang);
+      const select = h('select', { onchange: e => { if (e.target.value) data.settings.voices[lang] = e.target.value; else delete data.settings.voices[lang]; store.save(); } },
+        h('option', { value: '' }, list.length ? `Automatic (${list[0].name})` : 'No voice on this device'), list.map(v => h('option', { value: v.name }, v.name)));
+      if (list.some(v => v.name === data.settings.voices[lang])) select.value = data.settings.voices[lang];
+      return h('label', { class: 'field' }, h('span', { class: 'quiet small' }, lang), select);
+    }));
+    drawVoices();
+    if (globalThis.speechSynthesis) speechSynthesis.onvoiceschanged = () => { if (voiceBox.isConnected) drawVoices(); };
+    const status = h('p', { class: 'quiet' });
+    const drawStatus = () => { status.textContent = `${offline.saved} of ${offline.total} voice clips saved on this device.${offline.busy ? ' Still saving.' : offline.failed ? ' Saving stopped. Check your signal.' : ''}`; };
+    drawStatus();
+    const days = data.lastExport ? Math.floor((Date.now() - data.lastExport) / 86400000) : null;
+    return h('div', {}, h('h1', {}, 'Settings'),
+      h('h2', {}, 'Size'), sizePicker(),
+      h('h2', {}, 'Pauses'), h('p', { class: 'quiet small' }, 'How long you get to answer in Recall.'), choices([[0.75, 'Shorter'], [1, 'Normal'], [1.5, 'Longer'], [2, 'Double']], data.settings.pauseScale, set('pauseScale'), 'Pauses'),
+      h('h2', {}, 'Speaking speed'), choices([[0.8, 'Slowest'], [0.9, 'Slower'], [1, 'Normal'], [1.15, 'Faster'], [1.3, 'Fastest']], data.settings.speed, set('speed'), 'Speaking speed'),
+      h('h2', {}, 'New cards every 10 minutes'), h('p', { class: 'quiet small' }, 'The rest of a lesson repeats cards you have already heard.'), choices([[0, 'None'], [3, '3'], [5, '5'], [8, '8'], [12, '12']], data.settings.newPer10, set('newPer10'), 'New cards every 10 minutes'),
+      h('h2', {}, 'Backup'),
+      h('p', { class: 'quiet' }, `${days === null ? 'Never backed up.' : days === 0 ? 'Backed up today.' : `Last backup ${plural(days, 'day')} ago.`} A backup holds your history, settings and the decks you added.`),
+      h('div', { class: 'row' },
+        h('button', { onclick: () => { const before = data.lastExport; data.lastExport = Date.now(); store.save(); try { download(`language-trainer-backup-${new Date().toLocaleDateString('sv')}.json`, store.export(), 'application/json'); } catch { data.lastExport = before; store.save(); } refresh(); } }, 'Save a backup'),
+        h('button', { onclick: () => pickFile('.json,application/json', async text => {
+          if (!await ask('Replace everything with this backup?', 'Your current history, settings and added decks in this browser will be overwritten.', 'Replace', true)) return;
+          try { player.stop(); store.restore(text); applySize(); reloadDecks(); store.save(); refresh(); toast('Backup restored.'); } catch (error) { toast(error.message); }
+        }) }, 'Restore a backup')),
+      offline.available && [h('h2', {}, 'Offline'), status,
+        h('button', { onclick: () => offline.sync(all, drawStatus) }, 'Check again')],
+      install && [h('h2', {}, 'Install'), h('p', { class: 'quiet' }, 'Puts the app on your home screen.'), h('button', { onclick: install }, 'Install app')],
+      h('h2', {}, 'Built-in voice'), h('p', { class: 'quiet small' }, 'Only used for decks without recorded voices.'), voiceBox,
+      h('h2', {}, 'Earbuds and lock screen'), h('p', { class: 'quiet' }, 'Play and pause work as usual. Next skips the card, and previous plays it again.'),
+      h('p', { class: 'quiet small', style: 'margin-top:2rem' }, `Version ${LT_DATA.version}, built ${LT_DATA.built}`));
+  }
+
+  // ------------------------------------------------- the Computer tab (PC only)
+  const NEXT = 'lt.afterJob';
+  const afterJob = hash => { try { sessionStorage.setItem(NEXT, hash); } catch { /* storage is off */ } };
+
+  function computer() {
+    const body = h('div', {}, h('p', { class: 'quiet' }, 'Checking your decks…'));
+    const node = h('div', {}, h('h1', {}, 'Computer'), h('p', { class: 'quiet' }, 'Build decks and make recorded voices. This tab only shows on this PC.'), body);
+    const run = async name => { try { await api('start', { name }); watch(); } catch (error) { toast(error.message); } };
+    let watching = false;
+
+    async function watch() {
+      if (watching) return;
+      watching = true;
+      const bar = h('i'), title = h('p'), log = h('pre', { class: 'log' });
+      body.replaceChildren(h('div', { class: 'note' }, title, h('div', { class: 'bar' }, bar), log));
+      try {
+        for (;;) {
+          const job = await api('job');
+          title.textContent = job.running ? ({ audio: 'Making voices', install: 'Installing the voice maker', clean: 'Deleting unused clips', build: 'Checking decks' }[job.name] || 'Working') + (job.total ? `: ${job.done} of ${job.total}` : '') : 'Finishing';
+          bar.style.transform = `scaleX(${job.total ? job.done / job.total : 0})`;
+          log.textContent = job.log.join('\n');
+          if (!job.running) {
+            let next = null;
+            try { next = sessionStorage.getItem(NEXT); sessionStorage.removeItem(NEXT); } catch { /* storage is off */ }
+            if (job.error) { watching = false; await draw(); return body.prepend(h('div', { class: 'note warn' }, h('p', {}, job.error))); }
+            if (!node.isConnected || player.active) { watching = false; await draw(); return body.prepend(h('div', { class: 'note' }, h('p', {}, 'Done. Reload to use the changes.'), h('button', { onclick: () => location.reload() }, 'Reload'))); }
+            if (next) location.hash = next;
+            return location.reload();
+          }
+          await new Promise(done => setTimeout(done, 500));
+        }
+      } catch (error) { watching = false; body.replaceChildren(h('div', { class: 'note warn' }, h('p', {}, error.message))); }
+    }
+
+    async function draw() {
+      let state;
+      try { state = await api('status'); } catch (error) { return body.replaceChildren(h('div', { class: 'note warn' }, h('p', {}, `${error.message} Is the Language Trainer window still open?`))); }
+      if (state.job.running) return watch();
+      const missing = state.decks.reduce((sum, d) => sum + (d.issues.some(i => i.level === 'error') ? 0 : d.missing), 0);
+      body.replaceChildren(
+        h('h2', {}, 'Recorded voices'),
+        !state.voiceMaker
+          ? h('div', { class: 'stack' }, h('p', {}, 'The voice maker (edge-tts, free) needs to be installed once. It goes inside this project folder.'), h('button', { class: 'primary', onclick: () => run('install') }, 'Install voice maker'))
+          : missing ? h('div', { class: 'stack' }, h('p', {}, `${plural(missing, 'clip')} still to make. This needs internet, and sends the deck text to Microsoft's speech service.`), h('button', { class: 'primary', onclick: () => run('audio') }, 'Make missing voices'))
+            : h('p', { class: 'quiet' }, 'Every deck has its voices.'),
+        h('h2', {}, 'Decks on this PC'),
+        h('div', { class: 'list' }, state.decks.map(d => {
+          const line = `${plural(d.cards, 'card')}, ${d.missing ? `${d.clips - d.missing} of ${d.clips} clips` : 'voices ready'}`;
+          const name = h('span', { class: 'grow' }, d.title, h('span', { class: 'small quiet' }, line));
+          if (!d.issues.length) return h('div', { class: 'item' }, name, d.pack ? null : h('a', { class: 'button', href: `#/edit/${d.id}`, 'aria-label': `Edit ${d.title}` }, 'Edit'));
+          const bad = d.issues.filter(i => i.level === 'error').length;
+          return h('details', { open: bad > 0 }, h('summary', {}, name, h('span', { class: `small ${bad ? 'danger' : 'hard-text'}` }, bad ? 'Left out of the app' : plural(d.issues.length, 'warning'))),
+            h('div', { class: 'small', style: 'padding:.8rem .9rem' }, d.issues.map(i => h('p', {}, i.line ? `Line ${i.line}: ` : '', i.text)), d.pack || !/^[a-z0-9-]+$/.test(d.id) ? null : h('a', { class: 'button', href: `#/edit/${d.id}` }, 'Edit')));
+        })),
+        h('div', { class: 'row', style: 'margin-top:1rem' },
+          h('a', { class: 'button', href: '#/edit/new' }, icon('add'), 'Add a deck'),
+          h('button', { onclick: () => api('folder').catch(e => toast(e.message)) }, 'Open decks folder'),
+          h('button', { onclick: () => run('build') }, 'Reload decks from disk')),
+        state.unused ? h('div', {}, h('h2', {}, 'Tidy up'), h('p', { class: 'quiet' }, `${plural(state.unused, 'clip')} no longer used, left over from edited cards.`), h('button', { onclick: () => run('clean') }, 'Delete unused clips')) : '');
+    }
+    draw();
+    return node;
+  }
+
+  Object.assign(LT, { h, icon, toast, offlineLine, applySize, studio, screens: { welcome, decks, deck: deckScreen, edit: editor, play, settings, computer } });
+})();
+
+</script>
+<script>
+// Starts the app: which screen shows, the bottom bar, offline support and updates.
+(() => {
+  const { store, player, offline, screens, h, icon, studio } = LT;
+  const $ = id => document.getElementById(id);
+  const screen = $('screen');
+  const app = { decks: [], install: null, refresh: () => show(true), go: () => show(), reloadDecks };
+
+  function reloadDecks() { app.decks = LT.listDecks(LT_DATA.decks); }
+
+  // Addresses look like #/deck/<id>, so the phone's Back button works.
+  function route() {
+    let [name = '', id = ''] = location.hash.replace(/^#\/?/, '').split('/');
+    try { id = decodeURIComponent(id); } catch { id = ''; }
+    if (!store.data.welcomed) return ['welcome'];
+    return ['deck', 'edit', 'play', 'settings', studio && 'computer'].includes(name) ? [name, id] : ['decks'];
+  }
+
+  function show(stay) {
+    const [name, id] = route(), top = scrollY;
+    document.body.classList.toggle('lesson', name === 'welcome' || (name === 'play' && player.active));
+    screen.replaceChildren(name === 'welcome' ? screens.welcome({ done: show }) : screens[name](app, id));
+    const title = screen.querySelector('h1');
+    document.title = title && name !== 'decks' && name !== 'welcome' ? `${title.textContent} - Language Trainer` : 'Language Trainer';
+    const tabs = [['#/', 'decks', 'Decks', name === 'decks' || name === 'deck' || name === 'play' || (name === 'edit' && id !== 'new')],
+      ['#/edit/new', 'add', 'Add', name === 'edit' && id === 'new'], ['#/settings', 'settings', 'Settings', name === 'settings'],
+      studio && ['#/computer', 'computer', 'Computer', name === 'computer']].filter(Boolean);
+    $('tabs').replaceChildren(...tabs.map(([href, image, text, here]) => h('a', { href, 'aria-current': here ? 'page' : null }, icon(image), text)));
+    drawMini();
+    scrollTo(0, stay ? top : 0);
+    if (!stay) screen.focus({ preventScroll: true });
+  }
+
+  // A lesson keeps playing while you look around; this bar leads back to it.
+  let miniFor = '';
+  function drawMini() {
+    const on = player.active && route()[0] !== 'play';
+    const key = on ? [player.playing, player.item && player.item.id].join() : '';
+    if (key === miniFor && on === !!$('mini').children.length) return;
+    miniFor = key;
+    $('mini').replaceChildren(...(on ? [h('div', {}, h('a', { class: 'grow', href: '#/play' },
+      h('b', { class: 'line' }, player.lesson.deck.title), h('span', { class: 'line small quiet' }, player.item ? player.item.prompt : 'Getting ready')),
+    h('button', { class: 'icon', 'aria-label': player.playing ? 'Pause' : 'Play', onclick: () => player.toggle() }, icon(player.playing ? 'pause' : 'play')),
+    h('button', { class: 'icon', 'aria-label': 'Stop', onclick: () => player.stop() }, icon('stop')))] : []));
+  }
+
+  // Notices wait while a lesson plays.
+  let newVersion = null;
+  function drawNotices() {
+    const quiet = player.active;
+    $('notices').replaceChildren(...[
+      newVersion && !quiet && h('div', {}, 'A new version is ready.', h('button', { onclick: () => newVersion.postMessage('update-now') }, 'Reload')),
+      store.problem && !quiet && h('div', { class: 'warn' }, store.problem),
+    ].filter(Boolean));
+  }
+
+  player.onChange(tick => { if (!tick) { drawMini(); drawNotices(); } });
+  new ResizeObserver(() => document.documentElement.style.setProperty('--dock', `${$('dock').offsetHeight}px`)).observe($('dock'));
+
+  addEventListener('hashchange', () => show());
+  addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    app.install = async () => { event.prompt(); await event.userChoice; app.install = null; show(true); };
+    if (route()[0] === 'settings') show(true);
+  });
+
+  async function setUpOffline() {
+    if (studio || !offline.available || !navigator.serviceWorker) return;
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) location.reload(); });
+    const registration = await navigator.serviceWorker.register('sw.js');
+    const offer = worker => {
+      const ready = () => { if (worker.state === 'installed' && navigator.serviceWorker.controller) { newVersion = worker; drawNotices(); } };
+      ready();
+      worker.addEventListener('statechange', ready);
+    };
+    if (registration.waiting) offer(registration.waiting);
+    registration.addEventListener('updatefound', () => offer(registration.installing));
+    const sync = () => offline.sync(app.decks, () => { if ($('offline-line')) $('offline-line').textContent = LT.offlineLine(); });
+    addEventListener('online', sync);
+    sync();
+  }
+
+  store.load();
+  LT.applySize();
+  reloadDecks();
+  show();
+  drawNotices();
+  setUpOffline().catch(() => {});
+})();
+
+</script>
+</body>
+</html>

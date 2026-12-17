@@ -1,0 +1,469 @@
+{
+ "id": "de-u02",
+ "title": "Numbers, days and time",
+ "level": "A1",
+ "goals": [
+  "Count to one hundred",
+  "Name the days",
+  "Ask the time and the price"
+ ],
+ "grammar": [
+  {
+   "id": "de-g-verb-second",
+   "title": "The verb comes second",
+   "body": "In a normal German statement the verb is always the second idea. If you start with a time word like heute, the subject moves behind the verb: Heute ist Montag, Heute komme ich. Numbers from 21 to 99 say the ones first: 21 is einundzwanzig, one and twenty.",
+   "examples": [
+    {
+     "target": "Heute ist Montag.",
+     "en": "Today is Monday."
+    },
+    {
+     "target": "Morgen komme ich.",
+     "en": "Tomorrow I am coming."
+    },
+    {
+     "target": "einundzwanzig",
+     "en": "twenty-one"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "de-w-0009",
+   "pos": "word",
+   "target": "null",
+   "en": [
+    "zero"
+   ]
+  },
+  {
+   "id": "de-w-0010",
+   "pos": "word",
+   "target": "eins",
+   "en": [
+    "one"
+   ]
+  },
+  {
+   "id": "de-w-0011",
+   "pos": "word",
+   "target": "zwei",
+   "en": [
+    "two"
+   ],
+   "note": "On the phone you will also hear zwo."
+  },
+  {
+   "id": "de-w-0012",
+   "pos": "word",
+   "target": "drei",
+   "en": [
+    "three"
+   ]
+  },
+  {
+   "id": "de-w-0013",
+   "pos": "word",
+   "target": "vier",
+   "en": [
+    "four"
+   ]
+  },
+  {
+   "id": "de-w-0014",
+   "pos": "word",
+   "target": "fünf",
+   "en": [
+    "five"
+   ]
+  },
+  {
+   "id": "de-w-0015",
+   "pos": "word",
+   "target": "sechs",
+   "en": [
+    "six"
+   ]
+  },
+  {
+   "id": "de-w-0016",
+   "pos": "word",
+   "target": "sieben",
+   "en": [
+    "seven"
+   ]
+  },
+  {
+   "id": "de-w-0017",
+   "pos": "word",
+   "target": "acht",
+   "en": [
+    "eight"
+   ]
+  },
+  {
+   "id": "de-w-0018",
+   "pos": "word",
+   "target": "neun",
+   "en": [
+    "nine"
+   ]
+  },
+  {
+   "id": "de-w-0019",
+   "pos": "word",
+   "target": "zehn",
+   "en": [
+    "ten"
+   ]
+  },
+  {
+   "id": "de-w-0020",
+   "pos": "word",
+   "target": "elf",
+   "en": [
+    "eleven"
+   ]
+  },
+  {
+   "id": "de-w-0021",
+   "pos": "word",
+   "target": "zwölf",
+   "en": [
+    "twelve"
+   ]
+  },
+  {
+   "id": "de-w-0022",
+   "pos": "word",
+   "target": "dreizehn",
+   "en": [
+    "thirteen"
+   ]
+  },
+  {
+   "id": "de-w-0023",
+   "pos": "word",
+   "target": "vierzehn",
+   "en": [
+    "fourteen"
+   ]
+  },
+  {
+   "id": "de-w-0024",
+   "pos": "word",
+   "target": "fünfzehn",
+   "en": [
+    "fifteen"
+   ]
+  },
+  {
+   "id": "de-w-0025",
+   "pos": "word",
+   "target": "sechzehn",
+   "en": [
+    "sixteen"
+   ],
+   "note": "The s of sechs drops out."
+  },
+  {
+   "id": "de-w-0026",
+   "pos": "word",
+   "target": "siebzehn",
+   "en": [
+    "seventeen"
+   ],
+   "note": "The en of sieben drops out."
+  },
+  {
+   "id": "de-w-0027",
+   "pos": "word",
+   "target": "achtzehn",
+   "en": [
+    "eighteen"
+   ]
+  },
+  {
+   "id": "de-w-0028",
+   "pos": "word",
+   "target": "neunzehn",
+   "en": [
+    "nineteen"
+   ]
+  },
+  {
+   "id": "de-w-0029",
+   "pos": "word",
+   "target": "zwanzig",
+   "en": [
+    "twenty"
+   ]
+  },
+  {
+   "id": "de-w-0030",
+   "pos": "word",
+   "target": "einundzwanzig",
+   "en": [
+    "twenty-one"
+   ],
+   "note": "Literally one and twenty."
+  },
+  {
+   "id": "de-w-0031",
+   "pos": "word",
+   "target": "dreißig",
+   "en": [
+    "thirty"
+   ],
+   "note": "Ends in -ßig, not -zig."
+  },
+  {
+   "id": "de-w-0032",
+   "pos": "word",
+   "target": "vierzig",
+   "en": [
+    "forty"
+   ]
+  },
+  {
+   "id": "de-w-0033",
+   "pos": "word",
+   "target": "fünfzig",
+   "en": [
+    "fifty"
+   ]
+  },
+  {
+   "id": "de-w-0034",
+   "pos": "word",
+   "target": "sechzig",
+   "en": [
+    "sixty"
+   ]
+  },
+  {
+   "id": "de-w-0035",
+   "pos": "word",
+   "target": "siebzig",
+   "en": [
+    "seventy"
+   ]
+  },
+  {
+   "id": "de-w-0036",
+   "pos": "word",
+   "target": "achtzig",
+   "en": [
+    "eighty"
+   ]
+  },
+  {
+   "id": "de-w-0037",
+   "pos": "word",
+   "target": "neunzig",
+   "en": [
+    "ninety"
+   ]
+  },
+  {
+   "id": "de-w-0038",
+   "pos": "word",
+   "target": "hundert",
+   "en": [
+    "one hundred",
+    "hundred"
+   ]
+  },
+  {
+   "id": "de-w-0039",
+   "pos": "word",
+   "target": "Montag",
+   "en": [
+    "Monday"
+   ]
+  },
+  {
+   "id": "de-w-0040",
+   "pos": "word",
+   "target": "Dienstag",
+   "en": [
+    "Tuesday"
+   ]
+  },
+  {
+   "id": "de-w-0041",
+   "pos": "word",
+   "target": "Mittwoch",
+   "en": [
+    "Wednesday"
+   ]
+  },
+  {
+   "id": "de-w-0042",
+   "pos": "word",
+   "target": "Donnerstag",
+   "en": [
+    "Thursday"
+   ]
+  },
+  {
+   "id": "de-w-0043",
+   "pos": "word",
+   "target": "Freitag",
+   "en": [
+    "Friday"
+   ]
+  },
+  {
+   "id": "de-w-0044",
+   "pos": "word",
+   "target": "Samstag",
+   "en": [
+    "Saturday"
+   ],
+   "note": "Some regions say Sonnabend."
+  },
+  {
+   "id": "de-w-0045",
+   "pos": "word",
+   "target": "Sonntag",
+   "en": [
+    "Sunday"
+   ]
+  },
+  {
+   "id": "de-w-0046",
+   "pos": "word",
+   "target": "heute",
+   "en": [
+    "today"
+   ]
+  },
+  {
+   "id": "de-w-0047",
+   "pos": "word",
+   "target": "morgen",
+   "en": [
+    "tomorrow"
+   ]
+  },
+  {
+   "id": "de-w-0048",
+   "pos": "word",
+   "target": "gestern",
+   "en": [
+    "yesterday"
+   ]
+  },
+  {
+   "id": "de-p-0019",
+   "pos": "phrase",
+   "target": "Wie spät ist es?",
+   "en": [
+    "What time is it?"
+   ]
+  },
+  {
+   "id": "de-p-0020",
+   "pos": "phrase",
+   "target": "Was kostet das?",
+   "en": [
+    "How much does that cost?"
+   ]
+  },
+  {
+   "id": "de-v-0004",
+   "pos": "verb",
+   "target": "kosten",
+   "en": [
+    "to cost"
+   ],
+   "present": [
+    "koste",
+    "kostest",
+    "kostet",
+    "kosten",
+    "kostet",
+    "kosten"
+   ],
+   "participle": "gekostet",
+   "aux": "haben",
+   "separable": false
+  }
+ ],
+ "sentences": [
+  {
+   "id": "de-s-0007",
+   "target": "Es ist drei Uhr.",
+   "en": [
+    "It is three o'clock."
+   ],
+   "uses": [
+    "de-v-0001",
+    "de-w-0012"
+   ],
+   "grammar": [
+    "de-g-verb-second"
+   ]
+  },
+  {
+   "id": "de-s-0008",
+   "target": "Heute ist Montag.",
+   "en": [
+    "Today is Monday."
+   ],
+   "uses": [
+    "de-w-0046",
+    "de-v-0001",
+    "de-w-0039"
+   ],
+   "grammar": [
+    "de-g-verb-second"
+   ]
+  },
+  {
+   "id": "de-s-0009",
+   "target": "Das kostet zehn Euro.",
+   "en": [
+    "That costs ten euros."
+   ],
+   "uses": [
+    "de-v-0004",
+    "de-w-0019"
+   ],
+   "grammar": [
+    "de-g-verb-second"
+   ]
+  },
+  {
+   "id": "de-s-0010",
+   "target": "Morgen komme ich.",
+   "en": [
+    "Tomorrow I am coming."
+   ],
+   "uses": [
+    "de-w-0047",
+    "de-v-0003"
+   ],
+   "grammar": [
+    "de-g-verb-second"
+   ]
+  },
+  {
+   "id": "de-s-0011",
+   "target": "Gestern war Sonntag.",
+   "en": [
+    "Yesterday was Sunday."
+   ],
+   "uses": [
+    "de-w-0048",
+    "de-w-0045"
+   ],
+   "grammar": [
+    "de-g-verb-second"
+   ],
+   "note": "war is the past of ist."
+  }
+ ]
+}

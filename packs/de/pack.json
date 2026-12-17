@@ -1,0 +1,51 @@
+{
+ "id": "de",
+ "name": "German",
+ "ttsLang": "de-DE",
+ "schemaVersion": 1,
+ "specialChars": [
+  "ä",
+  "ö",
+  "ü",
+  "ß",
+  "Ä",
+  "Ö",
+  "Ü"
+ ],
+ "charFallbacks": {
+  "ä": "ae",
+  "ö": "oe",
+  "ü": "ue",
+  "ß": "ss"
+ },
+ "genders": {
+  "m": {
+   "label": "masculine",
+   "article": "der",
+   "color": "blue"
+  },
+  "f": {
+   "label": "feminine",
+   "article": "die",
+   "color": "red"
+  },
+  "n": {
+   "label": "neuter",
+   "article": "das",
+   "color": "green"
+  }
+ },
+ "pronouns": [
+  "ich",
+  "du",
+  "er/sie/es",
+  "wir",
+  "ihr",
+  "sie/Sie"
+ ],
+ "units": [
+  "de-u01",
+  "de-u02",
+  "de-u03"
+ ]
+}
