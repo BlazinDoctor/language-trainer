@@ -616,5 +616,86 @@
  ],
  "culture": [
   "Dinner is often light and late, around 8 or 9 at night, or later on weekends."
+ ],
+ "stories": [
+  {
+   "title": "Carlos's day",
+   "lines": [
+    {
+     "target": "Carlos se levanta todos los días a las cinco.",
+     "en": "Carlos gets up at five every day."
+    },
+    {
+     "target": "Primero se baña, y después toma un café.",
+     "en": "First he takes a bath, and then he has a coffee."
+    },
+    {
+     "target": "A las seis empieza el trabajo.",
+     "en": "Work starts at six."
+    },
+    {
+     "target": "A mediodía llama a Lucía.",
+     "en": "At noon he calls Lucía."
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Hola, Lucía! ¿Vamos al cine esta noche?",
+     "en": "Hi, Lucía! Shall we go to the movies tonight?"
+    },
+    {
+     "who": "Lucía",
+     "target": "¿Esta noche? No, estoy muy cansada. Me quedo en casa.",
+     "en": "Tonight? No, I'm very tired. I'm staying home."
+    },
+    {
+     "ask": "When does Carlos get up?",
+     "options": [
+      {
+       "text": "At five",
+       "correct": true
+      },
+      {
+       "text": "At six",
+       "correct": false
+      },
+      {
+       "text": "At noon",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Y el sábado?",
+     "en": "And on Saturday?"
+    },
+    {
+     "who": "Lucía",
+     "target": "El sábado salgo con mi hermana. ¡Pero el domingo, sí!",
+     "en": "On Saturday I'm going out with my sister. But on Sunday, yes!"
+    },
+    {
+     "target": "En la noche, Carlos va a casa temprano. Lee un libro y se acuesta.",
+     "en": "At night, Carlos goes home early. He reads a book and goes to bed."
+    },
+    {
+     "ask": "When will Lucía go to the movies?",
+     "options": [
+      {
+       "text": "On Sunday",
+       "correct": true
+      },
+      {
+       "text": "Tonight",
+       "correct": false
+      },
+      {
+       "text": "On Saturday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

@@ -732,5 +732,93 @@
  "culture": [
   "Wait for the green light before crossing the street, even with no cars. Many Germans will remind you, especially if children are near.",
   "An Apotheke sells medicine. A Drogerie such as dm or Rossmann sells soap, shampoo and similar things, but not medicine like strong painkillers."
+ ],
+ "stories": [
+  {
+   "title": "Looking for the pharmacy",
+   "lines": [
+    {
+     "target": "Anna ist in der Stadt. Sie sucht eine Apotheke.",
+     "en": "Anna is in town. She is looking for a pharmacy."
+    },
+    {
+     "who": "Anna",
+     "target": "Entschuldigung, wo ist die Apotheke?",
+     "en": "Excuse me, where is the pharmacy?"
+    },
+    {
+     "who": "Man",
+     "target": "Die Apotheke? Gehen Sie hier geradeaus.",
+     "en": "The pharmacy? Go straight ahead here."
+    },
+    {
+     "who": "Man",
+     "target": "An der Ampel biegen Sie links ab.",
+     "en": "At the traffic light, turn left."
+    },
+    {
+     "who": "Man",
+     "target": "Die Apotheke ist neben der Bank, zwischen der Bank und dem Kino.",
+     "en": "The pharmacy is next to the bank, between the bank and the movie theater."
+    },
+    {
+     "ask": "Where is the pharmacy?",
+     "options": [
+      {
+       "text": "Next to the bank",
+       "correct": true
+      },
+      {
+       "text": "Behind the church",
+       "correct": false
+      },
+      {
+       "text": "At the train station",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Anna",
+     "target": "Ist das weit?",
+     "en": "Is it far?"
+    },
+    {
+     "who": "Man",
+     "target": "Nein, das ist nah. Fünf Minuten.",
+     "en": "No, it's close. Five minutes."
+    },
+    {
+     "target": "Anna geht geradeaus und biegt an der Ampel links ab.",
+     "en": "Anna goes straight ahead and turns left at the traffic light."
+    },
+    {
+     "target": "Aber da ist keine Apotheke. Da ist eine Bäckerei!",
+     "en": "But there's no pharmacy there. There's a bakery!"
+    },
+    {
+     "who": "Anna",
+     "target": "Na ja... Ich kaufe ein Brötchen.",
+     "en": "Oh well... I'll buy a roll."
+    },
+    {
+     "ask": "What does Anna find?",
+     "options": [
+      {
+       "text": "A bakery",
+       "correct": true
+      },
+      {
+       "text": "The pharmacy",
+       "correct": false
+      },
+      {
+       "text": "A movie theater",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

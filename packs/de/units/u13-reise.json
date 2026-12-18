@@ -782,5 +782,104 @@
   "Emergency numbers: 112 for an ambulance or fire, 110 for the police. Both are free from any phone.",
   "Hotels rarely have ice machines, and air conditioning is not a given. Ask before you book if it matters.",
   "Public toilets often cost 50 cents to a euro. Keep some coins on you."
+ ],
+ "stories": [
+  {
+   "title": "At the hotel",
+   "lines": [
+    {
+     "target": "Anna kommt im Hotel an.",
+     "en": "Anna arrives at the hotel."
+    },
+    {
+     "who": "Anna",
+     "target": "Guten Abend. Ich habe eine Reservierung. Mein Name ist Anna Weber.",
+     "en": "Good evening. I have a reservation. My name is Anna Weber."
+    },
+    {
+     "who": "Front desk",
+     "target": "Einen Moment, bitte. Ja, ein Einzelzimmer für zwei Nächte.",
+     "en": "One moment, please. Yes, a single room for two nights."
+    },
+    {
+     "who": "Anna",
+     "target": "Gibt es hier WLAN?",
+     "en": "Is there Wi-Fi here?"
+    },
+    {
+     "who": "Front desk",
+     "target": "Ja, das WLAN ist frei. Frühstück gibt es um sieben Uhr.",
+     "en": "Yes, the Wi-Fi is free. Breakfast is at seven."
+    },
+    {
+     "who": "Anna",
+     "target": "Und wo ist der Aufzug?",
+     "en": "And where is the elevator?"
+    },
+    {
+     "who": "Front desk",
+     "target": "Dort, neben dem Eingang. Das Zimmer ist im dritten Stock.",
+     "en": "Over there, next to the entrance. The room is on the third floor."
+    },
+    {
+     "ask": "What kind of room does Anna have?",
+     "options": [
+      {
+       "text": "A single room",
+       "correct": true
+      },
+      {
+       "text": "A double room",
+       "correct": false
+      },
+      {
+       "text": "There's no room for her",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "Im Zimmer ist alles sauber. Aber es gibt kein Handtuch.",
+     "en": "Everything in the room is clean. But there's no towel."
+    },
+    {
+     "who": "Anna",
+     "target": "Hallo? Entschuldigung, ich brauche ein Handtuch, bitte.",
+     "en": "Hello? Excuse me, I need a towel, please."
+    },
+    {
+     "who": "Front desk",
+     "target": "Kein Problem. Ich komme sofort.",
+     "en": "No problem. I'll come right away."
+    },
+    {
+     "who": "Anna",
+     "target": "Vielen Dank!",
+     "en": "Thank you very much!"
+    },
+    {
+     "who": "Front desk",
+     "target": "Keine Ursache. Gute Nacht!",
+     "en": "You're welcome. Good night!"
+    },
+    {
+     "ask": "What is missing in the room?",
+     "options": [
+      {
+       "text": "A towel",
+       "correct": true
+      },
+      {
+       "text": "The Wi-Fi",
+       "correct": false
+      },
+      {
+       "text": "The bed",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

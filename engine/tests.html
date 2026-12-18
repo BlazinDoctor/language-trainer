@@ -3,6 +3,9 @@
 <style>body{font:16px/1.5 system-ui;background:#121418;color:#e6e8eb;margin:2rem}.bad{color:#e98080}</style>
 <h1>Tests</h1><p id="total">Running…</p><ol id="out"></ol>
 <script>
+/*AUDIO-DECK*/
+</script>
+<script>
 /*CORE*/
 </script>
 <script>
@@ -210,6 +213,31 @@ const BROKEN = `A: orphan\nQ: no answer\nQ:\nA: empty question\nQ: two\nA: one\n
     const card = { ...L.newCard('n1:rec', days(5)), intervalDays: 10, reps: 3, last: days(-5) };
     same([L.grade(card, 'good', T0, steady), L.grade(card, 'easy', T0, steady), L.grade(card, 'again', T0, steady).lapses], [card, card, 1]);
   });
+  await test('a lucky guess starts over but is not held against you', () => {
+    const card = { ...L.newCard('n1:rec', days(5)), intervalDays: 10, reps: 3, last: days(-5) }, after = L.grade(card, 'guess', T0, steady);
+    same([after.intervalDays, after.due, after.ease, after.lapses], [0, T0, 2.5, 0]);
+  });
+  await test('new words are met three at a time and asked at least three times', () => {
+    const state = L.newState(), queue = L.learnQueue(mini, state, 5, T0, { listen: true }), words = [...new Set(queue.filter(q => q.type === 'intro').map(q => q.id))];
+    same(words.length, 5);
+    for (const id of words) {
+      const met = queue.findIndex(q => q.type === 'intro' && q.id === id), asked = queue.map((q, i) => [q, i]).filter(([q]) => q.type === 'card' && q.id.startsWith(`${id}:`));
+      ok(asked.length >= 3 && asked.every(([, i]) => i > met), `${id} asked ${asked.length} times`);
+    }
+    same(queue.slice(0, 5).map(q => q.type), ['grammar', 'intro', 'intro', 'intro', 'card']);
+    const asks = L.learnQueue(mini, state, 8, T0, {}).map(q => q.id);
+    ok(asks.includes('v1:conj') && asks.includes('n1:gender') && !asks.includes('n5:gender'), 'verb forms and articles are not practised');
+    const test = L.testQueue(mini, mini.units[0], { met: () => false }).map(q => q.as);
+    ok(!test.includes('form') && !test.includes('gender'), 'the unit test asked about forms that were never taught');
+  });
+  await test('a sentence is taught as soon as its words are known', () => {
+    const state = L.newState(); L.introduce(mini, state, 'v1', T0);
+    same([L.learnOrder(mini, state, mini.units[0])[0].id, L.sentenceQueue(mini, state, 5).length, L.sentenceQueue(mini, L.newState(), 5).length], ['s1', 1, 0]);
+  });
+  await test('typing only comes up when it is switched on', () => {
+    for (const kind of ['rec', 'prod', 'conj']) for (let i = 0; i < 60; i++) ok(!['type', 'blank'].includes(L.pickExercise(mini, { cardId: `v1:${kind}`, reps: 3 }, { random: () => i / 60 })), kind);
+    same([L.pickExercise(mini, { cardId: 'v1:prod', reps: 3 }, { typing: true }), L.pickExercise(mini, { cardId: 'v1:conj', reps: 3 }, { typing: true })], ['type', 'blank']);
+  });
   await test('days turn over at 3 a.m.', () => {
     same([L.dayKey(new Date(2026, 4, 5, 2, 59)), L.dayKey(new Date(2026, 4, 5, 3, 0))], ['2026-05-04', '2026-05-05']);
     const card = L.grade(L.newCard('a:rec', 0), 'good', new Date(2026, 4, 5, 1).getTime(), steady);
@@ -232,14 +260,15 @@ const BROKEN = `A: orphan\nQ: no answer\nQ:\nA: empty question\nQ: two\nA: one\n
     ok(!/(.)\1\1\1/.test(kinds), kinds); same(L.spread([...'aaaaa'], x => x).length, 5);
   });
   await test('checking: right, punctuation and capitals', () => {
-    same([verdict('n1', 'der Tisch'), verdict('n1', '  Der  Tisch. '), verdict('n1', 'der tisch'), verdict('w1', 'Hallo!'), verdict('n1', '')], [['good', null], ['good', null], ['hard', 'case'], ['good', null], ['again', 'unknown']]);
+    same([verdict('n1', 'der Tisch'), verdict('n1', '  Der  Tisch. '), verdict('n1', 'der tisch'), verdict('w1', 'Hallo!'), verdict('n1', '')], [['good', null], ['good', null], ['good', 'case'], ['good', null], ['again', 'unknown']]);
   });
   await test('checking: a wrong article is a near miss and flags the gender', () => {
     same([verdict('n1', 'die Tisch'), verdict('n1', 'Tisch'), verdict('n2', 'der Tuer')], [['hard', 'gender'], ['hard', 'gender'], ['hard', 'gender']]);
     same([L.checkAnswer(mini, it('n1'), 'die Tisch').genderMiss, !!L.checkAnswer(mini, it('n1'), 'Tisch').genderMiss, !!L.checkAnswer(mini, it('n5'), 'der Leute').genderMiss], [true, false, false]);
   });
   await test('checking: special letters, typos and other words', () => {
-    same([verdict('n4', 'die Strasse'), verdict('n2', 'die Tuer'), verdict('n3', 'das Fenstr'), verdict('n3', 'das Wort1'), verdict('w1', 'servus')], [['hard', 'umlaut'], ['hard', 'umlaut'], ['hard', 'typo'], ['again', 'unknown'], ['good', null]]);
+    same([verdict('n4', 'die Strasse'), verdict('n2', 'die Tuer'), verdict('n3', 'das Fenstr'), verdict('n3', 'das Wort1'), verdict('w1', 'servus')], [['good', 'umlaut'], ['good', 'umlaut'], ['good', 'typo'], ['again', 'unknown'], ['good', null]]);
+    same([verdict('n4', 'die Strase'), verdict('n1', 'die Tich'), verdict('s1', 'Ich gehe heutte nach Hausse'), verdict('v1', 'gehn'), verdict('v1', 'geht')], [['good', 'typo'], ['hard', 'gender'], ['good', 'typo'], ['good', 'typo'], ['again', 'verb-form']]);
   });
   await test('checking: sentences, word order and verb forms', () => {
     same([verdict('s1', 'ich gehe heute nach hause'), verdict('s1', 'Heute gehe ich nach Hause'), verdict('s1', 'Ich heute gehe nach Hause'), verdict('s1', 'Ich geht heute nach Hause')], [['good', null], ['good', null], ['again', 'word-order'], ['again', 'verb-form']]);
@@ -266,7 +295,8 @@ const BROKEN = `A: orphan\nQ: no answer\nQ:\nA: empty question\nQ: two\nA: one\n
   await test('placement moves items forward and never back', () => {
     const state = L.newState(); L.introduce(mini, state, 'n1', T0); Object.assign(state.cards['n1:rec'], { intervalDays: 60, reps: 4, due: days(60) });
     L.applyPlacement(mini, state, [{ unit: 'u1', result: 'pass', right: ['n2'] }, { unit: 'u2', result: 'partial', right: ['m1'] }], T0);
-    same(['n1', 'n2', 'n3', 'm1'].map(i => state.cards[`${i}:rec`].intervalDays), [60, 14, 7, 7]);
+    same(['n1', 'n2', 'n3'].map(i => state.cards[`${i}:rec`].intervalDays), [60, 14, 7]);
+    ok(!state.introduced.m1, 'a right answer in a unit you only partly know skipped the teaching');
     same([state.start, !!state.introduced.m2, !!state.seen.g1, [7, 6, 5, 4, 3].map(L.placementResult)], ['u2', false, true, ['pass', 'pass', 'partial', 'partial', 'fail']]);
   });
   await test('saved progress survives a round trip, and junk is dropped', () => {
@@ -276,17 +306,29 @@ const BROKEN = `A: orphan\nQ: no answer\nQ:\nA: empty question\nQ: two\nA: one\n
     same([odd.cards['a:rec'].ease, odd.cards['a:rec'].intervalDays, Object.keys(odd.cards).length, odd.set, odd.trip], [2.5, 180, 1, null, null]);
   });
 
+  await test('close wrong answers look like the right one', () => {
+    const word = target => ({ ...noun(target, target, 'n', `the ${target}`) }), near = L.readPack({ ...mini, units: [{ ...mini.units[0], sentences: [], items: ['Brot', 'Boot', 'Brötchen', 'Bett', 'Brief', 'Speisekarte', 'Milch', 'Fenster', 'Kino', 'Auge'].map(word) }] });
+    const got = L.distractors(near, L.newState(), near.itemMap.get('Brot'), 3, steady, true).map(i => i.id);
+    ok(got.every(id => !['Speisekarte', 'Milch', 'Fenster'].includes(id)) && got.includes('Boot'), got.join());
+  });
+
   // The packs in the app right now, every item.
   const page = await (await fetch('/')).text(), from = page.indexOf('window.LT_DATA = ') + 17;
   const data = JSON.parse(page.slice(from, page.indexOf('; window.LT_STUDIO', from)));
   for (const raw of data.packs) {
-    const pack = L.readPack(raw), all = [...pack.itemMap.values()], empty = L.newState();
+    const pack = L.readPack(raw), all = [...pack.itemMap.values()], empty = L.newState(); let gaps = 0;
     await test(`${raw.name}: every item makes a working question, and its own answer is right`, () => {
       for (const item of all) {
-        const kinds = item.pos === 'sentence' ? ['choice', 'build'] : ['choice', 'listen', 'type', ...(item.pos === 'noun' ? ['gender'] : []), ...(item.pos === 'verb' ? ['blank'] : [])];
+        const kinds = item.pos === 'sentence' ? ['choice', 'build', 'gap'] : ['choice', 'listen', 'pick', 'gap', 'type', ...(item.pos === 'noun' ? ['gender'] : []), ...(item.pos === 'verb' ? ['blank', 'form'] : [])];
         for (const as of kinds) {
-          const x = L.makeExercise(pack, empty, { id: `${item.id}:${{ type: 'prod', build: 'prod', gender: 'gender', blank: 'conj' }[as] || 'rec'}`, as });
+          const x = L.makeExercise(pack, empty, { id: `${item.id}:${{ type: 'prod', build: 'prod', gender: 'gender', blank: 'conj', form: 'conj' }[as] || 'rec'}`, as });
           if (as === 'choice' || as === 'listen') ok(x.options.length === 4 && x.options.filter(o => o.right).length === 1 && new Set(x.options.map(o => o.text)).size === 4, `${item.id} choices`);
+          if (['pick', 'gap', 'form'].includes(as) && x.type !== 'build') {
+            const right = x.options.filter(o => o.right), texts = x.options.map(o => o.text.toLowerCase());
+            ok(right.length === 1 && x.options.length >= 3 && new Set(texts).size === texts.length, `${item.id} ${as}: ${texts}`);
+            if (x.type === 'gap') { const s = all.find(i => i.target.normalize('NFC') === x.before + x.answer + x.after); ok(s && right[0].text === x.answer, `${item.id} gap does not rebuild its sentence`); if (item.pos === 'sentence') gaps++; }
+          }
+          if (item.pos === 'verb') for (const f of L.formsOf(pack, item)) ok(raw.sounds[f.say], `no voice for "${f.say}"`);
           if (as === 'type') same(L.checkAnswer(pack, item, item.full).result, 'good', item.id);
           if (as === 'blank') { same(L.checkAnswer(pack, item, x.answer, { accepted: [x.answer] }).result, 'good', item.id); ok(x.answer, item.id); }
           if (as === 'build') {
@@ -296,6 +338,30 @@ const BROKEN = `A: orphan\nQ: no answer\nQ:\nA: empty question\nQ: two\nA: one\n
           }
         }
       }
+      const total = all.filter(i => i.pos === 'sentence').length;
+      ok(gaps >= total * 0.9, `only ${gaps} of ${total} sentences can be a fill in the blank`);
+    });
+    await test(`${raw.name}: every story word can be tapped for a meaning, and every line has a voice`, () => {
+      const stories = pack.units.flatMap(u => (u.stories || []).map(s => ({ ...s, unit: u.id })));
+      ok(stories.length >= 13, `only ${stories.length} stories`);
+      const missing = new Set(), silent = [];
+      for (const s of stories) for (const line of s.lines) {
+        if (line.ask) { ok(line.options.filter(o => o.correct).length === 1 && line.options.length >= 3, `${s.title}: ${line.ask}`); continue; }
+        L.unexplained(pack, line.target).forEach(w => missing.add(w));
+        if (!raw.sounds[line.target]) silent.push(line.target);
+      }
+      ok(!missing.size, `no meaning for: ${[...missing].join(', ')}`);
+      ok(!silent.length, `${silent.length} lines with no voice, like "${silent[0]}"`);
+    });
+    await test(`${raw.name}: practicing mistakes asks what you missed, and speaking asks what you know`, () => {
+      const state = L.newState(), now = T0, items = all.filter(i => i.pos !== 'sentence').slice(0, 12);
+      ok(!L.mistakesWaiting(pack, state, now), 'mistakes with no answers');
+      for (const i of items) L.introduce(pack, state, i.id, now);
+      L.record(pack, state, { cardId: `${items[0].id}:rec`, item: items[0] }, { result: 'again', tag: 'unknown' }, now, steady);
+      L.record(pack, state, { cardId: `${items[1].id}:rec`, item: items[1] }, { result: 'again', tag: 'unknown' }, now - 20 * L.DAY, steady);
+      same(L.mistakeQueue(pack, state, 10, now).map(q => q.id.split(':')[0]), [items[0].id]);
+      const speak = L.speakQueue(pack, state, 10);
+      ok(speak.length === 10 && speak.every(q => q.as === 'say' && state.introduced[q.id.split(':')[0]]), JSON.stringify(speak.slice(0, 2)));
     });
     await test(`${raw.name}: learning a unit, the unit test and the placement test all work`, () => {
       const state = L.newState(); let now = T0, rounds = 0;

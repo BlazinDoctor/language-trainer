@@ -834,5 +834,98 @@
  "culture": [
   "Small talk often includes \"Was machst du beruflich?\", what do you do for work.",
   "Feierabend is the moment work ends for the day. People wish each other \"Schönen Feierabend!\""
+ ],
+ "stories": [
+  {
+   "title": "The slow truck",
+   "lines": [
+    {
+     "target": "Tom ist Fahrer. Er fährt einen Lastwagen.",
+     "en": "Tom is a driver. He drives a truck."
+    },
+    {
+     "target": "Heute arbeitet er viel.",
+     "en": "Today he is working a lot."
+    },
+    {
+     "who": "Boss",
+     "target": "Tom, der Kunde wartet!",
+     "en": "Tom, the customer is waiting!"
+    },
+    {
+     "who": "Tom",
+     "target": "Ich fahre jetzt, Chef.",
+     "en": "I'm driving now, boss."
+    },
+    {
+     "who": "Boss",
+     "target": "Schnell, bitte!",
+     "en": "Quickly, please!"
+    },
+    {
+     "who": "Tom",
+     "target": "Der Lastwagen ist alt. Er fährt langsam.",
+     "en": "The truck is old. It goes slowly."
+    },
+    {
+     "ask": "What is Tom's job?",
+     "options": [
+      {
+       "text": "He drives a truck",
+       "correct": true
+      },
+      {
+       "text": "He's a teacher",
+       "correct": false
+      },
+      {
+       "text": "He's a doctor",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "Der Kunde wartet und wartet.",
+     "en": "The customer waits and waits."
+    },
+    {
+     "who": "Customer",
+     "target": "Hallo! Sind Sie der Fahrer?",
+     "en": "Hello! Are you the driver?"
+    },
+    {
+     "who": "Tom",
+     "target": "Ja. Entschuldigung, der Lastwagen ist sehr langsam.",
+     "en": "Yes. Sorry, the truck is very slow."
+    },
+    {
+     "who": "Customer",
+     "target": "Kein Problem. Brauchen Sie eine Pause?",
+     "en": "No problem. Do you need a break?"
+    },
+    {
+     "who": "Tom",
+     "target": "Ja! Ich brauche immer eine Pause und einen Kaffee.",
+     "en": "Yes! I always need a break and a coffee."
+    },
+    {
+     "ask": "Why is Tom late?",
+     "options": [
+      {
+       "text": "The truck is slow",
+       "correct": true
+      },
+      {
+       "text": "He was asleep",
+       "correct": false
+      },
+      {
+       "text": "The customer wasn't there",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

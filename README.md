@@ -7,7 +7,7 @@ It also plays hands-free audio lessons, for the languages and for any topic you 
 
 Double-click **Start Language Trainer.cmd**. The app opens in your browser; keep the small black window open while you use it.
 
-- **Learn**: review what's due or learn new words. Role-play, number practice, worksheets and a prompt for talking with Claude are here too.
+- **Learn**: review what's due or learn new words. Words are taught three at a time, with a picture, a sentence and every verb form, then asked several ways in the same set. Also here: a story for each unit (tap any word for its meaning), speaking practice that records you next to the voice, practice for your recent mistakes, sentences, role-play, numbers, worksheets and a prompt for talking with Claude.
 - **Browse**: every unit, word, sentence and grammar note, with search.
 - **Listen**: hands-free lessons. **Add a deck** writes your own, or copies a prompt that has Claude write one from your notes.
 - **Stats**: answers per day, what trips you up, and words that keep slipping.
@@ -21,12 +21,18 @@ Double-click **Start Language Trainer.cmd**. The app opens in your browser; keep
 | Folder | What's in it |
 | --- | --- |
 | `decks/` | One folder per deck, with its `deck.txt`. `ids.json` links cards to their history, so leave it alone. |
-| `packs/` | The languages. `pack.json` has the settings, `units/` has one file per unit. Item IDs link to saved progress, so never change or reuse one. |
+| `packs/` | The languages. `pack.json` has the settings, `units/` has one file per unit, and `pictures.json` the picture for each meaning. Item IDs link to saved progress, so never change or reuse one. |
 | `dist/` | The finished app. Generated, so don't edit it. |
 | `engine/` | The code |
 
-In `engine/`: `deckfiles.py` reads decks and packs, `build.py` makes the voices and the app, `server.py` runs it on the PC.
-In `engine/src/`: `learn.js` has the rules for languages (when a card comes back, whether an answer is right) and `core.js` the rules for audio decks and saving. `player.js` is the sound. The screens are in `course.js` (Learn, Browse, Stats), `practice.js` (everything you answer) and `screens.js` (the rest). `app.js` starts it all.
+The audio player is its own tool, the Audio Deck Engine. Its master copy is in `AutoHotkey/Tools/Audio Deck Engine`; each build refreshes the copy in `engine/audio-deck/`, which keeps this folder working by itself. Edit the master, not the copy.
+
+In `engine/`: `deckfiles.py` reads language packs, `build.py` makes the voices and the app, `server.py` runs it on the PC.
+In `engine/src/`: `learn.js` has the rules for languages (when a card comes back, whether an answer is right) and `core.js` does the saving. `player.js` connects the audio engine. The screens are in `course.js` (Learn, Browse, Stats), `practice.js` (everything you answer) and `screens.js` (the rest). `app.js` starts it all.
+
+## Stories
+
+Each unit file can have `stories`: a title and lines. A line is `{"who": "Tom", "target": "...", "en": "..."}` (leave out `who` for the narrator), or a question: `{"ask": "...", "options": [{"text": "...", "correct": true}, ...]}`. Every word you can tap needs a meaning: words the pack teaches have one already, and the rest go in `words` in `pack.json` (or in the story). The tests list any word that has none, and any line without a voice. Run `py engine/build.py audio` to record new lines.
 
 ## Writing a deck
 
@@ -57,4 +63,5 @@ With the app running, open http://localhost:8777/tests. Without the app: `py eng
 
 - Making voices uses `edge-tts`, which sends the deck text to Microsoft's speech service. Nothing is sent while you listen.
 - Hands-free language lessons play the cards that are due for review first. Listening doesn't change when they come back; only answering does.
+- Speaking practice records you only on the device. **Check what I said** uses the browser's own speech service, which may send the sound online; it only suggests, and you decide.
 - The German and Spanish were written by Claude and not checked by a native speaker. If something looks wrong, use Report next to the word.

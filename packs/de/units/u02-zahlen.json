@@ -551,5 +551,96 @@
  "culture": [
   "Prices use a comma, so 3,50 € is three euros fifty. Big numbers use a dot: 1.000 is one thousand.",
   "Timetables use the 24-hour clock. 14:30 is said \"vierzehn Uhr dreißig\"."
+ ],
+ "stories": [
+  {
+   "title": "How much is that?",
+   "lines": [
+    {
+     "who": "Tom",
+     "target": "Guten Morgen! Was kostet das?",
+     "en": "Good morning! How much is that?"
+    },
+    {
+     "who": "Seller",
+     "target": "Das kostet drei Euro.",
+     "en": "That costs three euros."
+    },
+    {
+     "who": "Tom",
+     "target": "Drei Euro? Und das?",
+     "en": "Three euros? And that?"
+    },
+    {
+     "who": "Seller",
+     "target": "Das kostet zwölf Euro.",
+     "en": "That costs twelve euros."
+    },
+    {
+     "who": "Tom",
+     "target": "Zwölf Euro? Nein, danke!",
+     "en": "Twelve euros? No, thanks!"
+    },
+    {
+     "ask": "How much is the second thing?",
+     "options": [
+      {
+       "text": "12 euros",
+       "correct": true
+      },
+      {
+       "text": "3 euros",
+       "correct": false
+      },
+      {
+       "text": "20 euros",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Tom",
+     "target": "Wie spät ist es, bitte?",
+     "en": "What time is it, please?"
+    },
+    {
+     "who": "Seller",
+     "target": "Es ist zehn Uhr.",
+     "en": "It's ten o'clock."
+    },
+    {
+     "who": "Tom",
+     "target": "Zehn Uhr! Danke. Auf Wiedersehen!",
+     "en": "Ten o'clock! Thanks. Goodbye!"
+    },
+    {
+     "who": "Seller",
+     "target": "Auf Wiedersehen! Bis morgen?",
+     "en": "Goodbye! See you tomorrow?"
+    },
+    {
+     "who": "Tom",
+     "target": "Nein, morgen ist Samstag. Bis Montag!",
+     "en": "No, tomorrow is Saturday. See you Monday!"
+    },
+    {
+     "ask": "What day is it today?",
+     "options": [
+      {
+       "text": "Friday",
+       "correct": true
+      },
+      {
+       "text": "Saturday",
+       "correct": false
+      },
+      {
+       "text": "Monday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

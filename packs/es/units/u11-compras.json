@@ -616,5 +616,100 @@
  "culture": [
   "Friendly bargaining is fine at street and craft markets, but not in regular stores.",
   "Carry small bills and coins. Small shops often can't change a large bill."
+ ],
+ "stories": [
+  {
+   "title": "A present for Carlos",
+   "lines": [
+    {
+     "target": "Ana busca un regalo para Carlos. Pronto es su cumpleaños.",
+     "en": "Ana is looking for a present for Carlos. His birthday is soon."
+    },
+    {
+     "who": "Salesperson",
+     "target": "Buenas tardes. ¿Qué busca?",
+     "en": "Good afternoon. What are you looking for?"
+    },
+    {
+     "who": "Ana",
+     "target": "Busco un suéter para mi hermano.",
+     "en": "I'm looking for a sweater for my brother."
+    },
+    {
+     "who": "Salesperson",
+     "target": "¿De qué color? Hay azul, verde y negro.",
+     "en": "What color? There's blue, green and black."
+    },
+    {
+     "who": "Ana",
+     "target": "Azul, por favor. Talla grande.",
+     "en": "Blue, please. Size large."
+    },
+    {
+     "who": "Salesperson",
+     "target": "Este suéter cuesta novecientos pesos.",
+     "en": "This sweater costs nine hundred pesos."
+    },
+    {
+     "who": "Ana",
+     "target": "¿Novecientos pesos? ¡Es demasiado caro!",
+     "en": "Nine hundred pesos? That's too expensive!"
+    },
+    {
+     "ask": "What does Ana want to buy?",
+     "options": [
+      {
+       "text": "A sweater for her brother",
+       "correct": true
+      },
+      {
+       "text": "A dress for herself",
+       "correct": false
+      },
+      {
+       "text": "Shoes for Carlos",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Salesperson",
+     "target": "Hay una oferta: un suéter gris por doscientos pesos.",
+     "en": "There's a deal: a gray sweater for two hundred pesos."
+    },
+    {
+     "who": "Ana",
+     "target": "Gris... Carlos siempre lleva gris. ¡Perfecto!",
+     "en": "Gray... Carlos always wears gray. Perfect!"
+    },
+    {
+     "who": "Ana",
+     "target": "¿Puedo pagar con tarjeta?",
+     "en": "Can I pay by card?"
+    },
+    {
+     "who": "Salesperson",
+     "target": "Claro que sí.",
+     "en": "Of course."
+    },
+    {
+     "ask": "How much is the gray sweater?",
+     "options": [
+      {
+       "text": "200 pesos",
+       "correct": true
+      },
+      {
+       "text": "900 pesos",
+       "correct": false
+      },
+      {
+       "text": "500 pesos",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

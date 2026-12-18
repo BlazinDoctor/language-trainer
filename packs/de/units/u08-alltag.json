@@ -763,5 +763,86 @@
  "culture": [
   "Stores are closed on Sundays, except some at train stations and gas stations. Do the shopping on Saturday.",
   "Being on time matters. For an appointment, five minutes early is better than one minute late."
+ ],
+ "stories": [
+  {
+   "title": "Tom's day",
+   "lines": [
+    {
+     "target": "Tom steht jeden Tag um fünf Uhr auf.",
+     "en": "Tom gets up at five every day."
+    },
+    {
+     "target": "Zuerst duscht er, dann trinkt er einen Kaffee.",
+     "en": "First he showers, then he drinks a coffee."
+    },
+    {
+     "target": "Um sechs fängt die Arbeit an.",
+     "en": "Work starts at six."
+    },
+    {
+     "target": "Am Mittag ruft er Lena an.",
+     "en": "At noon he calls Lena."
+    },
+    {
+     "who": "Tom",
+     "target": "Hallo, Lena! Kommst du heute Abend mit? Ein Film im Kino!",
+     "en": "Hi, Lena! Are you coming along tonight? A movie at the theater!"
+    },
+    {
+     "who": "Lena",
+     "target": "Heute Abend? Nein, ich bleibe zu Hause. Ich bin so müde.",
+     "en": "Tonight? No, I'm staying home. I'm so tired."
+    },
+    {
+     "ask": "When does Tom get up?",
+     "options": [
+      {
+       "text": "At five",
+       "correct": true
+      },
+      {
+       "text": "At six",
+       "correct": false
+      },
+      {
+       "text": "At noon",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Tom",
+     "target": "Und am Samstag?",
+     "en": "And on Saturday?"
+    },
+    {
+     "who": "Lena",
+     "target": "Am Samstag kaufe ich ein. Aber am Sonntag komme ich mit!",
+     "en": "On Saturday I go shopping. But on Sunday I'll come along!"
+    },
+    {
+     "target": "Am Abend geht Tom früh nach Hause. Er liest ein Buch und schläft bald.",
+     "en": "In the evening Tom goes home early. He reads a book and is soon asleep."
+    },
+    {
+     "ask": "When will Lena go to the movies?",
+     "options": [
+      {
+       "text": "On Sunday",
+       "correct": true
+      },
+      {
+       "text": "Tonight",
+       "correct": false
+      },
+      {
+       "text": "On Saturday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

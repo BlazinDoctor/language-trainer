@@ -594,5 +594,95 @@
  ],
  "culture": [
   "In some places toilet paper goes in a small bin, not the toilet. Look for a sign or a bin with a lid."
+ ],
+ "stories": [
+  {
+   "title": "Lucía's new apartment",
+   "lines": [
+    {
+     "target": "Lucía tiene un apartamento nuevo.",
+     "en": "Lucía has a new apartment."
+    },
+    {
+     "who": "Lucía",
+     "target": "¡Ven, Carlos! Esta es la cocina.",
+     "en": "Come on, Carlos! This is the kitchen."
+    },
+    {
+     "who": "Carlos",
+     "target": "La cocina es pequeña, pero está muy limpia.",
+     "en": "The kitchen is small, but it's very clean."
+    },
+    {
+     "who": "Lucía",
+     "target": "Y aquí está la sala, con el sofá y la televisión.",
+     "en": "And here's the living room, with the sofa and the TV."
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Qué bonito! ¿Tienes jardín?",
+     "en": "How pretty! Do you have a garden?"
+    },
+    {
+     "who": "Lucía",
+     "target": "No, no tengo jardín.",
+     "en": "No, I don't have a garden."
+    },
+    {
+     "ask": "What doesn't Lucía have?",
+     "options": [
+      {
+       "text": "A garden",
+       "correct": true
+      },
+      {
+       "text": "A kitchen",
+       "correct": false
+      },
+      {
+       "text": "A sofa",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Y el baño?",
+     "en": "And the bathroom?"
+    },
+    {
+     "who": "Lucía",
+     "target": "El baño está arriba. Pero la ducha está rota.",
+     "en": "The bathroom is upstairs. But the shower is broken."
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Rota? No hay problema. Tengo tiempo.",
+     "en": "Broken? No problem. I have time."
+    },
+    {
+     "who": "Lucía",
+     "target": "¡Eres el mejor, Carlos!",
+     "en": "You're the best, Carlos!"
+    },
+    {
+     "ask": "What is broken?",
+     "options": [
+      {
+       "text": "The shower",
+       "correct": true
+      },
+      {
+       "text": "The fridge",
+       "correct": false
+      },
+      {
+       "text": "The TV",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

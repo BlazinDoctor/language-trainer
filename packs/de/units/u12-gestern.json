@@ -810,5 +810,96 @@
  "culture": [
   "Full-time workers get at least 20 paid vacation days a year by law, and around 30 is common. Asking about someone's last Urlaub is easy small talk.",
   "In the south of Germany, Austria and Switzerland you will hear the past with haben and sein almost all the time. In the north, the short past is used a little more."
+ ],
+ "stories": [
+  {
+   "title": "What happened?",
+   "lines": [
+    {
+     "who": "Lena",
+     "target": "Tom, was hast du am Wochenende gemacht?",
+     "en": "Tom, what did you do on the weekend?"
+    },
+    {
+     "who": "Tom",
+     "target": "Ich bin mit Anna nach Hamburg gefahren.",
+     "en": "I went to Hamburg with Anna."
+    },
+    {
+     "who": "Tom",
+     "target": "Es hat geschneit! Im Frühling!",
+     "en": "It snowed! In spring!"
+    },
+    {
+     "who": "Lena",
+     "target": "Und was habt ihr gemacht?",
+     "en": "And what did you do?"
+    },
+    {
+     "who": "Tom",
+     "target": "Wir haben ein Konzert besucht. Das Konzert war toll.",
+     "en": "We went to a concert. The concert was great."
+    },
+    {
+     "who": "Tom",
+     "target": "Aber dann habe ich meinen Schlüssel verloren.",
+     "en": "But then I lost my key."
+    },
+    {
+     "ask": "What did Tom and Anna do in Hamburg?",
+     "options": [
+      {
+       "text": "They went to a concert",
+       "correct": true
+      },
+      {
+       "text": "They swam in a lake",
+       "correct": false
+      },
+      {
+       "text": "They visited a museum",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Lena",
+     "target": "Oh nein! Hast du ihn gefunden?",
+     "en": "Oh no! Did you find it?"
+    },
+    {
+     "who": "Tom",
+     "target": "Ja, nach zwei Stunden. Er war in meiner Jacke!",
+     "en": "Yes, after two hours. It was in my jacket!"
+    },
+    {
+     "who": "Lena",
+     "target": "In der Jacke? Schon wieder?",
+     "en": "In the jacket? Again?"
+    },
+    {
+     "who": "Tom",
+     "target": "Ja... Ich vergesse das immer.",
+     "en": "Yes... I always forget."
+    },
+    {
+     "ask": "Where was the key?",
+     "options": [
+      {
+       "text": "In his jacket, again",
+       "correct": true
+      },
+      {
+       "text": "On the train",
+       "correct": false
+      },
+      {
+       "text": "At the concert",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

@@ -2,7 +2,7 @@
 // number drills. The rules for what is right and what comes next are in learn.js.
 (() => {
   const { store, player, learn: L, h, icon, toast, course } = LT;
-  const { choices, plural, backLink, hear, tint, grammarNote, reportButton, bar } = LT.ui;
+  const { choices, plural, backLink, hear, tint, picture, formsTable, grammarNote, reportButton, bar, glossed } = LT.ui;
 
   const MOST = 60000;                         // longest time one question can add to your minutes
   let result = null;                          // the set that just finished
@@ -31,10 +31,13 @@
       if (mode === 'placement') { test = { at: 0, results: [], started: false }; LT.go('#/practice'); return; }
       if (mode === 'review' && settings.layout === 'worksheet') { LT.go('#/worksheet/review'); return; }
       const queue = mode === 'review' ? L.reviewQueue(pack, state, settings.setSize, now, course.options())
-        : mode === 'test' ? L.testQueue(pack, unit)
+        : mode === 'test' ? L.testQueue(pack, unit, { ...course.options(), met: id => !!state.introduced[id] })
+          : mode === 'sentences' ? L.sentenceQueue(pack, state, 10)
+          : mode === 'mistakes' ? L.mistakeQueue(pack, state, settings.setSize, now, course.options())
+          : mode === 'speak' ? L.speakQueue(pack, state, 10)
           : mode === 'sounds' ? unit.grammar.map(g => ({ type: 'grammar', id: g.id }))
             : L.learnQueue(pack, state, settings.newPerSet, now, { ...course.options(), unit });
-      if (!queue.length) return toast(mode === 'review' ? 'Nothing to review right now.' : 'No new words here.');
+      if (!queue.length) return toast({ review: 'Nothing to review right now.', sentences: 'Learn a few words first. Sentences use the words you know.', speak: 'Learn a few words first.', mistakes: 'No mistakes in the last two weeks.' }[mode] || 'No new words here.');
       state.started = state.started || now;
       state.set = { mode, unit: unit ? unit.id : null, queue, at: 0, asked: 0, right: 0, fresh: 0, missed: [] };
       course.save();
@@ -110,12 +113,19 @@
       const item = pack.itemMap.get(entry.id);
       if (!item) return advance();
       const example = item.pos !== 'sentence' && L.exampleFor(pack, item), gender = L.genderOf(pack, item);
-      const facts = [gender && gender.label, item.plural && `plural: ${item.plural}`, item.participle && `past form: ${item.participle}`].filter(Boolean).join(', ');
-      body.replaceChildren(h('p', { class: 'quiet small' }, item.pos === 'sentence' ? 'New sentence' : 'New word'), word(item), h('p', { class: 'meaning' }, item.en.join(', ')),
-        ...[facts && h('p', { class: 'quiet small' }, facts), item.note && h('p', { class: 'quiet' }, item.note),
-          item.present && h('details', { class: 'list' }, h('summary', {}, 'All forms'), h('div', { class: 'inside' }, pack.pronouns.map((p, i) => h('p', { lang: pack.id }, `${p} ${item.present[i]}`)))),
-          example && h('div', { class: 'note' }, h('p', {}, h('b', { lang: pack.id }, example.target)), h('p', { class: 'quiet small' }, [].concat(example.en)[0]), hear(example.target))].filter(Boolean));
-      foot.replaceChildren(nextButton('Next', () => { if (L.introduce(pack, state, item.id, Date.now())) state.set.fresh++; advance(); }));
+      const parts = item.pos === 'sentence' ? (item.uses || []).map(id => pack.itemMap.get(id)).filter(Boolean) : [];
+      const facts = [item.plural && `plural: ${item.plural}`, item.participle && `past form: ${item.participle}`].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase());
+      body.replaceChildren(h('p', { class: 'quiet small' }, item.pos === 'sentence' ? 'New sentence, made of words you know' : 'New word. Listen, then say it out loud.'), item.pic ? h('div', { class: 'big-pic', 'aria-hidden': 'true' }, item.pic) : '', word(item), h('p', { class: 'meaning' }, item.en.join(', ')),
+        ...[gender && !gender.fixed && h('p', {}, h('b', { class: tint(item), lang: pack.id }, gender.article), ` is the word for "the" here, because this is a ${gender.label} word. Learn the two together.`), facts && h('p', { class: 'quiet small' }, facts), item.note && h('p', { class: 'quiet' }, item.note),
+          item.present && formsTable(item),
+          parts.length > 0 && h('div', { class: 'list' }, parts.map(p => h('div', { class: 'item' }, picture(p), h('span', { class: 'grow' }, h('b', { class: tint(p), lang: pack.id }, p.full), h('span', { class: 'small quiet' }, p.en.join(', '))), hear(p.full)))),
+          example && h('div', { class: 'note' }, h('p', { class: 'quiet small' }, 'In a sentence'), h('p', {}, h('b', { lang: pack.id }, example.target)), h('p', { class: 'quiet small' }, [].concat(example.en)[0]), hear(example.target))].filter(Boolean));
+      foot.replaceChildren(nextButton('Next', () => { if (L.introduce(pack, state, item.id, Date.now())) state.set.fresh++; advance(); }),
+        h('button', { class: 'wide', onclick: () => {
+          L.alreadyKnown(pack, state, item.id, Date.now());
+          state.set.queue = state.set.queue.filter((q, i) => i <= state.set.at || q.id.split(':')[0] !== item.id);
+          advance();
+        } }, 'I already know this'));
       if (store.data.settings.autoplay && course.canHear()) course.say(item.full);
     }
 
@@ -124,29 +134,48 @@
       onKey = () => {};
       const settle = result => {
         const final = { ...verdict, result };
-        if (result !== verdict.result && result !== 'again' && result !== 'hard') { final.tag = null; final.genderMiss = false; }
+        if (result !== verdict.result && !L.missed(result) && result !== 'hard') { final.tag = null; final.genderMiss = false; }
         // A test only moves cards you have already started.
         if (!isTest || state.cards[entry.id]) L.record(pack, state, exercise, final, Date.now());
-        if (!entry.again) { set.asked++; if (result !== 'again') set.right++; }
-        if (result === 'again') {
+        if (!entry.again) { set.asked++; if (!L.missed(result)) set.right++; }
+        if (L.missed(result)) {
           if (!set.missed.includes(item.id)) set.missed.push(item.id);
           if (!isTest) set.queue.splice(Math.min(set.queue.length, set.at + 5), 0, { ...entry, again: true });
         }
         advance();
       };
+      // Says when this one is due again, so a right answer never looks like the last of it.
+      const comesBack = result => {
+        if (isTest) return state.cards[entry.id] ? '' : "You haven't been taught this one yet, so it still comes up in Learn new.";
+        if (L.missed(result)) return 'This one comes back in a few questions.';
+        if (set.queue.slice(set.at + 1).some(q => q.type === 'card' && q.id.split(':')[0] === item.id)) return "You'll see this again in this set.";
+        if (!state.cards[entry.id] && !state.introduced[item.id]) return '';
+        const now = Date.now(), days = L.daysBetween(now, L.grade(state.cards[entry.id] || L.newCard(entry.id, now), result, now, () => 0.5).due);
+        return days > 1 ? `Comes back in ${days} days.` : 'Comes back tomorrow.';
+      };
       const leech = ['rec', 'prod', 'gender', 'conj'].some(k => state.cards[`${item.id}:${k}`] && L.isLeech(state.cards[`${item.id}:${k}`]));
       const example = item.pos !== 'sentence' && (verdict.result === 'again' || leech) && L.exampleFor(pack, item);
       const words = { good: 'Right', hard: 'Nearly', again: 'Not quite' };
-      const full = exercise.type === 'blank' ? `${exercise.before}${exercise.answer}${exercise.after}`.trim() : item.full;
-      const overrule = exercise.options ? null : verdict.result === 'good' ? null : h('button', { onclick: () => settle('good') }, 'Count it as right');
+      const inLine = exercise.before !== undefined;
+      const full = inLine ? `${exercise.before}${exercise.answer}${exercise.after}`.trim() : item.full;
+      const overrule = exercise.options || verdict.self ? null : verdict.result === 'good' ? null : h('button', { onclick: () => settle('good') }, 'Count it as right');
       foot.replaceChildren(h('div', { class: `verdict ${verdict.result}`, role: 'status' },
-        h('p', {}, h('b', {}, verdict.label || words[verdict.result])),
-        h('div', { class: 'row' }, h('span', { class: 'grow' }, h('b', { class: `shown ${tint(item)}`, lang: pack.id }, full), h('span', { class: 'quiet', style: 'display:block' }, exercise.type === 'blank' && exercise.meaning ? exercise.meaning : item.en.join(', '))), hear(full)),
-        verdict.said && verdict.result !== 'good' && h('p', { class: 'small quiet' }, 'You wrote: ', h('span', { lang: pack.id }, verdict.said)), verdict.note && h('p', { class: 'small' }, verdict.note), leech && item.note && h('p', { class: 'small quiet' }, item.note),
-        example && h('p', { class: 'small quiet' }, `${example.target} (${[].concat(example.en)[0]})`)),
-      nextButton('Next', () => settle(verdict.result)),
-      h('div', { class: 'row small-buttons' }, verdict.result === 'good' && h('button', { onclick: () => settle('easy') }, 'Too easy'), overrule, reportButton(item)));
-      if (store.data.settings.autoplay && course.canHear() && exercise.type !== 'listen' && (exercise.kind !== 'rec' || exercise.type === 'flip')) course.say(full);
+        h('p', {}, h('b', {}, verdict.label || (verdict.result === 'good' && verdict.tag ? 'Right, with a small slip' : words[verdict.result]))),
+        h('div', { class: 'row' }, !inLine && picture(item), h('span', { class: 'grow' }, h('b', { class: inLine ? 'shown' : `shown ${tint(item)}`, lang: pack.id }, full), h('span', { class: 'quiet', style: 'display:block' }, inLine && exercise.meaning ? exercise.meaning : item.en.join(', '))), hear(exercise.spoken || full)),
+        exercise.word && h('p', { class: 'small quiet' }, h('span', { lang: pack.id }, exercise.word.full), ` means ${exercise.word.en.join(', ')}.`),
+        verdict.said && (verdict.result !== 'good' || verdict.tag) && h('p', { class: 'small quiet' }, 'You wrote: ', h('span', { lang: pack.id }, verdict.said)), verdict.note && h('p', { class: 'small' }, verdict.note),
+        exercise.kind === 'gender' && L.missed(verdict.result) && h('p', { class: 'small' }, `${item.target} is ${L.genderOf(pack, item).label}, so it goes with ${L.genderOf(pack, item).article}.`),
+        exercise.kind === 'conj' && L.missed(verdict.result) && formsTable(item), leech && item.note && h('p', { class: 'small quiet' }, item.note),
+        example && h('p', { class: 'small quiet' }, `${example.target} (${[].concat(example.en)[0]})`),
+        verdict.heard !== undefined && h('p', { class: 'small' }, verdict.heard ? ['It heard: ', h('b', { lang: pack.id }, verdict.heard), verdict.close ? '. That matches.' : ". That isn't quite it, but speech checks often get it wrong. You decide."] : "It didn't catch anything. You decide."),
+        verdict.mine && h('div', { class: 'two' }, h('button', { onclick: () => compare(verdict.mine, exercise.spoken || full, false) }, 'Play mine'), h('button', { onclick: () => compare(verdict.mine, exercise.spoken || full, true) }, 'Voice, then mine')),
+        L.missed(verdict.result) && why(item),
+        !verdict.self && h('p', { class: 'small quiet' }, comesBack(verdict.result))),
+      verdict.self ? h('div', { class: 'two' }, h('button', { onclick: () => settle('again') }, 'Not yet'), h('button', { class: 'primary', onclick: () => settle('good') }, 'Got it')) : nextButton('Next', () => settle(verdict.result)),
+      h('div', { class: 'row small-buttons' }, verdict.result === 'good' && exercise.options && h('button', { onclick: () => settle('guess') }, 'I guessed'),
+        verdict.result === 'good' && !verdict.self && h('button', { onclick: () => settle('easy') }, 'Too easy'), overrule, reportButton(item)));
+      if (verdict.mine) compare(verdict.mine, exercise.spoken || full, course.canHear());
+      else if (store.data.settings.autoplay && course.canHear() && exercise.type !== 'listen' && !['choice', 'flip'].includes(exercise.type)) course.say(exercise.spoken || full);
       foot.scrollIntoView({ block: 'nearest' });
     }
 
@@ -162,19 +191,21 @@
     const { pack } = course, { item, type } = exercise, auto = store.data.settings.autoplay && course.canHear();
     const answer = (right, wrongTag) => done(right ? { result: 'good', tag: null } : { result: 'again', tag: wrongTag });
 
-    if (['choice', 'listen', 'gender', 'form'].includes(type)) {
+    if (['choice', 'pick', 'listen', 'gender', 'form', 'gap'].includes(type)) {
       const bare = item.target, isGender = type === 'gender';
-      body.replaceChildren(h('p', { class: 'quiet' }, { choice: 'What does it mean?', listen: 'What did you hear?', gender: 'Which one goes with it?', form: `Which form fits? (${exercise.hint})` }[type]),
+      body.replaceChildren(h('p', { class: 'quiet' }, { choice: 'What does it mean?', pick: `How do you say it in ${pack.name}?`, gap: 'Tap the missing word', listen: 'What did you hear?', gender: 'Which one goes with it?', form: `Which form fits? (${exercise.hint})` }[type]),
         type === 'listen' ? h('button', { class: 'big-sound', 'aria-label': 'Play it again', onclick: () => course.say(item.full) }, icon('sound'))
-          : type === 'form' ? h('div', { class: 'word', lang: pack.id }, `${exercise.before}…${exercise.after}`)
+          : type === 'form' || type === 'gap' ? h('div', { class: 'word gap', lang: pack.id }, h('span', {}, exercise.before, h('span', { class: 'hole', role: 'img', 'aria-label': 'missing word' }), exercise.after))
+            : type === 'pick' ? h('div', { class: 'word' }, picture(item), L.english(item))
             : isGender ? h('div', { class: 'word', lang: pack.id }, bare) : word(item),
-        isGender ? h('p', { class: 'quiet' }, item.en[0]) : '');
+        isGender ? h('p', { class: 'quiet' }, picture(item), ` ${item.en[0]}`) : exercise.meaning ? h('p', { class: 'quiet' }, exercise.meaning) : type === 'pick' && item.en.length > 1 ? h('p', { class: 'quiet' }, item.en.slice(1).join(', ')) : '');
+      const allPics = exercise.options.every(o => o.pic), foreign = ['pick', 'form', 'gap'].includes(type);
       const isRight = option => (isGender ? option.key === item.gender : !!option.right);
-      const buttons = exercise.options.map((option, i) => h('button', { class: option.color ? `g-${option.color}` : '', onclick: () => {
+      const buttons = exercise.options.map((option, i) => h('button', { class: option.color ? `g-${option.color}` : '', lang: foreign ? pack.id : null, onclick: () => {
         buttons.forEach((b, n) => { b.disabled = true; if (isRight(exercise.options[n])) b.classList.add('is-right'); });
         if (!isRight(option)) buttons[i].classList.add('is-wrong');
         answer(isRight(option), isGender ? 'gender' : type === 'form' ? 'verb-form' : 'unknown');
-      } }, h('span', { class: 'key', 'aria-hidden': 'true' }, String(i + 1)), option.text));
+      } }, h('span', { class: 'key', 'aria-hidden': 'true' }, String(i + 1)), allPics && h('span', { class: 'pic', 'aria-hidden': 'true' }, option.pic), option.text));
       body.append(h('div', { class: isGender ? 'options in-row' : 'options' }, buttons));
       foot.replaceChildren();
       setKeys(event => { const button = buttons[Number(event.key) - 1]; if (button && !button.disabled) { event.preventDefault(); button.click(); } });
@@ -234,15 +265,68 @@
       return;
     }
 
-    // Flip card: you judge it yourself.
-    body.replaceChildren(h('p', { class: 'quiet' }, 'What does it mean?'), word(item));
-    const reveal = h('button', { class: 'primary wide', onclick: () => {
-      body.append(h('p', { class: 'meaning' }, item.en.join(', ')));
-      foot.replaceChildren(h('div', { class: 'two' }, h('button', { onclick: () => answer(false, 'unknown') }, "Didn't know it"), h('button', { onclick: () => answer(true) }, 'Knew it')));
-    } }, 'Show the answer');
-    foot.replaceChildren(reveal);
+    // Flip cards: you judge them yourself.
+    const say = type === 'say';
+    const finish = extra => done({ result: 'good', tag: null, label: say ? 'Did you say this?' : 'Did you know it?', self: true, ...extra });
+    const tools = say && speakTools(item, finish);
+    body.replaceChildren(h('p', { class: 'quiet' }, say ? `Say it out loud in ${pack.name}` : 'What does it mean?'), say ? h('div', { class: 'word' }, picture(item), L.english(item)) : word(item),
+      tools && h('p', { class: 'quiet small' }, 'Record yourself to hear it next to the voice. Your recording stays on this device.'));
+    const reveal = h('button', { class: tools ? 'wide' : 'primary wide', onclick: () => { if (tools) tools.stop(); finish(); } }, 'Show the answer');
+    foot.replaceChildren(...(tools ? [tools.node] : []), reveal);
+    focusSoon(reveal);
     setKeys(() => {});
-    if (auto) course.say(item.full);
+    if (auto && !say) course.say(item.full);
+  }
+
+  // Record yourself, then hear it next to the voice. A speech check is offered where
+  // the browser has one; it only suggests, and you still decide.
+  const Recognition = globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
+  const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && globalThis.MediaRecorder);
+  function speakTools(item, finish) {
+    if (!canRecord() && !Recognition) return null;
+    const { pack } = course;
+    let recorder = null, stream = null, timer = null, listening = null;
+    const stop = () => { clearTimeout(timer); if (recorder && recorder.state === 'recording') recorder.stop(); if (listening) listening.abort(); };
+    const record = h('button', { class: 'primary wide', onclick: async () => {
+      if (recorder && recorder.state === 'recording') return stop();
+      player.hush();
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return toast('The microphone is off for this site. Allow it in the browser to record.'); }
+      const parts = [];
+      recorder = new MediaRecorder(stream);
+      recorder.ondataavailable = e => parts.push(e.data);
+      recorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); if (record.isConnected) finish({ mine: URL.createObjectURL(new Blob(parts, { type: recorder.mimeType })) }); };
+      recorder.start();
+      record.replaceChildren(h('span', { class: 'dot', 'aria-hidden': 'true' }), 'Stop');
+      timer = setTimeout(stop, 8000);
+    } }, 'Record myself');
+    const check = Recognition && h('button', { class: 'wide', onclick: () => {
+      player.hush();
+      listening = new Recognition();
+      Object.assign(listening, { lang: pack.ttsLang, interimResults: false, maxAlternatives: 4 });
+      let heard = null;
+      listening.onresult = e => { heard = [...e.results[0]].map(a => a.transcript.trim()); };
+      listening.onerror = e => { if (e.error === 'not-allowed') toast('The microphone is off for this site.'); };
+      listening.onend = () => {
+        listening = null;
+        check.textContent = 'Check what I said';
+        if (!check.isConnected || heard === null) return;
+        const best = heard.find(t => L.checkAnswer(pack, item, t).result === 'good');
+        finish({ heard: best || heard[0] || '', close: !!best });
+      };
+      listening.start();
+      check.textContent = 'Listening…';
+    } }, 'Check what I said');
+    return { stop, node: h('div', { class: 'stack' }, canRecord() && record, check, check && h('p', { class: 'small quiet', style: 'margin:0' }, "The check uses your browser's own speech service, which may send the sound online.")) };
+  }
+  async function compare(url, text, voiceFirst) {
+    if (voiceFirst) await course.say(text);
+    const audio = new Audio(url);
+    audio.play().catch(() => {});
+  }
+  // A missed sentence links to the note that explains it.
+  function why(item) {
+    const notes = (item.grammar || []).map(id => course.pack.units.flatMap(u => u.grammar).find(g => g.id === id)).filter(Boolean);
+    return notes.length ? notes.map(note => h('details', { class: 'list why' }, h('summary', {}, `Why? ${note.title}`), h('div', { class: 'inside small' }, grammarNote(note)))) : null;
   }
 
   // The pack's own letters, for keyboards that don't have them.
@@ -258,13 +342,13 @@
     const tomorrow = Object.values(state.cards).filter(c => c.due > now && c.due <= L.addDays(now, 1)).length, missed = set.missed.map(id => pack.itemMap.get(id)).filter(Boolean);
     const unit = L.currentUnit(pack, state), done = pack.units.find(u => u.items.length && !(u.id in state.tests) && L.unitStatus(pack, state, u).complete), unitTest = set.mode === 'test';
     const again = mode => practice.begin(mode);
-    return h('div', { class: 'stack' }, h('h1', {}, unitTest ? `Unit test: ${Math.round(set.right / Math.max(1, set.asked) * 100)}%` : set.mode === 'sounds' ? 'Sounds done' : 'Set done'),
+    return h('div', { class: 'stack' }, h('h1', {}, unitTest ? `Unit test: ${Math.round(set.right / Math.max(1, set.asked) * 100)}%` : set.mode === 'sounds' ? 'Sounds done' : set.mode === 'speak' ? 'Speaking done' : 'Set done'),
       set.asked > 0 && h('p', {}, `${set.right} of ${set.asked} right the first time${set.fresh ? `, ${plural(set.fresh, 'new word')}` : ''}.`),
       h('p', { class: 'quiet' }, due ? (due >= size ? `Another set of ${size} is ready.` : `${plural(due, 'card')} still ready.`) : tomorrow ? `Nothing left to review. ${plural(tomorrow, 'card')} for tomorrow so far.` : 'Nothing left to review.',
         store.data.settings.showStreak && set.streak > 1 ? ` ${plural(set.streak, 'day')} in a row.` : ''),
       h('div', { class: 'two' }, due ? h('button', { class: 'primary', onclick: () => again('review') }, 'Review more') : h('button', { class: 'primary', disabled: !unit, onclick: () => again('learn') }, 'Learn new'),
         h('a', { class: 'button', href: '#/', onclick: () => practice.forget() }, 'Done')),
-      done && !unitTest && h('div', { class: 'note' }, h('p', {}, `${done.title} is sticking. There's a 20-question test if you want to check.`), h('button', { onclick: () => practice.begin('test', done) }, 'Take the test')),
+      done && !unitTest && h('div', { class: 'note' }, h('p', {}, `${done.title} is sticking. You can now: ${done.goals.join('. ').toLowerCase()}. There's a 20-question test if you want to check.`), h('button', { onclick: () => practice.begin('test', done) }, 'Take the test')),
       missed.length > 0 && [h('h2', {}, 'Worth another look'), h('div', { class: 'list' }, missed.map(item => h('div', { class: 'item' }, h('span', { class: 'grow' }, h('b', { class: tint(item), lang: pack.id }, item.full), h('span', { class: 'quiet small' }, item.en.join(', '))), hear(item.full))))]);
   }
 
@@ -320,7 +404,7 @@
   }
 
   function placementDone(app) {
-    const { pack, state } = course, units = pack.units.filter(u => !u.travel && !u.optional), names = { pass: 'Known', partial: 'Partly known', fail: 'To learn' };
+    const { pack, state } = course, units = pack.units.filter(u => !u.travel && !u.optional), names = { pass: 'Known', partial: 'Partly known, so you get taught all of it', fail: 'To learn' };
     const pick = h('select', { onchange: () => { state.start = pick.value; course.save(); } }, units.map((u, i) => h('option', { value: u.id }, `Unit ${i + 1}: ${u.title}`)));
     pick.value = units.some(u => u.id === state.start) ? state.start : tested.first.id;
     return h('div', { class: 'stack' }, h('h1', {}, 'Test done'),
@@ -334,17 +418,21 @@
   function worksheetCards(from) {
     const { pack, state } = course, now = Date.now();
     if (from === 'review') return L.reviewQueue(pack, state, Math.min(15, store.data.settings.setSize), now, course.options()).map(q => q.id);
-    const unit = L.unitOf(pack, from), started = [...pack.itemMap.values()].filter(i => state.introduced[i.id]);
-    const left = L.shuffle(unit ? L.unitItems(pack, unit) : started.length >= 15 ? started : L.unitItems(pack, L.currentUnit(pack, state) || pack.units.find(u => u.items.length)));
+    // Only words you have been taught, from one unit or from all of them.
+    const unit = L.unitOf(pack, from), met = i => (i.pos === 'sentence' ? L.isKnown(state, i) : !!state.introduced[i.id]);
+    const all = L.shuffle((unit ? L.unitItems(pack, unit) : [...pack.itemMap.values()]).filter(met)), sentences = all.filter(i => i.pos === 'sentence'), left = all.filter(i => i.pos !== 'sentence');
+    if (left.length < 5) return [];
     const take = (count, kind, fits) => { const ids = []; for (let i = 0; i < left.length && ids.length < count;) if (fits(left[i])) ids.push(`${left.splice(i, 1)[0].id}:${kind}`); else i++; return ids; };
+    const typing = store.data.settings.typing;
     const hasGender = i => i.pos === 'noun' && !pack.genders[i.gender].fixed;
-    return [...take(3, 'conj', i => i.pos === 'verb'), ...take(4, 'gender', hasGender), ...take(3, 'prod', i => i.pos !== 'sentence'), ...take(5, 'rec', i => i.pos !== 'sentence')];
+    return [...sentences.slice(0, typing ? 4 : 7).map(i => `${i.id}:gap`), ...take(3, 'conj', i => i.pos === 'verb'), ...take(4, 'gender', hasGender), ...(typing ? take(3, 'prod', () => true) : []), ...take(5, 'rec', () => true)];
   }
 
   function worksheet(app, from) {
     const { pack, state } = course, cards = worksheetCards(from).map(id => ({ id, kind: id.split(':')[1], item: pack.itemMap.get(id.split(':')[0]) }));
     const of = kind => cards.filter(c => c.kind === kind), questions = [], key = [];
-    if (!cards.length) return h('div', {}, backLink('#/', 'Learn'), h('h1', {}, 'Worksheet'), h('p', { class: 'quiet' }, 'Nothing to review right now.'), h('a', { class: 'button', href: '#/worksheet' }, 'Make a practice worksheet'));
+    if (!cards.length) return h('div', {}, backLink('#/', 'Learn'), h('h1', {}, 'Worksheet'), from === 'review' ? [h('p', { class: 'quiet' }, 'Nothing to review right now.'), h('a', { class: 'button', href: '#/worksheet' }, 'Make a practice worksheet')]
+      : [h('p', {}, 'Worksheets only use words you have been taught, so learn a few first.'), h('button', { class: 'primary wide', onclick: () => practice.begin('learn', L.unitOf(pack, from)) }, 'Learn new words')]);
     const mark = h('div', { class: 'mark', role: 'status' });
     const field = label => h('input', { type: 'text', lang: pack.id, 'aria-label': label, autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', onfocus: e => { lastField = e.target; } });
     let lastField = null;
@@ -364,8 +452,16 @@
       rows.extra = h('ul', { class: 'bank' }, meanings.map((m, i) => h('li', {}, h('b', {}, `${letter(i)}.`), ` ${m}`)));
       matches.push(section(recs.length > 8 ? `Match the words, part ${at / 8 + 1}` : 'Match the words', 'Find the meaning of each one.', rows));
     }
-    const blanks = of('conj').map(card => {
-      const gap = L.blankFor(pack, card.item), input = field(`Missing form of ${gap.hint}`);
+    // A blank with words to pick from. On paper the choices are printed beside it.
+    const pickOne = (card, gap, about) => {
+      const select = h('select', { class: 'screen-only', 'aria-label': 'Missing word' }, h('option', { value: '' }, 'Pick'), gap.options.map((o, i) => h('option', { value: String(i) }, o.text)));
+      const read = () => select.value && (gap.options[Number(select.value)].right ? { result: 'good', tag: null } : { result: 'again', tag: card.kind === 'conj' ? 'verb-form' : 'unknown' });
+      return { answer: `${gap.before}${gap.answer}${gap.after}`, node: add(card, h('li', {}, h('div', { class: 'ws-row', lang: pack.id }, gap.before, select, h('span', { class: 'print-only rule' }), gap.after), h('div', { class: 'quiet small' }, about), h('div', { class: 'print-only small', lang: pack.id }, gap.options.map(o => o.text).join(' / '))), read, gap.answer) };
+    };
+    const gaps = of('gap').map(card => { const gap = L.gapFor(pack, state, card.item); return gap && pickOne(card, gap, gap.meaning); }).filter(Boolean);
+    const typed = store.data.settings.typing, blanks = of('conj').map(card => {
+      if (!typed) { const form = L.formFor(pack, state, card.item); return pickOne(card, form, `(${form.hint})`); }
+      const gap = L.blankFor(pack, state, card.item), input = field(`Missing form of ${gap.hint}`);
       return { answer: `${gap.before}${gap.answer}${gap.after}`, node: add(card, h('li', {}, h('div', { class: 'ws-row', lang: pack.id }, gap.before, input, gap.after), h('span', { class: 'quiet small' }, `(${gap.hint})`)), () => input.value.trim() && L.checkAnswer(pack, card.item, input.value, { accepted: [gap.answer] }), gap.answer) };
     });
     const translate = of('prod').map(card => {
@@ -388,11 +484,12 @@
         const verdict = answers[i], said = !verdict ? 'Not answered' : verdict.result === 'good' ? 'Right' : verdict.result === 'hard' ? 'Nearly' : 'Not quite';
         q.node.classList.add(verdict ? verdict.result : 'blank');
         q.node.querySelectorAll('input, select, button').forEach(f => { f.disabled = true; });
-        q.after.textContent = verdict && verdict.result === 'good' ? said : `${said}: ${q.right}`;
+        q.after.textContent = verdict && verdict.result === 'good' && !verdict.tag ? said : `${said}: ${q.right}`;
         if (!verdict) return;
         asked++;
         if (verdict.result !== 'again') right++;
-        if (state.cards[q.card.id]) L.record(pack, state, { cardId: q.card.id, item: q.card.item }, verdict, now);
+        const cardId = q.card.id.replace(/:gap$/, ':rec');
+        if (state.cards[cardId]) L.record(pack, state, { cardId, item: q.card.item }, verdict, now);
       });
       L.today(state, now).ms += Math.min(MOST * 10, now - started);
       L.markDay(state, now);
@@ -404,14 +501,14 @@
       scrollTo(0, 0);
       mark.scrollIntoView({ block: 'center' });
     }
-    const typing = blanks.length + translate.length > 0;
+    const typing = typed && blanks.length + translate.length > 0;
     const letters = h('div', { class: 'letters screen-only' }, typing ? pack.specialChars.map(c => h('button', { type: 'button', 'aria-label': `Type ${c}`, onpointerdown: e => e.preventDefault(), onclick: () => { if (!lastField || lastField.disabled) return; lastField.setRangeText(c, lastField.selectionStart, lastField.selectionEnd, 'end'); lastField.focus(); } }, c)) : []);
     const checkButton = h('button', { class: 'primary wide screen-only', onclick: check }, 'Check my work');
     const unit = L.unitOf(pack, from);
     return h('div', { class: 'worksheet' }, h('div', { class: 'screen-only' }, backLink(unit ? `#/unit/${unit.id}` : '#/', unit ? unit.title : 'Learn')),
       h('div', { class: 'row' }, h('h1', { class: 'grow' }, `${pack.name} worksheet`), h('button', { class: 'screen-only', onclick: () => print() }, 'Print')),
       h('p', { class: 'print-only' }, 'Name ______________________    Date ______________'),
-      mark, matches, section('Fill in the blank', 'Write the right form of the verb.', blanks), section('Translate', `Write it in ${pack.name}. Include the article for nouns.`, translate), section('Circle the article', 'Pick the one that goes with the noun.', circles),
+      mark, matches, section('Fill in the blank', 'Pick the word that fits the sentence.', gaps), section('Verb forms', typed ? 'Write the right form of the verb.' : 'Pick the right form of the verb.', blanks), section('Translate', `Write it in ${pack.name}. Include the article for nouns.`, translate), section('Circle the article', 'Pick the one that goes with the noun.', circles),
       h('div', { class: 'ws-foot' }, letters, checkButton), h('div', { class: 'print-only key' }, h('h2', {}, 'Answer key'), key));
   }
 
@@ -423,7 +520,7 @@
     let at = 0, right = 0, asked = 0, onKey = () => {};
     const node = keys(h('div', {}, backLink(`#/unit/${unit.id}`, unit.title), h('h1', {}, scene.title),
       h('label', { class: 'item', style: 'padding-inline:0' }, h('input', { type: 'checkbox', checked: true, onchange: e => log.classList.toggle('no-english', !e.target.checked) }), h('span', {}, 'Show the English')), log, turn), event => onKey(event));
-    const line = (who, x) => { const row = h('div', { class: `bubble ${who}` }, h('span', { class: 'small quiet' }, who === 'you' ? 'You' : 'Them'), h('b', { lang: pack.id }, x.target), h('span', { class: 'english quiet small' }, x.en), hear(x.target)); log.append(row); return row; };
+    const line = (who, x) => { const box = h('span', { class: 'meaning small', 'aria-live': 'polite' }), row = h('div', { class: `bubble ${who}` }, h('span', { class: 'small quiet' }, who === 'you' ? 'You' : 'Them'), h('b', {}, glossed(x.target, box)), h('span', { class: 'english quiet small' }, x.en), box, hear(x.target)); log.append(row); return row; };
     async function next() {
       onKey = () => {};
       turn.replaceChildren();
@@ -461,6 +558,75 @@
       if (auto) course.say(good.target);
       focusSoon(turn.firstChild);
       turn.scrollIntoView({ block: 'nearest' });
+    }
+    next();
+    return node;
+  }
+
+  // ------------------------------------------------------------------ stories
+  // Short scenes with the unit's words. One line at a time, tap any word for its
+  // meaning, and a few questions on the way. A wrong answer can simply be tried again.
+  function story(app, id) {
+    const { pack, state } = course, cut = id.lastIndexOf('-'), unit = L.unitOf(pack, id.slice(0, cut)), n = Number(id.slice(cut + 1)), tale = unit && (unit.stories || [])[n];
+    if (!tale) return h('div', {}, backLink('#/', 'Learn'), h('h1', {}, 'Story not found'));
+    const log = h('div', { class: 'talk story no-english' }), turn = h('div', { class: 'answer-area' }), auto = store.data.settings.autoplay && course.canHear();
+    const looked = new Set(), lines = tale.lines.filter(x => x.target), speakers = [...new Set(lines.map(x => x.who).filter(Boolean))];
+    let at = 0, right = 0, asked = 0, onKey = () => {}, reading = 0;
+    const node = keys(h('div', {}, backLink(`#/unit/${unit.id}`, unit.title), h('h1', {}, tale.title), tale.about && h('p', { class: 'quiet' }, tale.about),
+      h('label', { class: 'item', style: 'padding-inline:0' }, h('input', { type: 'checkbox', onchange: e => log.classList.toggle('no-english', !e.target.checked) }), h('span', { class: 'grow' }, 'Show the English', h('span', { class: 'small quiet' }, 'Or tap any word to see what it means'))),
+      log, turn), event => onKey(event));
+    function next() {
+      reading++;
+      if (at >= tale.lines.length) return end();
+      const x = tale.lines[at++];
+      if (x.ask) return question(x);
+      const box = h('span', { class: 'meaning small', 'aria-live': 'polite' });
+      log.append(h('div', { class: !x.who ? 'bubble narrator' : speakers.indexOf(x.who) % 2 ? 'bubble you' : 'bubble them' }, x.who && h('span', { class: 'small quiet' }, x.who), h('b', {}, glossed(x.target, box, looked)), h('span', { class: 'english quiet small' }, x.en), box, hear(x.target)));
+      if (auto) course.say(x.target);
+      go('Continue', next);
+    }
+    function go(text, use, before) {
+      const button = h('button', { class: 'primary wide', onclick: use }, text);
+      turn.replaceChildren(...[before, button].filter(Boolean));
+      onKey = event => { if (event.key === 'Enter' && !event.repeat && event.target.tagName !== 'BUTTON' && event.target.tagName !== 'A') { event.preventDefault(); use(); } };
+      focusSoon(button);
+      requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest' }));
+    }
+    function question(x) {
+      let first = true;
+      const out = h('div', { 'aria-live': 'polite' }), box = h('div', { class: 'ask-box' });
+      const buttons = L.shuffle(x.options).map((o, i) => h('button', { onclick: () => {
+        if (first) { asked++; if (o.correct) right++; }
+        first = false;
+        if (!o.correct) { buttons[i].classList.add('is-wrong'); buttons[i].disabled = true; out.replaceChildren(h('p', { class: 'small' }, o.feedback || 'Not that one. Have another look and try again.')); return; }
+        buttons.forEach(b => { b.disabled = true; });
+        buttons[i].classList.add('is-right');
+        log.append(box);
+        go('Continue', next);
+      } }, h('span', { class: 'key', 'aria-hidden': 'true' }, String(i + 1)), o.text));
+      box.append(h('p', { class: 'quiet small', style: 'margin:0' }, 'Question'), h('p', {}, h('b', {}, x.ask)), h('div', { class: 'options' }, buttons));
+      turn.replaceChildren(box, out);
+      onKey = event => { const b = buttons[Number(event.key) - 1]; if (b && !b.disabled) { event.preventDefault(); b.click(); } };
+      requestAnimationFrame(() => turn.scrollIntoView({ block: 'nearest' }));
+    }
+    async function listenAll(button) {
+      const mine = ++reading;
+      button.textContent = 'Stop';
+      button.onclick = () => { reading++; player.hush(); };
+      for (const x of lines) { if (mine !== reading || !node.isConnected) break; await course.say(x.target); }
+      if (button.isConnected) { button.textContent = 'Listen to the whole story'; button.onclick = () => listenAll(button); }
+    }
+    function end() {
+      state.read[id] = Date.now();
+      course.save();
+      const words = [...looked].map(i => pack.itemMap.get(i)).filter(Boolean), more = unit.stories.length > 1 ? (n + 1) % unit.stories.length : -1;
+      const all = h('button', { class: 'wide' }, 'Listen to the whole story');
+      all.onclick = () => listenAll(all);
+      turn.replaceChildren(h('div', { class: 'note' }, h('p', {}, h('b', {}, 'The end. '), asked ? `${right} of ${asked} questions right the first time.` : '')),
+        course.canHear() ? all : '',
+        ...(words.length ? [h('h2', {}, 'Words you looked up'), h('div', { class: 'list' }, words.map(i => h('div', { class: 'item' }, picture(i), h('span', { class: 'grow' }, h('b', { class: tint(i), lang: pack.id }, i.full), h('span', { class: 'small quiet' }, i.en.join(', ')), h('span', { class: 'small quiet' }, state.introduced[i.id] ? 'You have started this one' : 'Not taught yet')), hear(i.full))))] : []),
+        h('div', { class: 'two', style: 'margin-top:1rem' }, h('button', { onclick: () => app.go() }, 'Read it again'), more > 0 ? h('a', { class: 'button primary', href: `#/story/${unit.id}-${more}` }, 'Next story') : h('a', { class: 'button primary', href: '#/' }, 'Done')));
+      onKey = () => {};
     }
     next();
     return node;
@@ -512,5 +678,5 @@
 
   LT.practice = practice;
   LT.sameNumber = sameNumber;
-  Object.assign(LT.screens, { practice: practiceScreen, worksheet, talk, numbers });
+  Object.assign(LT.screens, { practice: practiceScreen, worksheet, talk, story, numbers });
 })();

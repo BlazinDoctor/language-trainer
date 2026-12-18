@@ -698,5 +698,121 @@
  "culture": [
   "Tipping about 10 to 15 percent is normal in Mexican restaurants. Check the bill first, since some add it as servicio.",
   "Ask for the check when you are ready. It is seen as rude for the server to bring it unasked."
+ ],
+ "stories": [
+  {
+   "title": "Dinner for two",
+   "lines": [
+    {
+     "target": "Carlos y Lucía están en un restaurante.",
+     "en": "Carlos and Lucía are at a restaurant."
+    },
+    {
+     "who": "Waiter",
+     "target": "Buenas noches. ¿Qué quieren beber?",
+     "en": "Good evening. What would you like to drink?"
+    },
+    {
+     "who": "Lucía",
+     "target": "Quisiera un vino, por favor.",
+     "en": "I'd like a wine, please."
+    },
+    {
+     "who": "Carlos",
+     "target": "Y para mí, una cerveza.",
+     "en": "And for me, a beer."
+    },
+    {
+     "who": "Waiter",
+     "target": "¿Y qué quieren comer?",
+     "en": "And what would you like to eat?"
+    },
+    {
+     "who": "Lucía",
+     "target": "Una sopa y una ensalada, por favor.",
+     "en": "A soup and a salad, please."
+    },
+    {
+     "who": "Carlos",
+     "target": "Quisiera el pescado... no, el pollo con arroz y frijoles.",
+     "en": "I'd like the fish... no, the chicken with rice and beans."
+    },
+    {
+     "ask": "What does Lucía drink?",
+     "options": [
+      {
+       "text": "Wine",
+       "correct": true
+      },
+      {
+       "text": "Beer",
+       "correct": false
+      },
+      {
+       "text": "Water",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "La comida está muy rica.",
+     "en": "The food is very good."
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Quieres un pastel?",
+     "en": "Do you want some cake?"
+    },
+    {
+     "who": "Lucía",
+     "target": "No, gracias. Estoy llena.",
+     "en": "No, thanks. I'm full."
+    },
+    {
+     "who": "Carlos",
+     "target": "¡La cuenta, por favor! Yo pago.",
+     "en": "The bill, please! I'm paying."
+    },
+    {
+     "who": "Lucía",
+     "target": "¡Gracias, Carlos!",
+     "en": "Thank you, Carlos!"
+    },
+    {
+     "ask": "What does Carlos eat?",
+     "options": [
+      {
+       "text": "Chicken with rice and beans",
+       "correct": true
+      },
+      {
+       "text": "Fish",
+       "correct": false
+      },
+      {
+       "text": "Soup and salad",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "ask": "Who pays?",
+     "options": [
+      {
+       "text": "Carlos",
+       "correct": true
+      },
+      {
+       "text": "Lucía",
+       "correct": false
+      },
+      {
+       "text": "They split it",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

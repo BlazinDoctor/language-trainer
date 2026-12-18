@@ -488,5 +488,113 @@
  ],
  "culture": [
   "Addresses put the street first and the number after: Calle Juárez 24."
+ ],
+ "stories": [
+  {
+   "title": "Where is the key?",
+   "lines": [
+    {
+     "who": "Ana",
+     "target": "Carlos, ¿dónde está la llave?",
+     "en": "Carlos, where is the key?"
+    },
+    {
+     "who": "Carlos",
+     "target": "¿La llave? ¿Está en la bolsa?",
+     "en": "The key? Is it in the bag?"
+    },
+    {
+     "who": "Ana",
+     "target": "No. En la bolsa hay un libro, un lápiz y un teléfono.",
+     "en": "No. In the bag there's a book, a pencil and a phone."
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Y en la mesa?",
+     "en": "And on the table?"
+    },
+    {
+     "who": "Ana",
+     "target": "En la mesa hay una taza y un vaso.",
+     "en": "On the table there's a cup and a glass."
+    },
+    {
+     "ask": "What is NOT in the bag?",
+     "options": [
+      {
+       "text": "The key",
+       "correct": true
+      },
+      {
+       "text": "A book",
+       "correct": false
+      },
+      {
+       "text": "A pencil",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Y tu chaqueta?",
+     "en": "And your jacket?"
+    },
+    {
+     "who": "Ana",
+     "target": "Mi chaqueta... ¡Sí! ¡La llave está en mi chaqueta!",
+     "en": "My jacket... Yes! The key is in my jacket!"
+    },
+    {
+     "who": "Carlos",
+     "target": "Bueno. El carro es viejo, pero la llave es nueva.",
+     "en": "Good. The car is old, but the key is new."
+    },
+    {
+     "who": "Ana",
+     "target": "¿Y el perro? ¿Dónde está el perro?",
+     "en": "And the dog? Where is the dog?"
+    },
+    {
+     "who": "Carlos",
+     "target": "¡El perro está en el carro!",
+     "en": "The dog is in the car!"
+    },
+    {
+     "ask": "Where was the key?",
+     "options": [
+      {
+       "text": "In her jacket",
+       "correct": true
+      },
+      {
+       "text": "On the table",
+       "correct": false
+      },
+      {
+       "text": "In the car",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "ask": "Where is the dog?",
+     "options": [
+      {
+       "text": "In the car",
+       "correct": true
+      },
+      {
+       "text": "In the house",
+       "correct": false
+      },
+      {
+       "text": "In the street",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

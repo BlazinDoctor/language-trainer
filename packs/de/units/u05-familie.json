@@ -645,5 +645,96 @@
  "culture": [
   "Wishing someone a happy birthday before the day is thought to bring bad luck. Wait until the day itself.",
   "Friends and family usually hug. With new people, a short handshake or just a hello is fine."
+ ],
+ "stories": [
+  {
+   "title": "The photo",
+   "lines": [
+    {
+     "who": "Lena",
+     "target": "Anna, wer ist das auf dem Foto?",
+     "en": "Anna, who is that in the photo?"
+    },
+    {
+     "who": "Anna",
+     "target": "Das ist meine Familie. Das ist meine Mutter, und das ist mein Vater.",
+     "en": "That's my family. That's my mother, and that's my father."
+    },
+    {
+     "who": "Lena",
+     "target": "Und der Mann hier?",
+     "en": "And the man here?"
+    },
+    {
+     "who": "Anna",
+     "target": "Das ist mein Bruder Tom. Er ist Fahrer.",
+     "en": "That's my brother Tom. He's a driver."
+    },
+    {
+     "who": "Lena",
+     "target": "Tom? Er ist sehr nett!",
+     "en": "Tom? He's very nice!"
+    },
+    {
+     "who": "Anna",
+     "target": "Ja, er ist nett... und nicht verheiratet.",
+     "en": "Yes, he's nice... and not married."
+    },
+    {
+     "who": "Lena",
+     "target": "Oh! Wie alt ist er?",
+     "en": "Oh! How old is he?"
+    },
+    {
+     "who": "Anna",
+     "target": "Er ist dreißig. Und das Baby ist meine Tochter Mia.",
+     "en": "He's thirty. And the baby is my daughter Mia."
+    },
+    {
+     "ask": "Who is Tom?",
+     "options": [
+      {
+       "text": "Anna's brother",
+       "correct": true
+      },
+      {
+       "text": "Anna's father",
+       "correct": false
+      },
+      {
+       "text": "Anna's son",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Lena",
+     "target": "Das Baby ist so klein!",
+     "en": "The baby is so small!"
+    },
+    {
+     "who": "Anna",
+     "target": "Heute ist ihr Geburtstag. Sie ist ein Jahr alt.",
+     "en": "Today is her birthday. She is one year old."
+    },
+    {
+     "ask": "Why is today special?",
+     "options": [
+      {
+       "text": "It's the baby's birthday",
+       "correct": true
+      },
+      {
+       "text": "Tom is getting married",
+       "correct": false
+      },
+      {
+       "text": "It's Anna's birthday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

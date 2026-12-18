@@ -745,5 +745,100 @@
   "Cash is still common, and some small shops and bakeries take only cash or the German Girocard. Carry some.",
   "Bottles and cans carry a deposit called Pfand, up to 25 cents. Put the empties in the machine at a supermarket to get it back.",
   "You bag your own groceries, and bags cost extra. Bring one."
+ ],
+ "stories": [
+  {
+   "title": "A present for Tom",
+   "lines": [
+    {
+     "target": "Anna sucht ein Geschenk für Tom. Bald ist sein Geburtstag.",
+     "en": "Anna is looking for a present for Tom. His birthday is soon."
+    },
+    {
+     "who": "Salesperson",
+     "target": "Guten Tag! Was suchen Sie?",
+     "en": "Hello! What are you looking for?"
+    },
+    {
+     "who": "Anna",
+     "target": "Ich suche einen Pullover für meinen Bruder.",
+     "en": "I'm looking for a sweater for my brother."
+    },
+    {
+     "who": "Salesperson",
+     "target": "Welche Farbe? Wir haben Blau, Grün und Schwarz.",
+     "en": "Which color? We have blue, green and black."
+    },
+    {
+     "who": "Anna",
+     "target": "Blau, bitte. Größe L.",
+     "en": "Blue, please. Size large."
+    },
+    {
+     "who": "Salesperson",
+     "target": "Der Pullover kostet neunzig Euro.",
+     "en": "The sweater costs ninety euros."
+    },
+    {
+     "who": "Anna",
+     "target": "Neunzig Euro? Das ist zu teuer!",
+     "en": "Ninety euros? That's too expensive!"
+    },
+    {
+     "ask": "What does Anna want to buy?",
+     "options": [
+      {
+       "text": "A sweater for her brother",
+       "correct": true
+      },
+      {
+       "text": "A dress for herself",
+       "correct": false
+      },
+      {
+       "text": "Shoes for Tom",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Salesperson",
+     "target": "Hier ist ein Angebot: ein grauer Pullover für zwanzig Euro.",
+     "en": "Here's a deal: a gray sweater for twenty euros."
+    },
+    {
+     "who": "Anna",
+     "target": "Grau... Tom trägt immer Grau. Perfekt!",
+     "en": "Gray... Tom always wears gray. Perfect!"
+    },
+    {
+     "who": "Anna",
+     "target": "Kann ich mit Karte zahlen?",
+     "en": "Can I pay by card?"
+    },
+    {
+     "who": "Salesperson",
+     "target": "Natürlich.",
+     "en": "Of course."
+    },
+    {
+     "ask": "How much is the gray sweater?",
+     "options": [
+      {
+       "text": "20 euros",
+       "correct": true
+      },
+      {
+       "text": "90 euros",
+       "correct": false
+      },
+      {
+       "text": "50 euros",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

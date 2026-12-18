@@ -713,5 +713,95 @@
   "Many apartments are rented without a kitchen. People bring their own cabinets and stove.",
   "Trash is sorted: paper, packaging, food waste, glass and the rest each have their own bin.",
   "Sundays and nights are quiet time. Loud work like drilling or mowing isn't allowed then."
+ ],
+ "stories": [
+  {
+   "title": "Lena's new apartment",
+   "lines": [
+    {
+     "target": "Lena hat eine neue Wohnung.",
+     "en": "Lena has a new apartment."
+    },
+    {
+     "who": "Lena",
+     "target": "Komm, Tom! Das ist die Küche.",
+     "en": "Come on, Tom! This is the kitchen."
+    },
+    {
+     "who": "Tom",
+     "target": "Die Küche ist klein, aber sehr sauber.",
+     "en": "The kitchen is small, but very clean."
+    },
+    {
+     "who": "Lena",
+     "target": "Und hier ist das Wohnzimmer, mit dem Sofa und dem Fernseher.",
+     "en": "And here is the living room, with the sofa and the TV."
+    },
+    {
+     "who": "Tom",
+     "target": "Gemütlich! Hast du auch einen Garten?",
+     "en": "Cozy! Do you have a garden too?"
+    },
+    {
+     "who": "Lena",
+     "target": "Nein, ich habe keinen Garten. Aber ich habe einen Keller.",
+     "en": "No, I don't have a garden. But I have a basement."
+    },
+    {
+     "ask": "What doesn't Lena have?",
+     "options": [
+      {
+       "text": "A garden",
+       "correct": true
+      },
+      {
+       "text": "A kitchen",
+       "correct": false
+      },
+      {
+       "text": "A sofa",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Tom",
+     "target": "Und das Bad?",
+     "en": "And the bathroom?"
+    },
+    {
+     "who": "Lena",
+     "target": "Das Bad ist oben. Aber die Dusche ist kaputt.",
+     "en": "The bathroom is upstairs. But the shower is broken."
+    },
+    {
+     "who": "Tom",
+     "target": "Kaputt? Kein Problem. Ich habe Zeit.",
+     "en": "Broken? No problem. I have time."
+    },
+    {
+     "who": "Lena",
+     "target": "Du bist toll, Tom!",
+     "en": "You're great, Tom!"
+    },
+    {
+     "ask": "What is broken?",
+     "options": [
+      {
+       "text": "The shower",
+       "correct": true
+      },
+      {
+       "text": "The fridge",
+       "correct": false
+      },
+      {
+       "text": "The TV",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

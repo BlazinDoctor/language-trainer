@@ -702,5 +702,94 @@
  ],
  "culture": [
   "Lunch is the big meal of the day in much of Latin America, often between 1 and 3 in the afternoon."
+ ],
+ "stories": [
+  {
+   "title": "The slow truck",
+   "lines": [
+    {
+     "target": "Carlos maneja un camión. Hoy trabaja mucho.",
+     "en": "Carlos drives a truck. Today he's working a lot."
+    },
+    {
+     "who": "Boss",
+     "target": "¡Carlos, el cliente espera!",
+     "en": "Carlos, the customer is waiting!"
+    },
+    {
+     "who": "Carlos",
+     "target": "Manejo ahora, jefe.",
+     "en": "I'm driving now, boss."
+    },
+    {
+     "who": "Boss",
+     "target": "¡Rápido, por favor!",
+     "en": "Quickly, please!"
+    },
+    {
+     "who": "Carlos",
+     "target": "El camión es viejo. Es muy lento.",
+     "en": "The truck is old. It's very slow."
+    },
+    {
+     "ask": "What is Carlos's job?",
+     "options": [
+      {
+       "text": "He drives a truck",
+       "correct": true
+      },
+      {
+       "text": "He's a teacher",
+       "correct": false
+      },
+      {
+       "text": "He's a doctor",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "El cliente espera y espera.",
+     "en": "The customer waits and waits."
+    },
+    {
+     "who": "Customer",
+     "target": "¡Hola! ¿Usted maneja el camión?",
+     "en": "Hello! Are you driving the truck?"
+    },
+    {
+     "who": "Carlos",
+     "target": "Sí. Perdón, el camión es muy lento.",
+     "en": "Yes. Sorry, the truck is very slow."
+    },
+    {
+     "who": "Customer",
+     "target": "No hay problema. ¿Necesita un descanso?",
+     "en": "No problem. Do you need a break?"
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Sí! Siempre necesito un descanso y un café.",
+     "en": "Yes! I always need a break and a coffee."
+    },
+    {
+     "ask": "Why is Carlos late?",
+     "options": [
+      {
+       "text": "The truck is slow",
+       "correct": true
+      },
+      {
+       "text": "He was asleep",
+       "correct": false
+      },
+      {
+       "text": "The customer wasn't there",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

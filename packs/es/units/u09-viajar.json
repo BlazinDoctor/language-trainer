@@ -577,5 +577,92 @@
  "culture": [
   "Long-distance buses are often the main way to travel between cities, and first-class ones are very comfortable.",
   "Temperatures are in Celsius and distances in kilometers."
+ ],
+ "stories": [
+  {
+   "title": "The trip to Guadalajara",
+   "lines": [
+    {
+     "target": "Ana y Carlos quieren viajar a Guadalajara.",
+     "en": "Ana and Carlos want to travel to Guadalajara."
+    },
+    {
+     "who": "Ana",
+     "target": "El autobús sale a las nueve. ¡Tenemos que llegar temprano!",
+     "en": "The bus leaves at nine. We have to get there early!"
+    },
+    {
+     "target": "En la estación, está lloviendo.",
+     "en": "At the station, it's raining."
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Dónde está el autobús?",
+     "en": "Where is the bus?"
+    },
+    {
+     "who": "Ana",
+     "target": "¡Allí! Pero no sale. Tiene retraso.",
+     "en": "There! But it isn't leaving. It's delayed."
+    },
+    {
+     "who": "Carlos",
+     "target": "Y hace frío.",
+     "en": "And it's cold."
+    },
+    {
+     "ask": "Where do they want to go?",
+     "options": [
+      {
+       "text": "Guadalajara",
+       "correct": true
+      },
+      {
+       "text": "Mexico City",
+       "correct": false
+      },
+      {
+       "text": "The airport",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "Por fin, el autobús sale.",
+     "en": "At last, the bus leaves."
+    },
+    {
+     "who": "Ana",
+     "target": "Quizás en Guadalajara hace sol.",
+     "en": "Maybe it's sunny in Guadalajara."
+    },
+    {
+     "target": "A las tres llegan a Guadalajara. ¡Hace mucho calor!",
+     "en": "At three they arrive in Guadalajara. It's very hot!"
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Ahora necesito un helado!",
+     "en": "Now I need an ice cream!"
+    },
+    {
+     "ask": "What is the weather like in Guadalajara?",
+     "options": [
+      {
+       "text": "Very hot",
+       "correct": true
+      },
+      {
+       "text": "Rainy",
+       "correct": false
+      },
+      {
+       "text": "Snowy",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

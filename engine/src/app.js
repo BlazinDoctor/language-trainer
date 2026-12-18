@@ -8,12 +8,12 @@
     refresh(everything) { if (everything) reloadDecks(); show(true); },
     picked(id) { store.switchPerson(id); askedWho = true; LT.applySize(); reloadDecks(); show(); } };
 
-  const SCREENS = ['home', 'browse', 'unit', 'practice', 'worksheet', 'talk', 'numbers', 'stats', 'decks', 'deck', 'edit', 'play', 'settings', studio && 'computer'];
+  const SCREENS = ['home', 'browse', 'unit', 'practice', 'worksheet', 'talk', 'story', 'numbers', 'stats', 'decks', 'deck', 'edit', 'play', 'settings', studio && 'computer'];
   const NAMES = { '': 'home', listen: 'decks' };
-  const TABS = [['#/', 'learn', 'Learn', ['home', 'practice', 'worksheet', 'talk', 'numbers']], ['#/browse', 'browse', 'Browse', ['browse', 'unit']],
+  const TABS = [['#/', 'learn', 'Learn', ['home', 'practice', 'worksheet', 'talk', 'story', 'numbers']], ['#/browse', 'browse', 'Browse', ['browse', 'unit']],
     ['#/listen', 'listen', 'Listen', ['decks', 'deck', 'edit', 'play']], ['#/stats', 'stats', 'Stats', ['stats']], ['#/settings', 'settings', 'Settings', ['settings']],
     studio && ['#/computer', 'computer', 'Computer', ['computer']]].filter(Boolean);
-  const LANGUAGE_ONLY = ['home', 'browse', 'unit', 'practice', 'worksheet', 'talk', 'numbers', 'stats'];
+  const LANGUAGE_ONLY = ['home', 'browse', 'unit', 'practice', 'worksheet', 'talk', 'story', 'numbers', 'stats'];
   let askedWho = false;
 
   function reloadDecks() { app.decks = LT.listDecks(LT_DATA.decks); }
@@ -32,7 +32,7 @@
 
   function show(stay) {
     const [name, id] = route(), top = scrollY;
-    if (!['practice', 'talk', 'numbers', 'worksheet'].includes(name)) player.hush();
+    if (!['practice', 'talk', 'story', 'numbers', 'worksheet'].includes(name)) player.hush();
     document.body.classList.toggle('lesson', ['welcome', 'who'].includes(name) || (name === 'play' && player.active) || (name === 'practice' && practice.active));
     screen.replaceChildren(name === 'welcome' ? screens.welcome({ done: show }) : screens[name](app, id));
     const title = screen.querySelector('h1');

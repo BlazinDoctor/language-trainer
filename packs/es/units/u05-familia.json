@@ -585,5 +585,96 @@
  ],
  "culture": [
   "Many people have two last names, the first from the father and the second from the mother. Use the first one if you use only one."
+ ],
+ "stories": [
+  {
+   "title": "The photo",
+   "lines": [
+    {
+     "who": "Lucía",
+     "target": "Ana, ¿quién está en la foto?",
+     "en": "Ana, who is in the photo?"
+    },
+    {
+     "who": "Ana",
+     "target": "Es mi familia. Es mi madre, y es mi padre.",
+     "en": "It's my family. That's my mother, and that's my father."
+    },
+    {
+     "who": "Lucía",
+     "target": "¿Y el hombre joven?",
+     "en": "And the young man?"
+    },
+    {
+     "who": "Ana",
+     "target": "Es mi hermano Carlos. Maneja un camión.",
+     "en": "That's my brother Carlos. He drives a truck."
+    },
+    {
+     "who": "Lucía",
+     "target": "¿Carlos? ¡Es muy amable!",
+     "en": "Carlos? He's very kind!"
+    },
+    {
+     "who": "Ana",
+     "target": "Sí, es amable... y no está casado.",
+     "en": "Yes, he's kind... and he's not married."
+    },
+    {
+     "who": "Lucía",
+     "target": "¡Ah! ¿Cuántos años tiene?",
+     "en": "Oh! How old is he?"
+    },
+    {
+     "who": "Ana",
+     "target": "Tiene treinta años. Y la niña es mi hija Sofía.",
+     "en": "He's thirty. And the little girl is my daughter Sofía."
+    },
+    {
+     "ask": "Who is Carlos?",
+     "options": [
+      {
+       "text": "Ana's brother",
+       "correct": true
+      },
+      {
+       "text": "Ana's father",
+       "correct": false
+      },
+      {
+       "text": "Ana's son",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Lucía",
+     "target": "¡Tu hija es muy pequeña!",
+     "en": "Your daughter is so small!"
+    },
+    {
+     "who": "Ana",
+     "target": "Hoy es su cumpleaños. Tiene un año.",
+     "en": "Today is her birthday. She is one year old."
+    },
+    {
+     "ask": "Why is today special?",
+     "options": [
+      {
+       "text": "It's her daughter's birthday",
+       "correct": true
+      },
+      {
+       "text": "Carlos is getting married",
+       "correct": false
+      },
+      {
+       "text": "It's Ana's birthday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

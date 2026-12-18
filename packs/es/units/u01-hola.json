@@ -461,5 +461,118 @@
  "culture": [
   "A light kiss on the cheek or a short hug is a common hello between friends in much of Latin America. Follow the other person's lead.",
   "Greeting everyone when you enter a small shop or waiting room is normal. Buenos días is enough."
+ ],
+ "stories": [
+  {
+   "title": "Hello, Ana!",
+   "lines": [
+    {
+     "who": "Carlos",
+     "target": "¡Hola! Me llamo Carlos.",
+     "en": "Hello! My name is Carlos."
+    },
+    {
+     "who": "Ana",
+     "target": "Hola, Carlos. Soy Ana. Mucho gusto.",
+     "en": "Hello, Carlos. I'm Ana. Nice to meet you."
+    },
+    {
+     "who": "Carlos",
+     "target": "Mucho gusto. ¿De dónde eres?",
+     "en": "Nice to meet you. Where are you from?"
+    },
+    {
+     "who": "Ana",
+     "target": "Soy de México. ¿Y tú?",
+     "en": "I'm from Mexico. And you?"
+    },
+    {
+     "who": "Carlos",
+     "target": "Soy de los Estados Unidos.",
+     "en": "I'm from the United States."
+    },
+    {
+     "ask": "Where is Ana from?",
+     "options": [
+      {
+       "text": "Mexico",
+       "correct": true
+      },
+      {
+       "text": "The United States",
+       "correct": false
+      },
+      {
+       "text": "She doesn't say",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Ana",
+     "target": "¿Cómo estás, Carlos?",
+     "en": "How are you, Carlos?"
+    },
+    {
+     "who": "Carlos",
+     "target": "Perdón, no entiendo. Más despacio, por favor.",
+     "en": "Sorry, I don't understand. Slower, please."
+    },
+    {
+     "who": "Ana",
+     "target": "¿Cómo... estás?",
+     "en": "How... are you?"
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Ah! Muy bien, gracias. Un poco cansado.",
+     "en": "Ah! Very well, thanks. A little tired."
+    },
+    {
+     "ask": "How is Carlos?",
+     "options": [
+      {
+       "text": "Very well, but a little tired",
+       "correct": true
+      },
+      {
+       "text": "Sad",
+       "correct": false
+      },
+      {
+       "text": "He's sick",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Ana",
+     "target": "Adiós, Carlos. ¡Hasta mañana!",
+     "en": "Bye, Carlos. See you tomorrow!"
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Hasta mañana, Ana!",
+     "en": "See you tomorrow, Ana!"
+    },
+    {
+     "ask": "When will they see each other again?",
+     "options": [
+      {
+       "text": "Tomorrow",
+       "correct": true
+      },
+      {
+       "text": "Later today",
+       "correct": false
+      },
+      {
+       "text": "On Monday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

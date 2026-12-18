@@ -557,5 +557,93 @@
  ],
  "culture": [
   "Directions often use landmarks and blocks instead of street names: two blocks past the church, across from the bank."
+ ],
+ "stories": [
+  {
+   "title": "Looking for the pharmacy",
+   "lines": [
+    {
+     "target": "Ana está en la ciudad. Busca una farmacia.",
+     "en": "Ana is in town. She is looking for a pharmacy."
+    },
+    {
+     "who": "Ana",
+     "target": "Perdón, ¿dónde está la farmacia?",
+     "en": "Excuse me, where is the pharmacy?"
+    },
+    {
+     "who": "Man",
+     "target": "¿La farmacia? Siga derecho dos cuadras.",
+     "en": "The pharmacy? Go straight ahead two blocks."
+    },
+    {
+     "who": "Man",
+     "target": "En el semáforo, doble a la izquierda.",
+     "en": "At the traffic light, turn left."
+    },
+    {
+     "who": "Man",
+     "target": "La farmacia está al lado del banco, entre el banco y el cine.",
+     "en": "The pharmacy is next to the bank, between the bank and the movie theater."
+    },
+    {
+     "ask": "Where is the pharmacy?",
+     "options": [
+      {
+       "text": "Next to the bank",
+       "correct": true
+      },
+      {
+       "text": "Behind the church",
+       "correct": false
+      },
+      {
+       "text": "At the station",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Ana",
+     "target": "¿Está lejos?",
+     "en": "Is it far?"
+    },
+    {
+     "who": "Man",
+     "target": "No, está cerca. Cinco minutos.",
+     "en": "No, it's close. Five minutes."
+    },
+    {
+     "target": "Ana camina derecho y dobla a la izquierda en el semáforo.",
+     "en": "Ana walks straight ahead and turns left at the traffic light."
+    },
+    {
+     "target": "Pero allí no hay farmacia. ¡Hay una panadería!",
+     "en": "But there's no pharmacy there. There's a bakery!"
+    },
+    {
+     "who": "Ana",
+     "target": "Bueno... Compro un pan dulce.",
+     "en": "Oh well... I'll buy a sweet roll."
+    },
+    {
+     "ask": "What does Ana find?",
+     "options": [
+      {
+       "text": "A bakery",
+       "correct": true
+      },
+      {
+       "text": "The pharmacy",
+       "correct": false
+      },
+      {
+       "text": "A movie theater",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

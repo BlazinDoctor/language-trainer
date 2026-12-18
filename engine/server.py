@@ -15,7 +15,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import build as builder
 from build import DECKS, DIST, ENGINE, ROOT, SRC, write_json, write_text
-from deckfiles import ID_RE, assign_ids, parse_deck, slug
+from deckfiles import AUDIO_DECK
+from audio_deck import ID_RE, assign_ids, parse_deck, slug
 
 PORT = 8777
 TOKEN = secrets.token_hex(16)
@@ -156,6 +157,7 @@ class Handler(SimpleHTTPRequestHandler):
             page = (DIST / "index.html").read_text("utf-8")
         elif path == "/tests":
             page = (ENGINE / "tests.html").read_text("utf-8")
+            page = page.replace("/*AUDIO-DECK*/", (AUDIO_DECK / "audio-deck.js").read_text("utf-8"))
             for name in ("core", "learn"):
                 page = page.replace(f"/*{name.upper()}*/", (SRC / f"{name}.js").read_text("utf-8"))
         else:

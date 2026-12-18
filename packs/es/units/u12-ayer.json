@@ -651,5 +651,96 @@
  ],
  "culture": [
   "In Spain you will often hear he comido for I ate. In Latin America the simple past, comí, is the usual choice."
+ ],
+ "stories": [
+  {
+   "title": "What happened?",
+   "lines": [
+    {
+     "who": "Lucía",
+     "target": "Carlos, ¿qué hiciste el fin de semana?",
+     "en": "Carlos, what did you do on the weekend?"
+    },
+    {
+     "who": "Carlos",
+     "target": "Fui a Guadalajara con Ana.",
+     "en": "I went to Guadalajara with Ana."
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Hizo mucho calor!",
+     "en": "It was really hot!"
+    },
+    {
+     "who": "Lucía",
+     "target": "¿Y qué hicieron?",
+     "en": "And what did you do?"
+    },
+    {
+     "who": "Carlos",
+     "target": "Fuimos a un concierto. El concierto fue muy divertido.",
+     "en": "We went to a concert. The concert was a lot of fun."
+    },
+    {
+     "who": "Carlos",
+     "target": "Pero después perdí mis llaves.",
+     "en": "But then I lost my keys."
+    },
+    {
+     "ask": "What did they do in Guadalajara?",
+     "options": [
+      {
+       "text": "They went to a concert",
+       "correct": true
+      },
+      {
+       "text": "They swam in a lake",
+       "correct": false
+      },
+      {
+       "text": "They visited a museum",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Lucía",
+     "target": "¡Ay, no! ¿Las encontraste?",
+     "en": "Oh no! Did you find them?"
+    },
+    {
+     "who": "Carlos",
+     "target": "Sí, después de dos horas. ¡Estaban en mi chaqueta!",
+     "en": "Yes, after two hours. They were in my jacket!"
+    },
+    {
+     "who": "Lucía",
+     "target": "¿En tu chaqueta? ¿Otra vez?",
+     "en": "In your jacket? Again?"
+    },
+    {
+     "who": "Carlos",
+     "target": "Sí... Siempre lo olvido.",
+     "en": "Yes... I always forget."
+    },
+    {
+     "ask": "Where were the keys?",
+     "options": [
+      {
+       "text": "In his jacket, again",
+       "correct": true
+      },
+      {
+       "text": "On the bus",
+       "correct": false
+      },
+      {
+       "text": "At the concert",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

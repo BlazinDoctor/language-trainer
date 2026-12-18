@@ -625,5 +625,118 @@
  "culture": [
   "In shops and waiting rooms, people often say a general \"Guten Tag\" or \"Hallo\" to everyone when they walk in.",
   "Use Sie with adults you don't know until they offer du. Between young people, du is normal from the start."
+ ],
+ "stories": [
+  {
+   "title": "Hello, Anna!",
+   "lines": [
+    {
+     "who": "Tom",
+     "target": "Hallo! Ich heiße Tom.",
+     "en": "Hello! My name is Tom."
+    },
+    {
+     "who": "Anna",
+     "target": "Hallo, Tom. Ich bin Anna. Freut mich!",
+     "en": "Hello, Tom. I'm Anna. Nice to meet you!"
+    },
+    {
+     "who": "Tom",
+     "target": "Freut mich. Woher kommst du?",
+     "en": "Nice to meet you. Where are you from?"
+    },
+    {
+     "who": "Anna",
+     "target": "Ich komme aus Berlin. Und du?",
+     "en": "I'm from Berlin. And you?"
+    },
+    {
+     "who": "Tom",
+     "target": "Ich komme aus den USA.",
+     "en": "I'm from the USA."
+    },
+    {
+     "ask": "Where is Anna from?",
+     "options": [
+      {
+       "text": "Berlin",
+       "correct": true
+      },
+      {
+       "text": "The USA",
+       "correct": false
+      },
+      {
+       "text": "She doesn't say",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Anna",
+     "target": "Wie geht es dir?",
+     "en": "How are you?"
+    },
+    {
+     "who": "Tom",
+     "target": "Entschuldigung, ich verstehe nicht. Langsamer, bitte.",
+     "en": "Sorry, I don't understand. Slower, please."
+    },
+    {
+     "who": "Anna",
+     "target": "Wie... geht... es... dir?",
+     "en": "How... are... you?"
+    },
+    {
+     "who": "Tom",
+     "target": "Mir geht es gut, danke. Ich bin ein bisschen müde.",
+     "en": "I'm well, thanks. I'm a little tired."
+    },
+    {
+     "ask": "How is Tom?",
+     "options": [
+      {
+       "text": "Well, but a little tired",
+       "correct": true
+      },
+      {
+       "text": "Sad",
+       "correct": false
+      },
+      {
+       "text": "He's sick",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Anna",
+     "target": "Ich bin auch müde. Tschüss, Tom! Bis morgen!",
+     "en": "I'm tired too. Bye, Tom! See you tomorrow!"
+    },
+    {
+     "who": "Tom",
+     "target": "Tschüss, Anna!",
+     "en": "Bye, Anna!"
+    },
+    {
+     "ask": "When will they see each other again?",
+     "options": [
+      {
+       "text": "Tomorrow",
+       "correct": true
+      },
+      {
+       "text": "Later today",
+       "correct": false
+      },
+      {
+       "text": "On Monday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

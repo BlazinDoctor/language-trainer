@@ -22,7 +22,7 @@
     save() { if (!store.saveCourse(course.pack.id)) toast(store.problem); },
     canHear: () => course.pack.soundMap.size > 0 || LT.voicesFor(course.pack.ttsLang).length > 0,
     // What to allow in a quiz right now.
-    options: () => ({ listen: store.data.settings.listening && course.canHear() }),
+    options: () => ({ listen: store.data.settings.listening && course.canHear(), typing: store.data.settings.typing }),
     say: (text, slow) => player.say({ text, slow, lang: course.pack.ttsLang, clip: course.pack.soundMap.get(text) }),
     // Voice clips worth saving for offline: the open units and the one after.
     clips() {
@@ -30,7 +30,7 @@
       if (!pack || !pack.deck) return [];
       const open = L.openUnits(pack, course.state), next = L.nextClosed(pack, course.state);
       const units = pack.units.filter(u => open.has(u.id) || u === next), ids = new Set(units.flatMap(u => L.unitItems(pack, u).map(i => i.id)));
-      const lines = units.flatMap(u => [...u.grammar.flatMap(g => g.examples.map(x => x.target)), ...(u.dialogues || []).flatMap(d => d.lines.flatMap(x => (x.options ? x.options.map(o => o.target) : [x.target])))]);
+      const lines = units.flatMap(u => [...(u.stories || []).flatMap(s => s.lines.filter(x => x.target).map(x => x.target)), ...L.unitItems(pack, u).filter(i => i.pos === 'verb').flatMap(v => L.formsOf(pack, v).map(f => f.say)), ...u.grammar.flatMap(g => g.examples.map(x => x.target)), ...(u.dialogues || []).flatMap(d => d.lines.flatMap(x => (x.options ? x.options.map(o => o.target) : [x.target])))]);
       return [...pack.deck.items.filter(i => ids.has(i.id)).flatMap(i => Object.values(i.clips)), ...[...lines, ...pack.drills.map(d => d.say)].map(t => pack.soundMap.get(t)).filter(Boolean)];
     },
   };
@@ -39,8 +39,29 @@
     h('button', { type: 'button', class: 'icon', 'aria-label': `Play: ${text}`, title: 'Play', onclick: () => course.say(text) }, icon('sound')),
     h('button', { type: 'button', class: 'plain small', 'aria-label': `Play slowly: ${text}`, onclick: () => course.say(text, true) }, 'Slow')) : null);
   const tint = item => { const g = L.genderOf(course.pack, item); return g && g.color ? `target g-${g.color}` : 'target'; };
+  const picture = item => (item && item.pic ? h('span', { class: 'pic', 'aria-hidden': 'true' }, item.pic) : null);
   const examples = list => h('div', { class: 'list' }, list.map(x => h('div', { class: 'item' }, h('span', { class: 'grow' }, h('b', { lang: course.pack.id }, x.target), h('span', { class: 'small quiet' }, x.en)), hear(x.target))));
   const grammarNote = note => h('div', {}, h('p', {}, note.body), examples(note.examples));
+  // All the forms of a verb, with the part that changes picked out.
+  function formsTable(verb) {
+    const { pack } = course, forms = L.formsOf(pack, verb), texts = forms.map(f => f.form.split(' '));
+    const common = (a, b) => { let n = 0; while (n < a.length && a[n] === b[n]) n++; return a.slice(0, n); };
+    const at = texts[0].length > 1 && texts[0][0].length < 4 && texts.every(t => t.length > 1 && t[0].length < 4) ? 1 : 0;
+    const stem = texts.length > 1 ? texts.map(t => t[at]).reduce(common) : '';
+    const shown = words => words.flatMap((w, i) => [i ? ' ' : '', i === at && stem.length > 1 ? [stem, h('mark', {}, w.slice(stem.length))] : w]);
+    return h('div', { class: 'forms' }, h('p', { class: 'quiet small' }, forms.length > 1 ? `The word changes with who you mean. ${verb.target} is the basic form, the one in a dictionary.` : 'Only this form is used.'),
+      h('div', { class: 'list' }, forms.map((f, i) => h('div', { class: 'item' }, h('span', { class: 'grow' }, h('b', { lang: pack.id }, f.who && `${f.who} `, shown(texts[i])), h('span', { class: 'small quiet' }, f.en)), hear(f.say)))));
+  }
+  // A line where each word can be tapped for its meaning, shown in the box given.
+  function glossed(text, box, looked) {
+    const { pack } = course;
+    return h('span', { lang: pack.id }, L.glossLine(pack, text).map(p => (!p.en ? p.text : h('button', { type: 'button', class: 'w', 'aria-label': `${p.text}, show meaning`, onclick: e => {
+      box.replaceChildren(h('b', { lang: pack.id }, p.text), ` ${p.en}`);
+      e.currentTarget.classList.add('looked');
+      if (looked && p.id) looked.add(p.id);
+      if (course.canHear()) course.say(p.text);
+    } }, p.text))));
+  }
   const bar = (value, label) => h('div', { class: 'bar', role: 'img', 'aria-label': label }, h('i', { style: `transform:scaleX(${value})` }));
 
   // --------------------------------------------------------------------- Learn
@@ -56,11 +77,12 @@
     const start = saved ? () => practice.resume() : due ? () => begin('review') : () => begin('learn');
     const startText = saved ? 'Carry on' : due ? `Review a set of ${ready}` : unit ? 'Learn new words' : '';
     const open = () => { state.unlocked.push(closed.id); course.save(); refresh(); };
+    const story = L.nextStory(pack, state), mistakes = L.mistakesWaiting(pack, state, now);
     const row = (href, title, about) => h('a', { class: 'item', href }, h('span', { class: 'grow' }, h('b', {}, title), h('span', { class: 'small quiet' }, about)), icon('go'));
 
     return h('div', {},
       h('div', { class: 'row' }, h('h1', { class: 'grow' }, pack.name),
-        settings.showStreak && streak > 0 && h('span', { class: 'quiet' }, `${plural(streak, 'day')} in a row`)),
+        settings.showStreak && streak > 0 && h('span', { class: 'quiet', title: 'A rest day covers a day you miss. You earn one for each week in a row, up to 2.' }, `${plural(streak, 'day')} in a row${state.streak.freezes ? `, ${plural(state.streak.freezes, 'rest day')} saved` : ''}`)),
       course.all.length > 1 && h('div', { style: 'margin:.5rem 0' }, choices(course.all.map(p => [p.id, p.name]), pack.id, id => { settings.pack = id; store.save(); refresh(); }, 'Language')),
       !course.canHear() && h('div', { class: 'note' }, h('p', { class: 'small' }, `There is no ${pack.name} voice on this device, so listening is off.`)),
       trip !== null && trip >= 0 && h('p', { class: 'quiet' }, trip === 0 ? `Your trip${state.trip.place ? ` to ${state.trip.place}` : ''} is today.` : `${plural(trip, 'day')} until ${state.trip.place || 'your trip'}.`),
@@ -79,6 +101,10 @@
       !unit && closed && h('div', { class: 'note', style: 'margin-top:.6rem' }, h('p', {}, `${closed.title} opens when most of this unit is sticking. You can also open it now.`), h('button', { onclick: open }, 'Open it now')),
       h('h2', {}, 'More practice'),
       h('div', { class: 'list' },
+        story && row(`#/story/${story.unit.id}-${story.at}`, story.read ? 'Read a story again' : 'New story', `${story.story.title}. Read and listen, tap any word for its meaning`),
+        mistakes && h('button', { class: 'item as-row', onclick: () => begin('mistakes') }, h('span', { class: 'grow' }, h('b', {}, 'Practice my mistakes'), h('span', { class: 'small quiet' }, 'What you missed in the last two weeks')), icon('go')),
+        h('button', { class: 'item as-row', onclick: () => begin('sentences') }, h('span', { class: 'grow' }, h('b', {}, 'Sentences'), h('span', { class: 'small quiet' }, 'Tap the missing word, or put the sentence together')), icon('go')),
+        h('button', { class: 'item as-row', onclick: () => begin('speak') }, h('span', { class: 'grow' }, h('b', {}, 'Speaking'), h('span', { class: 'small quiet' }, 'Say it out loud, then hear yourself next to the voice')), icon('go')),
         row(`#/deck/pack-${pack.id}`, 'Hands-free lesson', 'Listen and answer out loud. Works with the screen off.'),
         (lastUnit.dialogues || []).length > 0 && row(`#/talk/${lastUnit.id}-0`, 'Role-play', lastUnit.dialogues[0].title),
         row('#/numbers', 'Numbers', 'Hear numbers, prices, times and phone numbers'),
@@ -117,8 +143,8 @@ ${weak.missed.length ? `Words I missed this week, so please work them in: ${list
     return card.intervalDays >= 21 ? 'Solid' : card.intervalDays >= 3 ? 'Sticking' : 'Learning';
   };
   function itemRow(item) {
-    const { pack, state } = course, more = [item.plural && `Plural: ${item.plural}`, item.present && pack.pronouns.map((p, i) => `${p} ${item.present[i]}`).join(', '), item.participle && `Past form: ${item.participle}`, item.note].filter(Boolean);
-    return h('div', { class: 'item card-row' }, h('span', { class: 'grow' }, h('b', { class: tint(item), lang: pack.id }, item.full), h('span', {}, item.en.join(', ')),
+    const { pack, state } = course, more = [item.plural && `Plural: ${item.plural}`, item.present && L.formsOf(pack, item).map(f => `${f.who} ${f.form}`.trim()).join(', '), item.participle && `Past form: ${item.participle}`, item.note].filter(Boolean);
+    return h('div', { class: 'item card-row' }, picture(item), h('span', { class: 'grow' }, h('b', { class: tint(item), lang: pack.id }, item.full), h('span', {}, item.en.join(', ')),
       more.map(text => h('span', { class: 'small quiet' }, text)), h('span', { class: 'small quiet' }, cardStatus(state, item))), hear(item.full), reportButton(item));
   }
   const reportButton = item => h('button', { type: 'button', class: 'plain small', 'aria-label': `Report a problem with ${item.full}`, onclick: async () => {
@@ -152,13 +178,16 @@ ${weak.missed.length ? `Words I missed this week, so please work them in: ${list
     const s = L.unitStatus(pack, state, unit), open = L.openUnits(pack, state).has(id), items = L.unitItems(pack, unit), left = s.total - s.introduced;
     const fold = (title, count, make) => h('details', { ontoggle: e => { const box = e.target.querySelector('div'); if (e.target.open && !box.children.length) box.append(...[make()].flat()); } }, h('summary', {}, h('span', { class: 'grow' }, title), count && h('span', { class: 'small quiet' }, count)), h('div', { class: 'inside' }));
     return h('div', {}, backLink('#/browse', 'Browse'), h('h1', {}, unit.title),
-      unit.goals.length > 0 && h('p', { class: 'quiet' }, `${unit.goals.join('. ')}.`),
+      unit.goals.length > 0 && h('p', { class: 'quiet' }, s.complete ? 'You can now: ' : 'In this unit: ', `${unit.goals.join('. ')}.`),
       s.total > 0 && h('p', { class: 'quiet small' }, `${s.introduced} of ${s.total} started, ${s.solid} sticking${state.tests[id] ? `. Best test: ${state.tests[id]}%` : ''}`),
       h('div', { class: 'stack' },
         !open ? h('button', { class: 'primary wide', onclick: () => { state.unlocked.push(id); course.save(); refresh(); } }, 'Open this unit')
           : unit.optional ? h('button', { class: 'primary wide', onclick: () => practice.begin('sounds', unit) }, 'Go through the sounds')
             : left > 0 && h('button', { class: 'primary wide', onclick: () => practice.begin('learn', unit) }, 'Learn new words here'),
-        s.total > 0 && h('div', { class: 'two' }, h('button', { onclick: () => practice.begin('test', unit) }, 'Unit test'), h('a', { class: 'button', href: `#/worksheet/${id}` }, 'Worksheet')),
+        s.total > 0 && h('div', { class: 'two' }, h('button', { onclick: async () => {
+          if (left && !await ask('Take the test now?', `You haven't been taught ${left} of these yet. Guessing right won't skip them, so you'll still learn them.`, 'Take the test')) return;
+          practice.begin('test', unit);
+        } }, 'Unit test'), h('a', { class: 'button', href: `#/worksheet/${id}` }, 'Worksheet')),
         s.total > 0 && left > 0 && h('button', { class: 'plain', onclick: async () => {
           if (!await ask('Mark this unit as known?', `All ${left} new words and sentences will come up for review over the next week instead of being taught.`, 'Mark as known')) return;
           L.applyPlacement(pack, state, [{ unit: id, result: 'pass', right: [] }], Date.now()); course.save(); refresh();
@@ -168,6 +197,8 @@ ${weak.missed.length ? `Words I missed this week, so please work them in: ${list
         (unit.culture || []).length > 0 && fold('Good to know', null, () => unit.culture.map(c => h('p', {}, c))),
         items.length > 0 && fold('Words', String(unit.items.length), () => unit.items.map(i => itemRow(pack.itemMap.get(i.id)))),
         items.length > 0 && fold('Sentences', String(unit.sentences.length), () => unit.sentences.map(i => itemRow(pack.itemMap.get(i.id))))),
+      (unit.stories || []).length > 0 && [h('h2', {}, 'Stories'), h('div', { class: 'list' }, unit.stories.map((story, i) => h('a', { class: 'item', href: `#/story/${id}-${i}` }, h('span', { class: 'grow' }, story.title,
+        h('span', { class: 'small quiet' }, state.read[`${id}-${i}`] ? 'Read' : L.storyReady(pack, state, unit) ? 'Ready to read' : 'Best after you start half the words')), icon('go'))))],
       (unit.dialogues || []).length > 0 && [h('h2', {}, 'Role-play'), h('div', { class: 'list' }, unit.dialogues.map((d, i) => h('a', { class: 'item', href: `#/talk/${id}-${i}` }, h('span', { class: 'grow' }, d.title, state.talked[`${id}-${i}`] ? h('span', { class: 'small quiet' }, 'Done') : null), icon('go'))))]);
   }
 
@@ -183,7 +214,7 @@ ${weak.missed.length ? `Words I missed this week, so please work them in: ${list
     const caption = h('p', { class: 'small quiet', 'aria-live': 'polite' }, tell(rows[13])), tile = (value, label) => h('div', {}, h('b', {}, String(value)), h('span', { class: 'small quiet' }, label));
     const most = Math.max(1, ...Object.values(tags));
     return h('div', {}, h('h1', {}, 'Stats'), h('p', { class: 'quiet' }, pack.name),
-      h('div', { class: 'tiles' }, tile(known.length, 'words sticking'), tile(L.dueCards(pack, state, now).length, 'cards to review'), tile(sum('reviews') ? `${Math.round(sum('right') / sum('reviews') * 100)}%` : '-', 'right so far'), tile(L.currentStreak(state, now), 'day streak')),
+      h('div', { class: 'tiles' }, tile(known.length, 'words sticking'), tile(L.dueCards(pack, state, now).length, 'cards to review'), tile(sum('reviews') ? `${Math.round(sum('right') / sum('reviews') * 100)}%` : '-', 'right so far'), tile(L.currentStreak(state, now), state.streak.freezes ? `day streak, ${plural(state.streak.freezes, 'rest day')} saved` : 'day streak')),
       h('h2', {}, 'Answers each day'),
       top > 1 && h('p', { class: 'small quiet', style: 'margin:0 0 .3rem' }, `Busiest day: ${top}`),
       h('div', { class: 'chart', role: 'group', 'aria-label': 'Answers each day, last 14 days' }, rows.map(r => {
@@ -241,7 +272,7 @@ ${weak.missed.length ? `Words I missed this week, so please work them in: ${list
         } }, `Remove ${me.name}`)),
       h('h2', {}, 'How questions look'), choices([['quiz', 'One at a time'], ['worksheet', 'Worksheet']], settings.layout, set('layout'), 'Layout'),
       h('h2', {}, 'New words per sitting'), choices([[5, '5'], [10, '10'], [15, '15'], [20, '20']], settings.newPerSet, set('newPerSet'), 'New words per sitting'),
-      h('h2', {}, 'Quizzes'), h('div', { class: 'list' }, toggle('autoplay', 'Say words automatically'), toggle('listening', 'Listening questions', "Turn off when you can't hear"), toggle('showStreak', 'Show days in a row'), toggle('calm', 'Less motion')),
+      h('h2', {}, 'Quizzes'), h('div', { class: 'list' }, toggle('autoplay', 'Say words automatically'), toggle('listening', 'Listening questions', "Turn off when you can't hear"), toggle('typing', 'Spelling questions', 'Type some answers yourself. Small misspellings still count as right.'), toggle('showStreak', 'Show days in a row'), toggle('calm', 'Less motion')),
       h('h2', {}, 'Trip'), h('p', { class: 'quiet small' }, 'Opens the travel unit now and teaches it first. The last two weeks add extra travel review.'),
       h('div', { class: 'two' }, h('label', { class: 'field' }, h('span', { class: 'small quiet' }, 'Where'), place), h('label', { class: 'field' }, h('span', { class: 'small quiet' }, 'When'), date)),
       h('div', { class: 'row', style: 'margin-top:.6rem' }, h('button', { onclick: () => { if (!date.value) return toast('Pick a date first.'); state.trip = { place: place.value.trim(), date: date.value }; course.save(); toast('Trip saved.'); refresh(); } }, 'Save trip'),
@@ -253,6 +284,6 @@ ${weak.missed.length ? `Words I missed this week, so please work them in: ${list
   }
 
   LT.course = course;
-  Object.assign(LT.ui, { hear, tint, grammarNote, examples, reportButton, bar, learnSettings });
+  Object.assign(LT.ui, { glossed, hear, tint, picture, formsTable, grammarNote, examples, reportButton, bar, learnSettings });
   Object.assign(LT.screens, { home, browse, unit: unitScreen, stats, level: chooseLevel, who: whoIsIt });
 })();

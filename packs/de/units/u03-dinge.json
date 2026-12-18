@@ -586,5 +586,113 @@
  ],
  "culture": [
   "Windows in Germany tilt open at the top as well as swinging open. Airing out a room has its own verb: lüften."
+ ],
+ "stories": [
+  {
+   "title": "Where is the key?",
+   "lines": [
+    {
+     "who": "Anna",
+     "target": "Tom! Wo ist der Schlüssel?",
+     "en": "Tom! Where is the key?"
+    },
+    {
+     "who": "Tom",
+     "target": "Der Schlüssel? Ist er in der Tasche?",
+     "en": "The key? Is it in the bag?"
+    },
+    {
+     "who": "Anna",
+     "target": "Nein. In der Tasche ist ein Buch, ein Stift und ein Handy.",
+     "en": "No. In the bag there's a book, a pen and a phone."
+    },
+    {
+     "who": "Tom",
+     "target": "Und auf dem Tisch?",
+     "en": "And on the table?"
+    },
+    {
+     "who": "Anna",
+     "target": "Auf dem Tisch ist eine Tasse und eine Zeitung.",
+     "en": "On the table there's a cup and a newspaper."
+    },
+    {
+     "ask": "What is NOT in the bag?",
+     "options": [
+      {
+       "text": "The key",
+       "correct": true
+      },
+      {
+       "text": "A book",
+       "correct": false
+      },
+      {
+       "text": "A pen",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Tom",
+     "target": "Und die Jacke?",
+     "en": "And the jacket?"
+    },
+    {
+     "who": "Anna",
+     "target": "Die Jacke... Ja! Der Schlüssel ist in der Jacke!",
+     "en": "The jacket... Yes! The key is in the jacket!"
+    },
+    {
+     "who": "Tom",
+     "target": "Gut. Das Auto ist alt, aber der Schlüssel ist neu.",
+     "en": "Good. The car is old, but the key is new."
+    },
+    {
+     "who": "Anna",
+     "target": "Und der Hund? Wo ist der Hund?",
+     "en": "And the dog? Where is the dog?"
+    },
+    {
+     "who": "Tom",
+     "target": "Der Hund ist im Auto!",
+     "en": "The dog is in the car!"
+    },
+    {
+     "ask": "Where was the key?",
+     "options": [
+      {
+       "text": "In the jacket",
+       "correct": true
+      },
+      {
+       "text": "On the table",
+       "correct": false
+      },
+      {
+       "text": "In the car",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "ask": "Where is the dog?",
+     "options": [
+      {
+       "text": "In the car",
+       "correct": true
+      },
+      {
+       "text": "In the house",
+       "correct": false
+      },
+      {
+       "text": "On the street",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

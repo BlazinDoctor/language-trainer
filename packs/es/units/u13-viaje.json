@@ -566,5 +566,99 @@
  "culture": [
   "In Mexico, 911 is the emergency number for police, ambulance and fire.",
   "Stick to bottled or filtered water where locals do. Hotels usually provide it."
+ ],
+ "stories": [
+  {
+   "title": "At the hotel",
+   "lines": [
+    {
+     "target": "Ana llega al hotel.",
+     "en": "Ana arrives at the hotel."
+    },
+    {
+     "who": "Ana",
+     "target": "Buenas noches. Tengo una reservación. Me llamo Ana García.",
+     "en": "Good evening. I have a reservation. My name is Ana García."
+    },
+    {
+     "who": "Front desk",
+     "target": "Un momento, por favor. Sí, una habitación para una persona, dos noches.",
+     "en": "One moment, please. Yes, a room for one person, two nights."
+    },
+    {
+     "who": "Ana",
+     "target": "¿Hay wifi?",
+     "en": "Is there Wi-Fi?"
+    },
+    {
+     "who": "Front desk",
+     "target": "Sí, el wifi es gratis. El desayuno es a las siete.",
+     "en": "Yes, the Wi-Fi is free. Breakfast is at seven."
+    },
+    {
+     "who": "Ana",
+     "target": "¿Y el elevador?",
+     "en": "And the elevator?"
+    },
+    {
+     "who": "Front desk",
+     "target": "Allí, al lado de la entrada. La habitación está en el tercer piso.",
+     "en": "Over there, next to the entrance. The room is on the third floor."
+    },
+    {
+     "ask": "What kind of room does Ana have?",
+     "options": [
+      {
+       "text": "A room for one person",
+       "correct": true
+      },
+      {
+       "text": "A room for two",
+       "correct": false
+      },
+      {
+       "text": "There's no room for her",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "En la habitación todo está limpio. Pero no hay toalla.",
+     "en": "Everything in the room is clean. But there's no towel."
+    },
+    {
+     "who": "Ana",
+     "target": "¿Hola? Perdón, necesito una toalla, por favor.",
+     "en": "Hello? Excuse me, I need a towel, please."
+    },
+    {
+     "who": "Front desk",
+     "target": "Con gusto. Voy ahorita.",
+     "en": "Gladly. I'm coming right now."
+    },
+    {
+     "who": "Ana",
+     "target": "¡Muchas gracias!",
+     "en": "Thank you very much!"
+    },
+    {
+     "ask": "What is missing in the room?",
+     "options": [
+      {
+       "text": "A towel",
+       "correct": true
+      },
+      {
+       "text": "The Wi-Fi",
+       "correct": false
+      },
+      {
+       "text": "The bed",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

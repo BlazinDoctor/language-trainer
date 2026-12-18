@@ -477,5 +477,96 @@
  "culture": [
   "Many countries call their money pesos, but a Mexican peso, a Colombian peso and a Chilean peso are all worth different amounts.",
   "Social plans are often loose about time, while work, doctors and buses are not. If in doubt, be on time."
+ ],
+ "stories": [
+  {
+   "title": "How much is it?",
+   "lines": [
+    {
+     "who": "Carlos",
+     "target": "Buenos días. ¿Cuánto cuesta?",
+     "en": "Good morning. How much is it?"
+    },
+    {
+     "who": "Seller",
+     "target": "Cuesta tres pesos.",
+     "en": "It's three pesos."
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Tres? ¿Y esto?",
+     "en": "Three? And this?"
+    },
+    {
+     "who": "Seller",
+     "target": "Cuesta doce pesos.",
+     "en": "It's twelve pesos."
+    },
+    {
+     "who": "Carlos",
+     "target": "¿Doce pesos? No, gracias.",
+     "en": "Twelve pesos? No, thanks."
+    },
+    {
+     "ask": "How much is the second thing?",
+     "options": [
+      {
+       "text": "12 pesos",
+       "correct": true
+      },
+      {
+       "text": "3 pesos",
+       "correct": false
+      },
+      {
+       "text": "20 pesos",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "who": "Carlos",
+     "target": "Perdón, ¿qué hora es?",
+     "en": "Excuse me, what time is it?"
+    },
+    {
+     "who": "Seller",
+     "target": "Son las diez.",
+     "en": "It's ten o'clock."
+    },
+    {
+     "who": "Carlos",
+     "target": "¡Las diez! Gracias. Adiós.",
+     "en": "Ten o'clock! Thanks. Bye."
+    },
+    {
+     "who": "Seller",
+     "target": "Adiós. ¿Hasta mañana?",
+     "en": "Bye. See you tomorrow?"
+    },
+    {
+     "who": "Carlos",
+     "target": "No, mañana es sábado. ¡Hasta el lunes!",
+     "en": "No, tomorrow is Saturday. See you Monday!"
+    },
+    {
+     "ask": "What day is it today?",
+     "options": [
+      {
+       "text": "Friday",
+       "correct": true
+      },
+      {
+       "text": "Saturday",
+       "correct": false
+      },
+      {
+       "text": "Monday",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

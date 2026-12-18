@@ -799,5 +799,92 @@
   "Parts of the Autobahn have no speed limit, but 130 km/h (about 80 mph) is the recommended top speed. Keep right except to pass.",
   "A ticket for local trains and buses may need to be stamped in a small machine before you ride.",
   "Temperatures are in Celsius. 0 is freezing, 20 is a mild day and 30 is hot."
+ ],
+ "stories": [
+  {
+   "title": "The trip to Hamburg",
+   "lines": [
+    {
+     "target": "Anna und Tom wollen nach Hamburg reisen.",
+     "en": "Anna and Tom want to travel to Hamburg."
+    },
+    {
+     "who": "Anna",
+     "target": "Der Zug fährt um neun Uhr. Wir müssen pünktlich sein!",
+     "en": "The train leaves at nine. We have to be on time!"
+    },
+    {
+     "target": "Am Bahnhof regnet es.",
+     "en": "At the station it's raining."
+    },
+    {
+     "who": "Tom",
+     "target": "Wo ist Gleis sieben?",
+     "en": "Where is track seven?"
+    },
+    {
+     "who": "Anna",
+     "target": "Dort! Aber der Zug kommt leider nicht pünktlich.",
+     "en": "Over there! But unfortunately the train isn't on time."
+    },
+    {
+     "who": "Tom",
+     "target": "Und es ist so kalt und windig.",
+     "en": "And it's so cold and windy."
+    },
+    {
+     "ask": "Where do they want to go?",
+     "options": [
+      {
+       "text": "Hamburg",
+       "correct": true
+      },
+      {
+       "text": "Berlin",
+       "correct": false
+      },
+      {
+       "text": "The airport",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "Dann kommt der Zug. In Hannover müssen sie umsteigen.",
+     "en": "Then the train comes. In Hannover they have to change trains."
+    },
+    {
+     "who": "Anna",
+     "target": "Vielleicht scheint in Hamburg die Sonne!",
+     "en": "Maybe the sun is shining in Hamburg!"
+    },
+    {
+     "target": "Um zwei Uhr kommen sie in Hamburg an. Es schneit!",
+     "en": "At two they arrive in Hamburg. It's snowing!"
+    },
+    {
+     "who": "Tom",
+     "target": "Schnee im Frühling? Das Wetter hier!",
+     "en": "Snow in spring? The weather here!"
+    },
+    {
+     "ask": "What is the weather like in Hamburg?",
+     "options": [
+      {
+       "text": "It's snowing",
+       "correct": true
+      },
+      {
+       "text": "It's sunny",
+       "correct": false
+      },
+      {
+       "text": "It's raining",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

@@ -810,5 +810,121 @@
   "Tap water isn't served automatically. Wasser usually means a paid bottle, mit Sprudel (sparkling) or still.",
   "To tip, round up and say the total while paying. About 5 to 10 percent is normal.",
   "Ask for the bill when you want it. The server won't bring it on their own."
+ ],
+ "stories": [
+  {
+   "title": "Dinner for two",
+   "lines": [
+    {
+     "target": "Tom und Lena sind im Restaurant.",
+     "en": "Tom and Lena are at the restaurant."
+    },
+    {
+     "who": "Waiter",
+     "target": "Guten Abend! Was möchten Sie trinken?",
+     "en": "Good evening! What would you like to drink?"
+    },
+    {
+     "who": "Lena",
+     "target": "Ich möchte einen Wein, bitte.",
+     "en": "I'd like a wine, please."
+    },
+    {
+     "who": "Tom",
+     "target": "Und ich nehme ein Bier.",
+     "en": "And I'll have a beer."
+    },
+    {
+     "who": "Waiter",
+     "target": "Gern. Und was möchten Sie essen?",
+     "en": "Certainly. And what would you like to eat?"
+    },
+    {
+     "who": "Lena",
+     "target": "Ich nehme die Suppe und den Salat.",
+     "en": "I'll have the soup and the salad."
+    },
+    {
+     "who": "Tom",
+     "target": "Ich möchte den Fisch... nein, das Huhn mit Kartoffeln.",
+     "en": "I'd like the fish... no, the chicken with potatoes."
+    },
+    {
+     "ask": "What does Lena drink?",
+     "options": [
+      {
+       "text": "Wine",
+       "correct": true
+      },
+      {
+       "text": "Beer",
+       "correct": false
+      },
+      {
+       "text": "Water",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "target": "Das Essen ist sehr lecker.",
+     "en": "The food is very good."
+    },
+    {
+     "who": "Tom",
+     "target": "Möchtest du noch einen Kuchen?",
+     "en": "Would you like some cake too?"
+    },
+    {
+     "who": "Lena",
+     "target": "Nein, danke. Ich bin nicht mehr hungrig.",
+     "en": "No, thanks. I'm not hungry any more."
+    },
+    {
+     "who": "Tom",
+     "target": "Die Rechnung, bitte! Ich bezahle.",
+     "en": "The bill, please! I'm paying."
+    },
+    {
+     "who": "Lena",
+     "target": "Danke, Tom!",
+     "en": "Thank you, Tom!"
+    },
+    {
+     "ask": "What does Tom eat?",
+     "options": [
+      {
+       "text": "Chicken with potatoes",
+       "correct": true
+      },
+      {
+       "text": "Fish",
+       "correct": false
+      },
+      {
+       "text": "Soup and salad",
+       "correct": false
+      }
+     ]
+    },
+    {
+     "ask": "Who pays?",
+     "options": [
+      {
+       "text": "Tom",
+       "correct": true
+      },
+      {
+       "text": "Lena",
+       "correct": false
+      },
+      {
+       "text": "They split it",
+       "correct": false
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

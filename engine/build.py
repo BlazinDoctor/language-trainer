@@ -7,49 +7,30 @@
 
 Everything here can also be done from the app's Computer tab (engine/server.py).
 """
-import asyncio
 import base64
 import hashlib
-import importlib
 import json
-import subprocess
 import sys
 import time
 from pathlib import Path
 
-from deckfiles import ID_RE, assign_ids, extra_lines, number_drills, pack_to_deck, parse_deck, read_pack
+from deckfiles import AUDIO_DECK, extra_lines, number_drills, pack_to_deck, read_pack
+import audio_deck
+from audio_deck import ID_RE, assign_ids, deck_clips, describe_clip, parse_deck
 
 ENGINE = Path(__file__).resolve().parent
 ROOT = ENGINE.parent
 SRC, DIST = ENGINE / "src", ROOT / "dist"
 DECKS, PACKS = ROOT / "decks", ROOT / "packs"
 AUDIO = DIST / "audio"
-VOICE_LIB = ENGINE / "voice-maker"
+audio_deck.VOICE_LIB = ENGINE / "voice-maker"
 STANDALONE_BYTES = 15_000_000
-
-# Language code -> (prompt voice, answer voice). A deck can also name a voice
-# outright, like "# Answer voice: en-US-AriaNeural".
-VOICES = {
-    "en-US": ("en-US-AndrewNeural", "en-US-AvaNeural"),
-    "en-GB": ("en-GB-RyanNeural", "en-GB-SoniaNeural"),
-    "de-DE": ("de-DE-ChristophNeural", "de-DE-TanjaNeural"),
-    "es-MX": ("es-MX-JorgeNeural", "es-MX-DaliaNeural"),
-    "es-ES": ("es-ES-AlvaroNeural", "es-ES-ElviraNeural"),
-    "fr-FR": ("fr-FR-HenriNeural", "fr-FR-DeniseNeural"),
-}
 
 
 # ------------------------------------------------------------------- decks
 
 def has_errors(entry):
     return any(i["level"] == "error" for i in entry["issues"])
-
-
-def describe_clip(voice_code, role, text, rate="+0%"):
-    """A clip is named by what it says, so changed text always gets a new clip."""
-    voice = VOICES.get(voice_code, (voice_code, voice_code))[role]
-    name = hashlib.sha1(f"{voice}|{rate}|{text}".encode()).hexdigest()[:16]
-    return {"hash": name, "voice": voice, "rate": rate, "text": text}
 
 
 def clip_path(deck_id, made):
@@ -83,21 +64,17 @@ def load_all():
             clips[made["hash"]] = made
             return f"{deck['id']}/{made['hash']}.mp3"
 
-        ask, reply = deck["voices"]["prompt"], deck["voices"]["answer"]
-        for item in deck["items"]:
+        # Words in a language also get a slow recording.
+        per_item, per_group = deck_clips(deck, slow=lambda item: deck.get("pack") and "-s-" not in item["id"])
+        for item, made in zip(deck["items"], per_item):
             item.pop("line", None)
-            spoken = item["say"] or item["answer"]
-            item["clips"] = {"prompt": want(describe_clip(ask, 0, item["promptSay"] or item["prompt"])),
-                             "answer": want(describe_clip(reply, 1, spoken))}
-            if deck.get("pack") and "-s-" not in item["id"]:
-                item["clips"]["slow"] = want(describe_clip(reply, 1, spoken, "-25%"))
-        groups = dict.fromkeys(i["group"] for i in deck["items"] if i["group"])
-        deck["groupClips"] = {g: want(describe_clip(ask, 0, f"Section: {g}")) for g in groups}
+            item["clips"] = {kind: want(clip) for kind, clip in made.items()}
+        deck["groupClips"] = {g: want(clip) for g, clip in per_group.items()}
         if "pack" in entry:
             pack = entry["pack"]
             pack["drills"] = number_drills(pack)
             lines = [*extra_lines(pack), *(d["say"] for d in pack["drills"])]
-            pack["sounds"] = {text: want(describe_clip(reply, 1, text)) for text in lines}
+            pack["sounds"] = {text: want(describe_clip(pack["ttsLang"], 1, text)) for text in lines}
         entry["clips"] = clips
         entry["missing"] = [c for c in clips.values() if not clip_path(deck["id"], c).exists()]
     return found
@@ -150,6 +127,7 @@ def build():
 
     page = (SRC / "index.html").read_text("utf-8")
     page = page.replace("/*STYLES*/", (SRC / "styles.css").read_text("utf-8"))
+    page = page.replace("/*AUDIO-DECK*/", (AUDIO_DECK / "audio-deck.js").read_text("utf-8"))
     for name in ("core", "learn", "player", "screens", "course", "practice", "app"):
         page = page.replace(f"/*{name.upper()}*/", (SRC / f"{name}.js").read_text("utf-8"))
     worker = (SRC / "sw.js").read_text("utf-8")
@@ -177,73 +155,19 @@ def build():
 # ------------------------------------------------------------- voice clips
 
 def voice_maker():
-    """The edge-tts package, or None if it isn't installed."""
-    if str(VOICE_LIB) not in sys.path:
-        sys.path.insert(0, str(VOICE_LIB))
-    importlib.invalidate_caches()
-    try:
-        import edge_tts
-        return edge_tts
-    except ImportError:
-        return None
+    return audio_deck.voice_maker()
 
 
 def install_voice_maker(log=print):
-    log("Downloading edge-tts into engine/voice-maker…")
-    done = subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check", "--quiet",
-                           "--upgrade", "--target", str(VOICE_LIB), "edge-tts"], capture_output=True, text=True)
-    if done.returncode:
-        raise RuntimeError("Install failed: " + (done.stderr.strip().splitlines() or ["unknown error"])[-1])
-    log("Voice maker installed.")
+    audio_deck.install_voice_maker(log)
 
 
 def make_audio(log=print, progress=lambda done, total: None):
-    """Make every clip that doesn't exist yet. Finished clips are kept if it stops early."""
-    edge = voice_maker()
-    if not edge:
-        raise RuntimeError("The voice maker isn't installed yet.")
+    """Make every clip that doesn't exist yet."""
     jobs = [(clip_path(e["deck"]["id"], c), c) for e in load_all() if not has_errors(e) for c in e["missing"]]
     if not jobs:
         return log("Every deck already has its voice clips.")
-    failed, finished, looked_up = [], 0, {}
-
-    async def one(gate, path, made):
-        nonlocal finished
-        async with gate:
-            for attempt in range(4):
-                try:
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    temp = path.with_suffix(".tmp")
-                    voice = looked_up.get(made["voice"], made["voice"])
-                    await edge.Communicate(made["text"], voice, rate=made["rate"]).save(str(temp))
-                    if temp.stat().st_size < 500:
-                        raise RuntimeError("the clip came back empty")
-                    temp.replace(path)
-                    break
-                except Exception as error:
-                    if attempt == 3:
-                        failed.append(made)
-                        log(f'Could not make "{made["text"][:50]}": {error}')
-                    else:
-                        await asyncio.sleep(1.5 * 2 ** attempt)
-            finished += 1
-            progress(finished, len(jobs))
-
-    async def run():
-        # A language that isn't in VOICES gets the first voice on offer for it.
-        plain = {made["voice"] for _, made in jobs if made["voice"].count("-") == 1}
-        if plain:
-            for voice in await edge.list_voices():
-                if voice["Locale"] in plain:
-                    looked_up.setdefault(voice["Locale"], voice["ShortName"])
-        gate = asyncio.Semaphore(5)
-        await asyncio.gather(*(one(gate, path, made) for path, made in jobs))
-
-    log(f"Making {len(jobs)} voice clips…")
-    asyncio.run(run())
-    log(f"Made {len(jobs) - len(failed)} of {len(jobs)} clips.")
-    if failed:
-        raise RuntimeError(f"{len(failed)} clips failed. Check the internet connection, then run it again.")
+    audio_deck.make_clips(jobs, log, progress)
 
 
 def clean_audio(log=print):
